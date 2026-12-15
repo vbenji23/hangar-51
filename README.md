@@ -20,6 +20,8 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | 10 · Salle Windows | Encyclopédie des Event ID (Security, System, Sysmon, PowerShell, Defender) et types de logon ; décodeur de PowerShell obfusqué (-EncodedCommand, FromBase64String, [char], concaténations) avec extraction d'IOC |
 | 11 · Salle des vulnérabilités | Calculateur CVSS 3.1 (boutons, import de vecteur, exemples de failles typiques), OWASP Top 10 2021 avec exemples et parades, CWE courantes |
 | 12 · Labo de détection | Testeur de règles YARA dans le navigateur (chaînes texte/hex/regex, modificateurs, conditions) sur un fichier ou du texte, avec échantillon fictif ; testeur de regex avec surlignage, groupes et bibliothèque de motifs (IP, hash, CVE, clés…) |
+| 13 · Salle des certificats | Décodeur de certificats X.509 (PEM ou DER) : sujet, émetteur, SAN, dates, clé, extensions, empreintes, avec diagnostic (expiration, durée, auto-signé, algorithmes faibles, CN hors SAN, joker) ; analyse de suites de chiffrement TLS |
+| 14 · Labo de stéganographie | Plans de bits par canal, extraction LSB, détection de données collées après la fin d'un PNG/JPEG, et outil pour cacher un message dans une image PNG ; image de démonstration avec deux secrets |
 
 ## Dans tout le hangar
 
