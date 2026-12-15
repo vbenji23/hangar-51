@@ -5,6 +5,7 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['grade','experience','expérience','xp','niveau','promotion','quete','quête'], 'Ton grade monte avec ton expérience : 50 points par succès, 40 par quête de la semaine, 25 par panne réparée, 10 par salle visitée, et 1 par événement du journal (300 max). Les grades : Stagiaire, Technicien, Analyste, Expert, Chef d\'équipe, Chef de hangar, puis Légende du hangar. Les quêtes changent chaque lundi.'],
     [['pue','refroidissement','surchauffe','climatiseur','allee chaude','allée chaude'], 'Le PUE (Power Usage Effectiveness) divise l\'énergie totale du data center par celle des serveurs : 1,0 serait parfait, 1,3 à 1,6 est courant. Pour refroidir efficacement, on alterne allées froides (devant les baies) et allées chaudes (derrière), et on prévoit un climatiseur de plus que nécessaire (N+1).'],
     [['onduleur','ups','groupe electrogene','groupe électrogène','coupure de courant'], 'L\'onduleur (UPS) alimente les serveurs sur batterie dès que le courant tombe, quelques minutes seulement. Le groupe électrogène démarre, se stabilise (230 V, 50 Hz), puis l\'inverseur de source bascule la charge sur lui. On le teste chaque mois en charge réelle.'],
     [['3-2-1','sauvegarde','backup','restaurer','restauration'], 'Règle 3-2-1 : 3 copies des données, sur 2 supports différents, dont 1 hors site, et idéalement une copie hors ligne ou immuable qu\'un rançongiciel ne peut pas chiffrer. Pour restaurer, on prend la sauvegarde complète, vérifiée et la plus récente AVANT l\'incident, et on corrige la faille avant de remettre en service.'],
@@ -25,6 +26,8 @@ const Atlas = (() => {
   const SUGGEST = {
     quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
     foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
+    quetes: ['Comment gagner de l\'expérience ?', 'Quand changent les quêtes ?', 'Comment livrer des colis ?'],
+    badge: ['Comment monter en grade ?', 'Quels sont les grades ?', 'Comment télécharger mon badge ?'],
     datacenter: ['C\'est quoi le PUE ?', 'Pourquoi des allées chaudes et froides ?', 'Que faire en cas de surchauffe ?'],
     groupe: ['À quoi sert un onduleur ?', 'Dans quel ordre démarrer le secours ?', 'Pourquoi tester le groupe ?'],
     archives: ['C\'est quoi la règle 3-2-1 ?', 'Comment choisir une sauvegarde à restaurer ?', 'Pourquoi une copie hors ligne ?'],

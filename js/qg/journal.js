@@ -37,6 +37,9 @@
     ['vigilant', '🛡️', 'Vigilant', 'Repérer 3 colis piégés'],
     ['logisticien', '🚚', 'Logisticien', 'Distribuer des colis lors de 5 livraisons différentes'],
     ['sociable', '💬', 'Sociable', 'Laisser un message au Foyer'],
+    ['quete', '🎯', 'Aventurier', 'Accomplir une quête de la semaine'],
+    ['hebdo', '🗓️', 'Semaine parfaite', 'Accomplir les trois quêtes d\'une même semaine'],
+    ['identifie', '🪪', 'Identifié', 'Mettre ton nom sur ton badge d\'employé'],
     ['speleo', '🔦', 'Spéléologue', 'Descendre au sous-sol'],
     ['depanneur', '🛠️', 'Dépanneur', 'Réparer une panne au sous-sol'],
     ['ingenieur', '⚡', 'Ingénieur d\'astreinte', 'Réparer les trois types de pannes du sous-sol'],
@@ -117,7 +120,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕' };
 
   function markdown() {
     const d = J.data;

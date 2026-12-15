@@ -544,3 +544,18 @@ details.recus summary{cursor:pointer}
 .bande{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:6px solid #9b7a48;border-radius:4px;padding:8px 10px;color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .bande:hover:not(:disabled){border-color:var(--accent)}.bande.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel))}.bande.ko{opacity:.55;text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){.ss-tile.alarme,.ss-flash,#ge-fumee.fume{animation:none}}
+
+/* v17 : quêtes et badge */
+.qg-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quetes{display:grid;gap:12px;margin:14px 0}
+.quete{display:flex;gap:14px;align-items:center}.quete h3{margin:0 0 8px}
+.q-num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;border:2px solid var(--accent);color:var(--accent)}
+.quete.ok{border-color:var(--ok)}.quete.ok .q-num{background:var(--ok);border-color:var(--ok);color:#0e1218}
+.badge-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.badge-layout{grid-template-columns:1fr}}
+.badge-svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 18px 40px #0006;transform:perspective(900px) rotateY(-4deg) rotateX(2deg);transition:transform .4s}
+.badge-svg:hover{transform:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0}
+.sw.on{outline:3px solid var(--accent);outline-offset:2px}
+.badge-layout label{display:block;margin-top:10px}

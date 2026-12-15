@@ -164,7 +164,7 @@
         setTimeout(() => {
           fi.setAttribute('opacity', 0); ec.textContent = 'SERVI'; b.disabled = false;
           const s2 = st(); s2.cafes++; save(s2); H.$('#cf-n', v).textContent = `${s2.cafes} café(s) servi(s) au total`;
-          if (s2.cafes >= 10) H.journal?.earn('cafeine');
+          H.journal?.log('cafe', 'Un café à la cafétéria'); if (s2.cafes >= 10) H.journal?.earn('cafeine');
           const rooms = Object.values(H.rooms).filter(r => r.kb?.length), r = rooms[Math.floor(Math.random() * rooms.length)], k = r.kb[Math.floor(Math.random() * r.kb.length)];
           H.$('#cf-astuce', v).innerHTML = `<p><b>☕ Astuce de la salle ${H.esc(r.name)} :</b></p><p>${H.esc(k[1])}</p>`;
         }, 1800);

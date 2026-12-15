@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'trophees', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -28,7 +28,7 @@
         <section class="wing qg"><header><span class="stencil">Quartier général</span><span class="hint" style="margin:0">Centre de commandement</span></header>
           <div class="qg-grid">${QG.map(id => { const vw = H.views[id]; return `<button class="qg-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${vw.title}</b><span class="hint" style="margin:0">${qgSub(id)}</span></button>`; }).join('')}
           <button class="qg-tile" data-qg="atlas"><span class="qg-ic">${H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button></div>
-          <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>trophées</span></div></div>
+          <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>trophées</span></div><div><b>${H.equipe.grade().nom}</b><span>ton grade</span></div></div>
         </section>
         ${wing(WINGS[2])}${wing(WINGS[3])}${wing(WINGS[4])}
         <section class="wing dock quai-zone" style="--w:#f2c230"><header><span class="stencil">Quai de chargement</span><span class="hint" style="margin:0">Livraisons et salle commune</span></header>
@@ -86,6 +86,8 @@
     if (id === 'missions') { let st = {}; try { st = JSON.parse(localStorage.getItem('h51-missions') || '{}'); } catch {} const M = H.views.missions.MISSIONS; return `${M.filter(m => m.steps.every((_, i) => st[m.id + i])).length}/${M.length} résolue(s)`; }
     if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
     if (id === 'regie') return 'Sauvegardes et ambiance';
+    if (id === 'quetes') { const q = H.equipe.quetes(); return `${q.filter(x => x.ok).length}/3 cette semaine`; }
+    if (id === 'badge') { const g = H.equipe.grade(); return `${g.nom} · ${g.xp} points`; }
     return '';
   }
   H.rerender = () => render();
@@ -118,6 +120,8 @@
     items.push({ id: 'datacenter', tab: null, label: 'Le data center', sub: 'Sous-sol : baies, climatisation, carte thermique', kw: 'serveurs temperature clim pue refroidissement sous-sol' });
     items.push({ id: 'groupe', tab: null, label: 'Le groupe électrogène', sub: 'Sous-sol : onduleurs et secours électrique', kw: 'courant coupure onduleur ups energie sous-sol' });
     items.push({ id: 'archives', tab: null, label: 'La salle des archives', sub: 'Sous-sol : sauvegardes et restauration', kw: 'sauvegarde backup restauration bande 3-2-1 rancongiciel sous-sol' });
+    items.push({ id: 'quetes', tab: null, label: 'Quêtes de la semaine', sub: 'Trois défis qui changent chaque lundi', kw: 'defi quete semaine objectif xp' });
+    items.push({ id: 'badge', tab: null, label: 'Badge d\'employé', sub: 'Ta carte du hangar, ton avatar et ton grade', kw: 'avatar carte profil grade niveau pseudo' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 

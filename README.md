@@ -108,6 +108,11 @@ Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut
 - **Groupe électrogène** : onduleurs, groupe diesel et test mensuel. Panne : coupure de courant. Il faut remettre la procédure de secours dans l'ordre avant que les batteries soient vides.
 - **Salle des archives** : la règle 3-2-1 et les archives du journal de bord. Panne : attaque par rançongiciel. Il faut choisir la bonne sauvegarde à restaurer.
 
+## Quêtes et badge d'employé
+
+- **Quêtes de la semaine** : chaque lundi, trois défis tirés au sort (livrer des colis, réparer des pannes, marquer des points à l'arcade, boire des cafés, poser des questions à Atlas…). Chaque quête accomplie rapporte 40 points d'expérience.
+- **Badge d'employé** : une carte d'accès avec avatar à composer (casque, tenue, peau, accessoire), service, matricule et grade. Le badge se télécharge en image PNG. Le grade (de Stagiaire à Légende du hangar) monte avec les succès, les quêtes, les pannes réparées et les salles visitées.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

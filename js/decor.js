@@ -30,6 +30,8 @@
     ecole: s('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'),
     missions: s('<path d="M3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/><circle class="pulse" cx="17.8" cy="11" r="1.2" fill="currentColor"/>'),
     trophees: s('<path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4v1.5a3 3 0 0 0 3 3M17 5.5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8 21h8M9 17h6v4H9z"/>'),
+    quetes: s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M19 5l-5 5M17 3v4h4"/>'),
+    badge: s('<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M10 3h4v4h-4z"/><circle cx="9.5" cy="12.5" r="2"/><path d="M6.5 17.5c.6-1.6 1.6-2.3 3-2.3s2.4.7 3 2.3M14.5 11h3M14.5 14h3"/>'),
     datacenter: s('<rect x="4" y="3" width="7" height="18" rx="1"/><rect x="13" y="3" width="7" height="18" rx="1"/><path d="M6 7h3M6 11h3M6 15h3M15 7h3M15 11h3M15 15h3"/>'),
     groupe: s('<rect x="3" y="8" width="13" height="11" rx="1"/><path d="M6 8v11M9 8v11M16 11h3l2 3v5h-5"/><path d="M11 3l-2 4h3l-2 4"/>'),
     archives: s('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>'),
