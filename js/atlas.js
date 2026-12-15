@@ -5,6 +5,9 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['pue','refroidissement','surchauffe','climatiseur','allee chaude','allée chaude'], 'Le PUE (Power Usage Effectiveness) divise l\'énergie totale du data center par celle des serveurs : 1,0 serait parfait, 1,3 à 1,6 est courant. Pour refroidir efficacement, on alterne allées froides (devant les baies) et allées chaudes (derrière), et on prévoit un climatiseur de plus que nécessaire (N+1).'],
+    [['onduleur','ups','groupe electrogene','groupe électrogène','coupure de courant'], 'L\'onduleur (UPS) alimente les serveurs sur batterie dès que le courant tombe, quelques minutes seulement. Le groupe électrogène démarre, se stabilise (230 V, 50 Hz), puis l\'inverseur de source bascule la charge sur lui. On le teste chaque mois en charge réelle.'],
+    [['3-2-1','sauvegarde','backup','restaurer','restauration'], 'Règle 3-2-1 : 3 copies des données, sur 2 supports différents, dont 1 hors site, et idéalement une copie hors ligne ou immuable qu\'un rançongiciel ne peut pas chiffrer. Pour restaurer, on prend la sauvegarde complète, vérifiée et la plus récente AVANT l\'incident, et on corrige la faille avant de remettre en service.'],
     [['relais','sans contact','keyless','cle de voiture','clé de voiture'], 'Attaque par relais : un complice capte le signal de la clé sans contact (restée dans la maison) et le relaie jusqu\'à la voiture, qui croit que la clé est à côté. Parades : pochette anti-ondes, désactiver le sans-contact, ou une clé qui mesure le temps de trajet du signal (UWB).'],
     [['gps','spoofing','leurrage'], 'Le leurrage GPS consiste à émettre de faux signaux satellites plus forts que les vrais pour tromper un récepteur sur sa position ou l\'heure. Défense : croiser le GPS avec d\'autres capteurs (centrale inertielle, caméra, réseau mobile) et détecter les sauts de position impossibles.'],
     [['punycode','xn--','homographe'], 'Un domaine qui commence par xn-- contient des caractères non latins encodés (punycode). Les attaquants s\'en servent pour imiter un vrai nom avec des lettres qui se ressemblent (un а cyrillique au lieu d\'un a latin) : c\'est une attaque par homographe.'],
@@ -22,6 +25,9 @@ const Atlas = (() => {
   const SUGGEST = {
     quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
     foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
+    datacenter: ['C\'est quoi le PUE ?', 'Pourquoi des allées chaudes et froides ?', 'Que faire en cas de surchauffe ?'],
+    groupe: ['À quoi sert un onduleur ?', 'Dans quel ordre démarrer le secours ?', 'Pourquoi tester le groupe ?'],
+    archives: ['C\'est quoi la règle 3-2-1 ?', 'Comment choisir une sauvegarde à restaurer ?', 'Pourquoi une copie hors ligne ?'],
     toit: ['À quoi sert l\'antenne ?', 'Quand arrive l\'hélicoptère ?', 'Que voit-on au télescope ?'],
     garage: ['C\'est quoi une attaque par relais ?', 'Comment piéger un GPS ?', 'Un véhicule connecté, c\'est risqué ?'],
     cafeteria: ['Comment lire une adresse web ?', 'C\'est quoi le punycode ?', 'Pourquoi se méfier des liens raccourcis ?'],

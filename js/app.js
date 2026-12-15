@@ -37,11 +37,13 @@
             <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
         <section class="wing annexes" style="--w:#56ccf2"><header><span class="stencil" style="color:#56ccf2">Annexes</span><span class="hint" style="margin:0">Le toit, le garage et la cafétéria</span></header>
           <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
+        <section class="wing soussol ${H.soussol?.active() ? 'en-panne' : ''}" style="--w:#bb6bd9"><header><span class="stencil" style="color:#bb6bd9">▼ Sous-sol · niveau -1</span><span class="hint" style="margin:0">${H.soussol?.active() ? `<b class="ss-flash">⚠ Panne : ${H.soussol.PANNES[H.soussol.active().lieu]}</b>` : 'Data center, énergie et archives'}</span></header>
+          <div class="annexes-grid">${[['datacenter', 'Le data center', '24 baies · Climatisation · Carte thermique'], ['groupe', 'Le groupe électrogène', 'Onduleurs · Secours · Test mensuel'], ['archives', 'La salle des archives', 'Sauvegardes · Règle 3-2-1 · Mémoire du hangar']].map(([id, n, t]) => `<button class="qg-tile annexe-tile ss-tile ${H.soussol?.active()?.lieu === id ? 'alarme' : ''}" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
     H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
-    H.$$('.quai-zone [data-view], .annexes [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
+    H.$$('.quai-zone [data-view], .annexes [data-view], .soussol [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
@@ -113,6 +115,9 @@
     items.push({ id: 'toit', tab: null, label: 'Le toit', sub: 'Héliport, panneaux solaires, antennes, télescope', kw: 'helicoptere heliport etoiles solaire antenne' });
     items.push({ id: 'garage', tab: null, label: 'Le garage', sub: 'Les véhicules du hangar et leur entretien', kw: 'voiture camion drone vehicule entretien' });
     items.push({ id: 'cafeteria', tab: null, label: 'La cafétéria', sub: 'Café, menu du jour, borne d\'arcade Hameçon Express', kw: 'cafe arcade jeu phishing menu pause' });
+    items.push({ id: 'datacenter', tab: null, label: 'Le data center', sub: 'Sous-sol : baies, climatisation, carte thermique', kw: 'serveurs temperature clim pue refroidissement sous-sol' });
+    items.push({ id: 'groupe', tab: null, label: 'Le groupe électrogène', sub: 'Sous-sol : onduleurs et secours électrique', kw: 'courant coupure onduleur ups energie sous-sol' });
+    items.push({ id: 'archives', tab: null, label: 'La salle des archives', sub: 'Sous-sol : sauvegardes et restauration', kw: 'sauvegarde backup restauration bande 3-2-1 rancongiciel sous-sol' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 

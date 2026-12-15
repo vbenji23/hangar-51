@@ -100,6 +100,14 @@ Pour modérer, il suffit de cocher la colonne « Masqué » dans la feuille.
 - **Le garage** : la flotte du hangar (camion H51 Express, chariot élévateur, voiture de patrouille, drone). Chaque véhicule s'use avec le temps. L'entretien affiche une leçon de sécurité : télématique, codes radio, attaque par relais sur les clés sans contact, leurrage GPS.
 - **La cafétéria** : machine à café (une astuce tirée d'une salle à chaque café), menu du jour, et la borne d'arcade **Hameçon Express** (60 secondes pour trier les vraies adresses web et les pièges, avec l'explication de chaque erreur).
 
+## Sous-sol (niveau -1)
+
+Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut-parleur l'annonce et la tuile clignote en rouge sur le plan.
+
+- **Data center** : 24 baies, 4 climatiseurs, une carte thermique en direct et le PUE. Panne : surchauffe. Il faut lire la carte pour trouver le climatiseur en panne.
+- **Groupe électrogène** : onduleurs, groupe diesel et test mensuel. Panne : coupure de courant. Il faut remettre la procédure de secours dans l'ordre avant que les batteries soient vides.
+- **Salle des archives** : la règle 3-2-1 et les archives du journal de bord. Panne : attaque par rançongiciel. Il faut choisir la bonne sauvegarde à restaurer.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :
