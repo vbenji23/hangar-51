@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar 51 — Boîte à outils cyber</title>
+<meta name="claude:search" content="Hangar informatique à visiter dans le navigateur : un plan de hangar mène à six salles d'outils de cybersécurité (réseau, encodages, rétro-ingénierie, crypto, web, OSINT). Un assistant IA nommé Atlas suit l'utilisateur de salle en salle et explique les résultats. Style industriel sombre avec bandes de signalisation jaunes, proche d'une boîte à outils type CyberChef.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23f2c230%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2213%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23111%22%3EH51%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a href="#" class="brand" data-go="hall"><span class="brand-mark">H51</span> Hangar 51</a>
+  <nav id="crumbs" class="crumbs"></nav>
+  <button id="atlas-toggle" class="btn btn-atlas" aria-expanded="false">◉ Atlas</button>
+</header>
+
+<main id="view" class="view"></main>
+
+<aside id="atlas" class="atlas" aria-hidden="true">
+  <div class="atlas-head">
+    <div>
+      <strong>Atlas</strong> <span id="atlas-mode" class="pill">hors ligne</span>
+      <div class="atlas-sub" id="atlas-room">Hall d'entrée</div>
+    </div>
+    <div class="atlas-actions">
+      <button class="icon-btn" id="atlas-settings-btn" title="Réglages">⚙</button>
+      <button class="icon-btn" id="atlas-close" title="Fermer">✕</button>
+    </div>
+  </div>
+  <div id="atlas-settings" class="atlas-settings" hidden>
+    <label>Moteur
+      <select id="atlas-engine">
+        <option value="offline">Hors ligne (base intégrée)</option>
+        <option value="ollama">Ollama (local)</option>
+        <option value="openai">API compatible OpenAI</option>
+      </select>
+    </label>
+    <label>URL <input id="atlas-url" placeholder="http://localhost:11434"></label>
+    <label>Modèle <input id="atlas-model" placeholder="llama3.1"></label>
+    <label>Clé API <input id="atlas-key" type="password" placeholder="seulement pour l'API OpenAI"></label>
+    <p class="hint">La clé reste dans ton navigateur (localStorage) et ne part que vers l'URL indiquée. Pour Ollama, lance-le avec <code>OLLAMA_ORIGINS=*</code>.</p>
+    <button class="btn" id="atlas-save">Enregistrer</button>
+  </div>
+  <div id="atlas-log" class="atlas-log"></div>
+  <form id="atlas-form" class="atlas-form">
+    <textarea id="atlas-input" rows="2" placeholder="Pose une question à Atlas…"></textarea>
+    <button class="btn" type="submit">Envoyer</button>
+  </form>
+</aside>
+
+<script src="js/core.js"></script>
+<script src="js/md5.js"></script>
+<script src="js/rooms/serveurs.js"></script>
+<script src="js/rooms/chimie.js"></script>
+<script src="js/rooms/retro.js"></script>
+<script src="js/rooms/crypto.js"></script>
+<script src="js/rooms/web.js"></script>
+<script src="js/rooms/osint.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

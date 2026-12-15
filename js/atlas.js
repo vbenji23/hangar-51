@@ -1,0 +1,119 @@
+// Atlas — l'assistant IA du hangar
+const Atlas = (() => {
+  const cfg = Object.assign({ engine: 'offline', url: '', model: '', key: '' }, (() => { try { return JSON.parse(localStorage.getItem('h51-atlas') || '{}'); } catch { return {}; } })());
+  const history = []; let room = 'hall';
+  const $ = id => document.getElementById(id);
+
+  const GENERAL = [
+    [['bonjour','salut','hello','coucou'], 'Salut ! Je suis Atlas, l\'IA du hangar. Choisis une salle, lance un outil, puis clique sur « Demander à Atlas » : je verrai ton résultat et je t\'expliquerai quoi en faire.'],
+    [['qui es','tu es qui','atlas'], 'Je suis Atlas, l\'assistant du Hangar 51. En mode hors ligne je réponds avec ma base intégrée. Branche-moi sur Ollama (⚙) pour des réponses libres générées par un vrai modèle, sans que rien ne quitte ta machine.'],
+    [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
+    [['legal','légal','autoris','droit','permis'], 'Règle du hangar : on n\'utilise ces outils que sur ce qui t\'appartient, un labo, une plateforme d\'entraînement (TryHackMe, Root-Me) ou un périmètre couvert par une autorisation écrite. Article 323-1 du Code pénal : accéder sans droit à un système, c\'est jusqu\'à 3 ans de prison.'],
+    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 6 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigénère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF).'],
+  ];
+  const SUGGEST = {
+    hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
+    serveurs: ['Explique le CIDR', 'Que fait nmap -sS ?', 'Quels ports sont dangereux ?'],
+    chimie: ['Comment reconnaître du Base64 ?', 'Comment casser un XOR ?', 'À quoi sert l\'entropie ?'],
+    retro: ['Que sont les magic bytes ?', 'Mon fichier est-il packé ?', 'Par où commencer dans Ghidra ?'],
+    crypto: ['Différence hash et chiffrement ?', 'Pourquoi saler ?', 'Comment casser Vigenère ?'],
+    web: ['Quelles attaques sur un JWT ?', 'Une bonne CSP ?', 'C\'est quoi une IDOR ?'],
+    osint: ['C\'est quoi un dork ?', 'Comment trouver des sous-domaines ?', 'Est-ce légal ?'],
+  };
+
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function offline(q, withResult) {
+    const nq = norm(q), nr = withResult ? norm(H.lastResult) : '';
+    const pools = [[(H.rooms[room]?.kb) || [], 1.5], ...Object.entries(H.rooms).filter(([id]) => id !== room).map(([, r]) => [r.kb, 1]), [GENERAL, 1.2]];
+    const scored = [];
+    pools.forEach(([kb, w], i) => kb.forEach(([keys, ans]) => {
+      let s = 0; keys.forEach(k => { const nk = norm(k); if (nq.includes(nk)) s += 2; if (i === 0 && nr && nr.includes(nk)) s += 1; });
+      if (s) scored.push([s * w, ans]);
+    }));
+    scored.sort((a, b) => b[0] - a[0]);
+    const picks = [...new Set(scored.slice(0, withResult ? 3 : 2).map(x => x[1]))];
+    let out = '';
+    if (withResult && H.lastResult) {
+      const first = H.lastResult.split('\n')[0];
+      out += `J'ai regardé ton résultat (« ${first} »).\n\n`;
+    }
+    if (picks.length) out += picks.join('\n\n');
+    else out += `Ma base hors ligne n'a pas de réponse précise à ça. Dans cette salle je peux t'aider sur : ${(SUGGEST[room] || SUGGEST.hall).join(' · ')}.\n\nPour des réponses libres, branche-moi sur un modèle avec le bouton ⚙.`;
+    return out;
+  }
+
+  function systemPrompt() {
+    const r = H.rooms[room];
+    return `Tu es Atlas, l'assistant IA du « Hangar 51 », une boîte à outils de cybersécurité organisée en salles. Tu réponds en français, de façon claire et pédagogique, à un étudiant en cybersécurité. Sois concret et concis : commandes, exemples, étapes. Rappelle le cadre légal si une demande vise un système sans autorisation, et refuse d'aider à attaquer des cibles réelles non autorisées.
+Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.lastResult ? `\nDernier résultat affiché dans la salle :\n${H.lastResult}` : '');
+  }
+
+  async function llm(q) {
+    const msgs = [{ role: 'system', content: systemPrompt() }, ...history.slice(-10), { role: 'user', content: q }];
+    if (cfg.engine === 'ollama') {
+      const base = (cfg.url || 'http://localhost:11434').replace(/\/$/, '');
+      const r = await fetch(base + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: cfg.model || 'llama3.1', messages: msgs, stream: false }) });
+      if (!r.ok) throw new Error(`Ollama a répondu ${r.status}`);
+      return (await r.json()).message.content;
+    }
+    const base = (cfg.url || 'https://api.openai.com/v1').replace(/\/$/, '');
+    const r = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key }, body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', messages: msgs }) });
+    if (!r.ok) throw new Error(`L'API a répondu ${r.status}`);
+    return (await r.json()).choices[0].message.content;
+  }
+
+  const fmt = s => H.esc(s).replace(/```[\w-]*\n?([\s\S]*?)```/g, '<code style="display:block;white-space:pre-wrap">$1</code>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  function say(who, text) {
+    const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = fmt(text);
+    $('atlas-log').appendChild(d); $('atlas-log').scrollTop = 1e9; return d;
+  }
+  function suggestions() {
+    const s = document.createElement('div'); s.className = 'suggest';
+    (SUGGEST[room] || SUGGEST.hall).forEach(q => { const b = document.createElement('button'); b.textContent = q; b.onclick = () => ask(q); s.appendChild(b); });
+    $('atlas-log').appendChild(s); $('atlas-log').scrollTop = 1e9;
+  }
+
+  async function ask(q, withResult = false) {
+    open(); q = q.trim(); if (!q) return;
+    say('user', q + (withResult && H.lastResult ? '\n📎 résultat joint' : ''));
+    let answer;
+    if (cfg.engine === 'offline') answer = offline(q, withResult);
+    else {
+      const wait = say('bot', '…');
+      try { answer = await llm(q); wait.remove(); }
+      catch (e) { wait.remove(); answer = `Je n'arrive pas à joindre le modèle (${e.message}). Vérifie qu'il tourne et qu'il accepte les requêtes du navigateur (pour Ollama : OLLAMA_ORIGINS=*). En attendant, voici ma réponse hors ligne :\n\n` + offline(q, withResult); }
+    }
+    history.push({ role: 'user', content: q }, { role: 'assistant', content: answer });
+    say('bot', answer);
+    return answer;
+  }
+
+  function open() { $('atlas').classList.add('open'); $('atlas').setAttribute('aria-hidden', 'false'); $('atlas-toggle').setAttribute('aria-expanded', 'true'); }
+  function close() { $('atlas').classList.remove('open'); $('atlas').setAttribute('aria-hidden', 'true'); $('atlas-toggle').setAttribute('aria-expanded', 'false'); }
+  function showMode() { const m = $('atlas-mode'); m.textContent = { offline: 'hors ligne', ollama: 'Ollama · ' + (cfg.model || 'llama3.1'), openai: 'API · ' + (cfg.model || 'gpt-4o-mini') }[cfg.engine]; m.classList.toggle('on', cfg.engine !== 'offline'); }
+
+  function setRoom(id) {
+    if (id === room && $('atlas-log').childElementCount) return;
+    room = id; const r = H.rooms[id];
+    $('atlas-room').textContent = r ? `Salle ${r.num} — ${r.name}` : 'Hall d\'entrée';
+    say('bot', r ? `Tu entres dans : ${r.name}. Lance un outil puis « Demander à Atlas » pour que je lise ton résultat.` : 'Bienvenue au Hangar 51. Je suis Atlas : pose-moi une question ou choisis une salle sur le plan.');
+    suggestions();
+  }
+
+  // branchement de l'interface
+  $('atlas-toggle').onclick = () => $('atlas').classList.contains('open') ? close() : open();
+  $('atlas-close').onclick = close;
+  $('atlas-settings-btn').onclick = () => { $('atlas-settings').hidden = !$('atlas-settings').hidden; };
+  ['engine', 'url', 'model', 'key'].forEach(k => { $('atlas-' + k).value = cfg[k] || ''; });
+  $('atlas-engine').value = cfg.engine;
+  $('atlas-save').onclick = () => {
+    ['engine', 'url', 'model', 'key'].forEach(k => cfg[k] = $('atlas-' + k).value.trim());
+    try { localStorage.setItem('h51-atlas', JSON.stringify(cfg)); } catch {}
+    showMode(); $('atlas-settings').hidden = true; say('bot', 'Réglages enregistrés.');
+  };
+  $('atlas-form').onsubmit = e => { e.preventDefault(); const q = $('atlas-input').value; $('atlas-input').value = ''; ask(q); };
+  $('atlas-input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('atlas-form').requestSubmit(); } };
+  showMode();
+
+  return { ask, open, close, setRoom, offline };
+})();
