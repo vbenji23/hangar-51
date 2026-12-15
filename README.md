@@ -80,6 +80,20 @@ La mémoire des aventures du hangar, gardée dans le navigateur :
 - **Liens directs** : chaque outil a son adresse, par exemple `#web-jwt` ou `#crypto-pwd`.
 - **Bouton Copier** sur chaque sortie.
 
+## Quai de chargement et Foyer
+
+- **Quai de chargement** : toutes les 30 minutes (à l'heure pile et à la demie), un camion livre un colis pour chacune des 24 salles. On ouvre chaque colis puis on le livre à la bonne salle, où il apparaît dans la liste « colis reçus ». Deux ou trois colis piégés se glissent dans chaque livraison (clé USB trouvée, câble douteux…). Il faut les **signaler au SOC** au lieu de les ouvrir. Succès associés : Facteur, Vigilant, Logisticien.
+- **Le Foyer** : la salle commune où chacun peut laisser un message sur le mur. Tant que `js/config.js` est vide, les messages restent dans le navigateur (mode local). Une fois relié à Google, le mur est partagé entre tous les visiteurs et le propriétaire reçoit **un e-mail pour chaque nouveau message**.
+
+### Relier le Foyer à Google (5 minutes)
+
+1. Ouvrir la feuille Google « Hangar 51 — Foyer (messages) » puis aller dans **Extensions → Apps Script**.
+2. Coller le contenu de `google-apps-script/Foyer.gs` et enregistrer.
+3. **Déployer → Nouveau déploiement → Application Web** avec les réglages *Exécuter en tant que : moi* et *Accès : Tout le monde*. Cliquer sur **Autoriser** pour accepter les droits (feuille + e-mail).
+4. Copier l'URL `https://script.google.com/macros/s/…/exec` dans `js/config.js` (`foyerUrl`).
+
+Pour modérer, il suffit de cocher la colonne « Masqué » dans la feuille.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

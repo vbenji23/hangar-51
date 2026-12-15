@@ -31,15 +31,20 @@
           <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>trophées</span></div></div>
         </section>
         ${wing(WINGS[2])}${wing(WINGS[3])}${wing(WINGS[4])}
-        <div class="dock">${H.dock()}</div>
+        <section class="wing dock quai-zone" style="--w:#f2c230"><header><span class="stencil">Quai de chargement</span><span class="hint" style="margin:0">Livraisons et salle commune</span></header>
+          <div class="quai-grid"><div class="dock-art-wrap">${H.dock(H.quai.waiting())}</div>
+            <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
+            <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0">Salle commune · laisse un message</span></button></div></section>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
     H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
+    H.$$('.quai-zone [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
     requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); });
+    const qi = setInterval(() => { const el = H.$('#hall-quai-left', v); if (!el || !el.isConnected) return clearInterval(qi); el.textContent = H.quai.left(); H.$('#hall-quai-n', v).textContent = H.quai.waiting(); }, 1000);
   }
 
   /* ---------- routeur ---------- */
@@ -59,7 +64,7 @@
       H.journal.visit(id);
       const head = document.createElement('div'); head.className = 'room-head';
       const w = WINGS.find(x => x.rooms.includes(id)) || {};
-      head.innerHTML = `<div><div class="stencil" style="color:${w.color}">${wingOf(id)} · Salle ${room.num}</div><h1>${room.name}</h1><p>${room.intro}</p></div>` + H.banner(id, w.color || '#f2c230');
+      head.innerHTML = `<div><div class="stencil" style="color:${w.color}">${wingOf(id)} · Salle ${room.num}</div><h1>${room.name}</h1><p>${room.intro}</p>${H.quai.strip(id)}</div>` + H.banner(id, w.color || '#f2c230');
       head.style.setProperty('--w', w.color || '#f2c230');
       const body = document.createElement('div'); v.append(head, body); room.render(body);
     }
@@ -95,6 +100,8 @@
     items.push({ id: 'journal', tab: null, label: 'Journal de bord', sub: 'Quartier général · récits, chronologie, succès', kw: 'carnet notes rapport export aventures memoire badges' });
     items.push({ id: 'missions', tab: null, label: 'Missions', sub: 'Quartier général · affaires à résoudre', kw: 'enquete jeu scenario defi' });
     items.push({ id: 'trophees', tab: null, label: 'Salle des trophées', sub: 'Quartier général · succès en vitrine', kw: 'badges succes grade' });
+    items.push({ id: 'quai', tab: null, label: 'Quai de chargement', sub: 'Colis à ouvrir et distribuer toutes les 30 minutes', kw: 'colis livraison paquet distribuer' });
+    items.push({ id: 'foyer', tab: null, label: 'Le Foyer', sub: 'Salle commune · laisser un message', kw: 'message livre d or commentaire salle commune' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 

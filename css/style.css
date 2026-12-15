@@ -420,3 +420,35 @@ ol.steps li>div{flex:1;min-width:0}ol.steps li>.btn{flex:none}
 @keyframes fw{0%{transform:scale(.1);opacity:0}10%{opacity:1}60%{transform:scale(1);opacity:.9}100%{transform:scale(1.15);opacity:0}}
 .plane-out{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.beam-sweep,.plane-out,.garland,.fw{animation:none!important}.plane-out{opacity:0}}
+
+/* v12 : quai agrandi, colis, Foyer */
+.hangar .quai-zone{grid-area:dock;border-style:solid;background:linear-gradient(180deg,color-mix(in srgb,#f2c230 6%,var(--wingbg)),var(--wingbg))}
+.quai-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.dock-art-wrap{background:var(--well);border:1px solid var(--line);border-radius:4px;display:flex;align-items:flex-end;padding:6px}
+.quai-tile,.foyer-tile{min-height:140px;justify-content:flex-end}
+.quai-tile .qg-ic,.foyer-tile .qg-ic{width:38px;height:38px}
+.foyer-tile .qg-ic{color:#f2994a}
+@media (max-width:900px){.quai-grid{grid-template-columns:1fr 1fr}.dock-art-wrap{grid-column:1/-1}}
+.colis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.colis{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;transition:border-color .2s}
+.colis.ouvert{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.colis.livre,.colis.signale{opacity:.7;border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.colis.piege{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
+.colis-svg{width:64px;height:52px;flex:none}
+.colis-info{flex:1;min-width:0}.colis-info b{font-size:15px}
+.colis-desc{margin:6px 0 2px;font-size:13.5px}
+.colis .btn{font-size:13px;padding:5px 10px}
+.colis.attente .colis-svg{animation:wobble 4s ease-in-out infinite}
+@keyframes wobble{0%,92%,100%{transform:rotate(0)}94%{transform:rotate(-3deg)}96%{transform:rotate(3deg)}}
+details.recus{margin-top:10px;background:var(--panel);border:1px dashed var(--line);border-radius:6px;padding:6px 10px;font-size:13.5px}
+details.recus summary{cursor:pointer}
+.foyer .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mur{background:linear-gradient(180deg,#8a6a3d22,transparent)}
+.mur-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:12px;max-height:620px;overflow:auto;padding:6px}
+.postit{background:var(--c);color:#1d1f22;padding:12px 12px 10px;border-radius:2px;box-shadow:0 6px 14px #0005;transform:rotate(var(--r));position:relative;min-height:110px;display:flex;flex-direction:column}
+.postit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#eb5757;transform:translateX(-50%);box-shadow:0 2px 3px #0006}
+.postit .pi-h{display:flex;gap:6px;align-items:center;margin-bottom:4px}.postit .pi-e{font-size:18px}
+.postit p{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.postit .pi-d{font-size:11px;color:#555;margin-top:6px;text-align:right}
+@media (prefers-reduced-motion:reduce){.colis.attente .colis-svg{animation:none}}
+.hangar .quai-zone{border:1px solid color-mix(in srgb,var(--w) 45%,transparent);padding:10px;display:flex;flex-direction:column;gap:10px;height:auto;color:var(--text);font-family:var(--sans);letter-spacing:normal;font-size:15px;justify-content:flex-start;align-items:stretch}

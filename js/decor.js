@@ -30,6 +30,8 @@
     ecole: s('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'),
     missions: s('<path d="M3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/><circle class="pulse" cx="17.8" cy="11" r="1.2" fill="currentColor"/>'),
     trophees: s('<path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4v1.5a3 3 0 0 0 3 3M17 5.5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8 21h8M9 17h6v4H9z"/>'),
+    quai: s('<path d="M3 20h18M5 20v-7h14v7"/><rect x="7" y="6" width="6" height="7" rx=".5"/><rect x="13" y="8" width="5" height="5" rx=".5"/><path d="M10 6v7M15.5 8v5"/>'),
+    foyer: s('<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/><path d="M3 18h18v2H3zM6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path class="steam" d="M10 3.5c-.8-1 .8-1.5 0-2.5M14 3.5c-.8-1 .8-1.5 0-2.5"/>'),
     regie: s('<path d="M5 3v18M12 3v18M19 3v18"/><rect x="3" y="13" width="4" height="3" rx=".8" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx=".8" fill="currentColor"/><rect x="17" y="10" width="4" height="3" rx=".8" fill="currentColor"/>'),
   };
   H.icon = id => ICONS[id] || '';
@@ -79,7 +81,7 @@
   </svg>`; };
 
   // quai de chargement avec chariot élévateur, palettes et caisses
-  H.dock = () => `<svg class="dock-art" viewBox="0 0 1100 120" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Quai de chargement : chariot élévateur, caisses et conteneur">
+  H.dock = (n = 0) => `<svg class="dock-art" viewBox="0 0 1100 120" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Quai de chargement : chariot élévateur, caisses et conteneur">
     <defs><pattern id="dk-haz" width="24" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="12" height="8" fill="#f2c230"/><rect x="12" width="12" height="8" fill="#15181c"/></pattern></defs>
     <rect y="104" width="1100" height="8" fill="url(#dk-haz)"/>
     <text x="550" y="98" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" letter-spacing="5" fill="#9a9c97">▲  QUAI DE CHARGEMENT · ENTRÉE  ▲</text>
@@ -92,6 +94,7 @@
       <circle cx="56" cy="70" r="11" fill="#1a1d21" stroke="#4b525c" stroke-width="4"/><circle cx="106" cy="70" r="11" fill="#1a1d21" stroke="#4b525c" stroke-width="4"/>
       <circle class="blink b1" cx="112" cy="22" r="3.5" fill="#f2994a"/>
     </g>
+    <g class="pile">${Array.from({ length: Math.min(n, 15) }, (_, i) => { const col = i % 5, row = Math.floor(i / 5); return `<g transform="translate(${350 + col * 34 + row * 8} ${80 - row * 24})"><rect width="30" height="22" fill="${i % 3 ? '#9b7a48' : '#a88452'}" stroke="#6e532e"/><path d="M15 0v22" stroke="#d9c39a" stroke-width="3"/></g>`; }).join('')}</g>
     <g transform="translate(960 64)"><path d="M0 40l12-40h10l12 40z" fill="#f07a5a"/><path d="M5 24h24M9 12h16" stroke="#fff" stroke-width="4"/></g>
     <g transform="translate(1010 64)"><path d="M0 40l12-40h10l12 40z" fill="#f07a5a"/><path d="M5 24h24M9 12h16" stroke="#fff" stroke-width="4"/></g>
   </svg>`;

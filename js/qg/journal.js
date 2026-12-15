@@ -33,6 +33,10 @@
     ['diplome', '📜', 'Diplômé', 'Terminer un parcours guidé'],
     ['detective', '🕵️', 'Détective', 'Résoudre une mission'],
     ['legende', '🌟', 'Légende du hangar', 'Résoudre toutes les missions'],
+    ['facteur', '📦', 'Facteur du hangar', 'Livrer tous les colis d\'une livraison'],
+    ['vigilant', '🛡️', 'Vigilant', 'Repérer 3 colis piégés'],
+    ['logisticien', '🚚', 'Logisticien', 'Distribuer des colis lors de 5 livraisons différentes'],
+    ['sociable', '💬', 'Sociable', 'Laisser un message au Foyer'],
   ];
   // règles : libellé du résultat → succès
   const RULES = [
@@ -105,7 +109,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬' };
 
   function markdown() {
     const d = J.data;
