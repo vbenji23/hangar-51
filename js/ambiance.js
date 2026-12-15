@@ -57,7 +57,23 @@
   document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) S.ctx.suspend?.(); else if (S.on) S.ctx.resume?.(); });
 
   /* ================= haut-parleur et événements ================= */
-  const A = { timer: 0, evTimer: 0, clockT: 0, host: null, pa: null };
+  const A = { timer: 0, evTimer: 0, clockT: 0, host: null, pa: null, periode: null, heure: null };
+  // moments de la journée, reliés à l'horloge
+  const PERIODES = [
+    { id: 'nuit', de: 22, a: 6, nom: 'Nuit', ic: '🌙', salut: 'Bonne nuit' },
+    { id: 'matin', de: 6, a: 11, nom: 'Matin', ic: '🌅', salut: 'Bonjour' },
+    { id: 'journee', de: 11, a: 14, nom: 'Pleine journée', ic: '☀️', salut: 'Bonjour' },
+    { id: 'apresmidi', de: 14, a: 18, nom: 'Après-midi', ic: '🌤️', salut: 'Bon après-midi' },
+    { id: 'soir', de: 18, a: 22, nom: 'Soir', ic: '🌆', salut: 'Bonsoir' },
+  ];
+  const periode = (d = new Date()) => { const h = d.getHours(); return PERIODES.find(p => p.de < p.a ? h >= p.de && h < p.a : h >= p.de || h < p.a); };
+  const MOTS = {
+    matin: ['Ouverture des ailes du hangar. Les équipes du matin prennent leur poste.', 'Le café est prêt au Quartier général. Bonne matinée à tous.', 'Point du matin : vérifiez les alertes de la nuit au Centre SOC.'],
+    journee: ['Pleine journée au hangar : toutes les salles sont ouvertes.', 'La cafétéria sert le menu du jour.', 'Pic d\'activité : le quai de chargement tourne à plein régime.'],
+    apresmidi: ['Bon après-midi. Les livraisons continuent toutes les trente minutes au quai.', 'Après-midi calme : c\'est le bon moment pour une quête de la semaine.', 'Rappel de l\'après-midi : un correctif appliqué vaut mieux que dix reportés.'],
+    soir: ['Bonsoir. Les équipes de jour terminent, pensez à verrouiller vos postes.', 'Le soleil se couche sur la piste. Les balises de l\'héliport s\'allument.', 'Ce soir, la salle des archives lance les sauvegardes.'],
+    nuit: ['Le hangar passe en veille de nuit. Le garde commence sa ronde.', 'Équipe de nuit, le chat du hangar rôde dans les couloirs.', 'Nuit calme sur la piste. Les serveurs du sous-sol veillent.'],
+  };
   const annoncesOn = () => pref('h51-annonces', 'on') !== 'off';
   const pick = l => l[Math.floor(Math.random() * l.length)];
   const roomName = id => H.rooms[id] ? `la salle ${H.rooms[id].num} — ${H.rooms[id].name}` : 'le hangar';
@@ -87,7 +103,7 @@
     if (w === 'brouillard') l.push('Brouillard sur la piste : la tour de contrôle passe en procédure basse visibilité.');
     if (h >= 12 && h < 14) l.push('La cantine du Quartier général est ouverte.');
     if (h >= 18 || h < 6) l.push('Relève de l\'équipe de nuit. Le gardien commence sa ronde.');
-    if (h >= 8 && h < 10) l.push('Bonjour à toutes et à tous, le café est prêt au Quartier général.');
+    l.push(...MOTS[periode(d).id], ...MOTS[periode(d).id]);
     return pick(l);
   }
   function event() {
@@ -114,27 +130,34 @@
     A.host = host;
     // panneau du haut-parleur
     A.pa = document.createElement('div'); A.pa.className = 'pa'; A.pa.setAttribute('role', 'status'); A.pa.setAttribute('aria-live', 'polite');
-    A.pa.innerHTML = '<span class="pa-ic" aria-hidden="true">📢</span><span class="pa-lbl">Haut-parleur</span><span class="pa-txt"></span>';
+    A.pa.innerHTML = '<span class="pa-ic" aria-hidden="true">📢</span><span class="pa-lbl">Haut-parleur</span><span class="pa-txt"></span><span class="pa-moment" aria-label="Moment de la journée"></span>';
     host.parentElement.insertBefore(A.pa, host.previousElementSibling); // au-dessus de l'extérieur
     if (!annoncesOn()) A.pa.hidden = true;
     // horloge murale
     const clock = document.createElement('div'); clock.className = 'wall-clock'; clock.setAttribute('aria-hidden', 'true');
-    const tick = () => { const d = new Date(); clock.innerHTML = `<b>${String(d.getHours()).padStart(2, '0')}<i>:</i>${String(d.getMinutes()).padStart(2, '0')}</b><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span>`; };
-    tick(); A.clockT = setInterval(tick, 15000); host.appendChild(clock);
-    setTimeout(() => announce(first()), 1500);
+    A.periode = periode().id; A.heure = new Date().getHours();
+    const tick = () => {
+      const d = new Date(), p = periode(d), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+      clock.innerHTML = `<b>${hh}<i>:</i>${mm}</b><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span><em>${p.ic} ${p.nom}</em>`;
+      const m = A.pa?.querySelector('.pa-moment'); if (m) { m.innerHTML = `<span>${p.ic}</span><b>${p.nom}</b><time>${hh}:${mm}</time>`; m.dataset.p = p.id; }
+      // l'horloge pilote le haut-parleur : changement de moment, puis carillon à chaque heure pile
+      if (p.id !== A.periode) { A.periode = p.id; A.heure = d.getHours(); announce(`Il est ${d.getHours()} heures. ${p.salut} : le hangar passe en mode ${p.nom.toLowerCase()}. ${pick(MOTS[p.id])}`); }
+      else if (d.getHours() !== A.heure) { A.heure = d.getHours(); announce(`Il est ${d.getHours()} heures. ${pick(MOTS[p.id])}`); }
+    };
+    tick(); A.clockT = setInterval(tick, 1000); host.appendChild(clock);
+    if (Date.now() - (A.accueil || 0) > 10 * 60e3) { A.accueil = Date.now(); setTimeout(() => announce(first()), 1500); }
     const loop = () => { A.timer = setTimeout(() => { if (!document.hidden) event(); loop(); }, 22000 + Math.random() * 20000); };
     loop();
   }
   function first() {
-    const h = new Date().getHours();
-    const g = h < 6 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+    const d = new Date(), p = periode(d);
     const w = H.exterior?.meteo(), lbl = { degage: 'ciel dégagé', nuageux: 'temps nuageux', pluie: 'pluie', brouillard: 'brouillard', neige: 'neige' }[w] || '';
-    return `${g} et bienvenue au Hangar 51. Météo sur la piste : ${lbl}.`;
+    return `${p.salut} et bienvenue au Hangar 51. Il est ${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}, ${p.nom.toLowerCase()} au hangar. Météo sur la piste : ${lbl}.`;
   }
   function stop() { clearTimeout(A.timer); clearInterval(A.clockT); A.pa?.remove(); A.pa = null; A.host = null; }
 
   H.ambiance = {
-    hall, stop, announce, event,
+    hall, stop, announce, event, periode, PERIODES,
     sound: { set: setSound, wanted: soundWanted, get on() { return S.on; }, volume(v) { setPref('h51-volume', v); if (S.master) S.master.gain.value = +v; }, chime, alarm },
     annonces: { on: annoncesOn, set(v) { setPref('h51-annonces', v ? 'on' : 'off'); if (A.pa) A.pa.hidden = !v; } },
   };

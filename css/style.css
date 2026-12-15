@@ -614,3 +614,15 @@ details.recus summary{cursor:pointer}
 .quai-zone{position:relative}
 @keyframes colisnuit{50%{transform:translateY(-4px);box-shadow:0 0 28px #bb6bd9}}
 @media (prefers-reduced-motion:reduce){.hangar.veille .wing,.hangar.veille .qg,.at-slot,.nuit-chat,.colis-nuit{animation:none}}
+
+/* v19 : haut-parleur relié à l'horloge */
+.pa-txt{flex:1;min-width:0}
+.pa-moment{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:13px;white-space:nowrap}
+.pa-moment time{font-family:var(--mono);color:#ff5b4a;font-weight:700}
+.pa-moment[data-p=matin]{background:linear-gradient(90deg,#f2a65a33,#7fb9e633)}
+.pa-moment[data-p=journee]{background:linear-gradient(90deg,#ffe28a44,#7fb9e633)}
+.pa-moment[data-p=apresmidi]{background:linear-gradient(90deg,#7fb9e633,#f2c23033)}
+.pa-moment[data-p=soir]{background:linear-gradient(90deg,#33285a55,#f07a5a44)}
+.pa-moment[data-p=nuit]{background:linear-gradient(90deg,#0b122088,#1e2a3c88);color:#e8e3d6}
+.wall-clock em{font-style:normal;font-size:10px;color:#f2c230;letter-spacing:.06em;white-space:nowrap}
+@media (max-width:600px){.pa{flex-wrap:wrap}.pa-moment{margin-left:0}}

@@ -119,6 +119,10 @@ Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut
 - **Le bureau du directeur** (Quartier général) : une salle secrète qui ne s'ouvre qu'au grade Expert. Quatre dossiers confidentiels donnent chacun un chiffre du coffre, et le dernier est chiffré en César. Le coffre contient l'énigme de mi-parcours et la clé du directeur.
 - **La nuit vivante** : de 20h à 6h30, ou quand la Régie force la nuit, le hangar passe en veille. Les zones s'allument à tour de rôle, le garde fait sa ronde à la lampe torche, et des événements rares arrivent : un chat noir à caresser, un néon qui grésille, une livraison spéciale au quai.
 
+### Haut-parleur et horloge
+
+Le haut-parleur est relié à l'horloge du hangar et affiche en permanence le moment de la journée et l'heure : Matin (6h-11h), Pleine journée (11h-14h), Après-midi (14h-18h), Soir (18h-22h) ou Nuit (22h-6h). À chaque changement de moment, il fait une annonce (« Il est 14 heures. Bon après-midi : le hangar passe en mode après-midi… »), puis il sonne à chaque heure pile. Ses messages changent selon le moment de la journée.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :
