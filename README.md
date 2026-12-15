@@ -113,6 +113,12 @@ Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut
 - **Quêtes de la semaine** : chaque lundi, trois défis tirés au sort (livrer des colis, réparer des pannes, marquer des points à l'arcade, boire des cafés, poser des questions à Atlas…). Chaque quête accomplie rapporte 40 points d'expérience.
 - **Badge d'employé** : une carte d'accès avec avatar à composer (casque, tenue, peau, accessoire), service, matricule et grade. Le badge se télécharge en image PNG. Le grade (de Stagiaire à Légende du hangar) monte avec les succès, les quêtes, les pannes réparées et les salles visitées.
 
+## Atelier, bureau du directeur et nuit vivante
+
+- **L'atelier** (annexes) : trois montages à assembler par glisser-déposer (ou clic) : un serveur Raspberry Pi, une station radio SDR et une station météo ESP32. Le bac contient des pièces pièges. Chaque pièce posée explique son rôle, et chaque montage réussi rejoint la vitrine du hall.
+- **Le bureau du directeur** (Quartier général) : une salle secrète qui ne s'ouvre qu'au grade Expert. Quatre dossiers confidentiels donnent chacun un chiffre du coffre, et le dernier est chiffré en César. Le coffre contient l'énigme de mi-parcours et la clé du directeur.
+- **La nuit vivante** : de 20h à 6h30, ou quand la Régie force la nuit, le hangar passe en veille. Les zones s'allument à tour de rôle, le garde fait sa ronde à la lampe torche, et des événements rares arrivent : un chat noir à caresser, un néon qui grésille, une livraison spéciale au quai.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

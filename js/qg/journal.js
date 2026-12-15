@@ -37,6 +37,13 @@
     ['vigilant', '🛡️', 'Vigilant', 'Repérer 3 colis piégés'],
     ['logisticien', '🚚', 'Logisticien', 'Distribuer des colis lors de 5 livraisons différentes'],
     ['sociable', '💬', 'Sociable', 'Laisser un message au Foyer'],
+    ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
+    ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
+    ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],
+    ['cle-directeur', '🗝️', 'Clé du directeur', 'Ouvrir le coffre du directeur'],
+    ['noctambule', '🦉', 'Noctambule', 'Assister à 3 événements de nuit au hangar'],
+    ['ami-chat', '🐈‍⬛', 'Ami des chats', 'Caresser le chat noir du hangar'],
+    ['livraison-nuit', '🌙', 'Livraison de minuit', 'Ouvrir une livraison spéciale de nuit'],
     ['quete', '🎯', 'Aventurier', 'Accomplir une quête de la semaine'],
     ['hebdo', '🗓️', 'Semaine parfaite', 'Accomplir les trois quêtes d\'une même semaine'],
     ['identifie', '🪪', 'Identifié', 'Mettre ton nom sur ton badge d\'employé'],
@@ -120,7 +127,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙' };
 
   function markdown() {
     const d = J.data;

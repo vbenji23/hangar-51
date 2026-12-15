@@ -5,6 +5,9 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['raspberry','pi ','sdr','esp32','atelier','montage'], 'À l\'atelier, chaque montage se construit pièce par pièce : glisse une pièce sur son emplacement (ou clique la pièce puis l\'emplacement). Les pièces inutiles du bac sont des pièges. Les montages réussis s\'exposent dans la vitrine du hall.'],
+    [['directeur','bureau','coffre'], 'Le bureau du directeur s\'ouvre au grade Expert (niveau 4). À l\'intérieur, chaque dossier donne un chiffre du coffre, dans l\'ordre. Le dernier est chiffré par décalage : la salle crypto a un outil César qui essaie les 25 décalages.'],
+    [['nuit','veille','chat','neon','néon'], 'La nuit (de 20h à 6h30, ou en forçant la nuit dans la Régie), le hangar passe en veille : les zones s\'éclairent tour à tour, le garde fait sa ronde, et de temps en temps un chat traverse, un néon grésille ou une livraison spéciale arrive au quai.'],
     [['grade','experience','expérience','xp','niveau','promotion','quete','quête'], 'Ton grade monte avec ton expérience : 50 points par succès, 40 par quête de la semaine, 25 par panne réparée, 10 par salle visitée, et 1 par événement du journal (300 max). Les grades : Stagiaire, Technicien, Analyste, Expert, Chef d\'équipe, Chef de hangar, puis Légende du hangar. Les quêtes changent chaque lundi.'],
     [['pue','refroidissement','surchauffe','climatiseur','allee chaude','allée chaude'], 'Le PUE (Power Usage Effectiveness) divise l\'énergie totale du data center par celle des serveurs : 1,0 serait parfait, 1,3 à 1,6 est courant. Pour refroidir efficacement, on alterne allées froides (devant les baies) et allées chaudes (derrière), et on prévoit un climatiseur de plus que nécessaire (N+1).'],
     [['onduleur','ups','groupe electrogene','groupe électrogène','coupure de courant'], 'L\'onduleur (UPS) alimente les serveurs sur batterie dès que le courant tombe, quelques minutes seulement. Le groupe électrogène démarre, se stabilise (230 V, 50 Hz), puis l\'inverseur de source bascule la charge sur lui. On le teste chaque mois en charge réelle.'],
@@ -26,6 +29,8 @@ const Atlas = (() => {
   const SUGGEST = {
     quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
     foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
+    atelier: ['Pourquoi une bonne alimentation pour un Pi ?', 'C\'est quoi une clé SDR ?', 'Comment sécuriser un ESP32 ?'],
+    directeur: ['Comment entrer dans le bureau ?', 'Comment décoder un message César ?', 'Comment monter en grade ?'],
     quetes: ['Comment gagner de l\'expérience ?', 'Quand changent les quêtes ?', 'Comment livrer des colis ?'],
     badge: ['Comment monter en grade ?', 'Quels sont les grades ?', 'Comment télécharger mon badge ?'],
     datacenter: ['C\'est quoi le PUE ?', 'Pourquoi des allées chaudes et froides ?', 'Que faire en cas de surchauffe ?'],

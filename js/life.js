@@ -114,6 +114,7 @@
     if (!host || !on() || reduced()) return;
     L.host = host; L.root = document.createElement('div'); L.root.className = 'life'; L.root.setAttribute('aria-hidden', 'true'); host.appendChild(L.root);
     const build = () => {
+      if (!L.root || !host.isConnected) return;
       L.graph = buildGraph(host); if (!L.graph) return;
       L.root.innerHTML = ''; L.agents = [];
       const small = host.clientWidth < 700, night = H.theme?.mode() !== 'jour';

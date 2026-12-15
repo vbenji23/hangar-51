@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'directeur', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -36,7 +36,7 @@
             <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
             <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
         <section class="wing annexes" style="--w:#56ccf2"><header><span class="stencil" style="color:#56ccf2">Annexes</span><span class="hint" style="margin:0">Le toit, le garage et la cafétéria</span></header>
-          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
+          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade'], ['atelier', 'L\'atelier', 'Impression 3D · Labo électronique · Montages']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div>${H.atelier.vitrine()}</section>
         <section class="wing soussol ${H.soussol?.active() ? 'en-panne' : ''}" style="--w:#bb6bd9"><header><span class="stencil" style="color:#bb6bd9">▼ Sous-sol · niveau -1</span><span class="hint" style="margin:0">${H.soussol?.active() ? `<b class="ss-flash">⚠ Panne : ${H.soussol.PANNES[H.soussol.active().lieu]}</b>` : 'Data center, énergie et archives'}</span></header>
           <div class="annexes-grid">${[['datacenter', 'Le data center', '24 baies · Climatisation · Carte thermique'], ['groupe', 'Le groupe électrogène', 'Onduleurs · Secours · Test mensuel'], ['archives', 'La salle des archives', 'Sauvegardes · Règle 3-2-1 · Mémoire du hangar']].map(([id, n, t]) => `<button class="qg-tile annexe-tile ss-tile ${H.soussol?.active()?.lieu === id ? 'alarme' : ''}" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
       </div>
@@ -47,7 +47,7 @@
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
-    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); });
+    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); });
     if (H.foyer && H.config?.foyerUrl) H.foyer.fetchMessages().then(r => {
       const el = H.$('#hall-foyer', v); if (!el || !el.isConnected) return;
       const nouv = Math.max(0, r.messages.length - H.foyer.vu()), der = r.messages[r.messages.length - 1];
@@ -62,7 +62,7 @@
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
     const [id, tab] = raw.split(/-(.+)/);
-    H.life?.stop(); H.ambiance?.stop();
+    H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';
@@ -87,6 +87,7 @@
     if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
     if (id === 'regie') return 'Sauvegardes et ambiance';
     if (id === 'quetes') { const q = H.equipe.quetes(); return `${q.filter(x => x.ok).length}/3 cette semaine`; }
+    if (id === 'directeur') return H.directeur.ouvert() ? '🔓 Accès autorisé' : '🔒 Réservé au grade Expert';
     if (id === 'badge') { const g = H.equipe.grade(); return `${g.nom} · ${g.xp} points`; }
     return '';
   }
@@ -122,6 +123,8 @@
     items.push({ id: 'archives', tab: null, label: 'La salle des archives', sub: 'Sous-sol : sauvegardes et restauration', kw: 'sauvegarde backup restauration bande 3-2-1 rancongiciel sous-sol' });
     items.push({ id: 'quetes', tab: null, label: 'Quêtes de la semaine', sub: 'Trois défis qui changent chaque lundi', kw: 'defi quete semaine objectif xp' });
     items.push({ id: 'badge', tab: null, label: 'Badge d\'employé', sub: 'Ta carte du hangar, ton avatar et ton grade', kw: 'avatar carte profil grade niveau pseudo' });
+    items.push({ id: 'atelier', tab: null, label: 'L\'atelier', sub: 'Impression 3D et labo électronique : assembler des montages', kw: 'raspberry pi sdr radio esp32 montage electronique impression 3d' });
+    items.push({ id: 'directeur', tab: null, label: 'Bureau du directeur', sub: 'Salle secrète réservée au grade Expert', kw: 'directeur coffre secret enigme' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 

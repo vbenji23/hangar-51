@@ -559,3 +559,58 @@ details.recus summary{cursor:pointer}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0}
 .sw.on{outline:3px solid var(--accent);outline-offset:2px}
 .badge-layout label{display:block;margin-top:10px}
+
+/* v18 : atelier, bureau du directeur, nuit vivante */
+.annexes .annexes-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.vitrine{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px dashed color-mix(in srgb,#56ccf2 50%,transparent);border-radius:6px;background:linear-gradient(180deg,#56ccf210,transparent)}
+.vit-obj{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--text);box-shadow:0 6px 12px -8px #56ccf2}
+.vit-obj span{font-size:26px;line-height:1.1}.vit-obj small{font-size:11px;color:var(--muted);text-align:center}
+.vit-obj.vide{opacity:.5;box-shadow:none}.vit-obj.vide span{font-size:20px;color:var(--muted)}
+.at-projets{margin:10px 0;flex-wrap:wrap}
+.at-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.at-layout{grid-template-columns:1fr}}
+.at-plan{position:relative;background:#14181e;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.at-plan svg{display:block;width:100%;height:auto}
+.at-plan.fini{box-shadow:0 0 0 3px var(--ok),0 0 30px #6fcf7f66}
+.at-slot{position:absolute;border:2px dashed #f2c230;background:#f2c23022;border-radius:6px;color:#f2c230;font:700 18px ui-monospace,monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;animation:slotpulse 2s ease-in-out infinite}
+.at-slot.survol{background:#f2c23055;transform:scale(1.04)}
+.at-slot.rempli{border:2px solid #6fcf7f;background:#0e1218dd;color:#e8e3d6;animation:none;cursor:default}
+.at-slot small{font:600 10px Inter,system-ui,sans-serif;color:#bfe6c9;text-align:center;line-height:1.1}
+@keyframes slotpulse{50%{background:#f2c23040}}
+.at-pieces{display:flex;flex-direction:column;gap:6px}
+.at-piece{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;color:var(--text);font:inherit;cursor:grab}
+.at-piece:hover,.at-piece.on{border-color:var(--accent)}.at-piece.on{background:color-mix(in srgb,var(--accent) 15%,var(--panel2))}.at-piece.drag{opacity:.4}
+.at-fb{min-height:44px;margin-top:10px;font-size:14px}.at-fb.ok{color:var(--ok)}.at-fb.bad{color:var(--bad)}
+.dir-porte{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dir-svg{width:180px;flex:none;display:block;margin:0 auto}
+.dossiers{display:grid;gap:6px}
+.dossier{display:flex;gap:10px;align-items:center;text-align:left;background:#e9dcc0;color:#3a2a14;border:1px solid #c9b48a;border-radius:4px;padding:10px;font:inherit;font-weight:600;cursor:pointer}
+.dossier.lu{opacity:.75}.dossier:hover{border-color:#a87b00}
+.dir-doc{margin-top:12px}
+.papier{position:relative;background:#f7f1e1;color:#2b2416;padding:16px 18px;border-radius:3px;box-shadow:0 8px 18px #0005;font-family:Georgia,serif;white-space:pre-wrap}
+.papier b{display:block;margin-bottom:8px;font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.05em}
+.papier .hint{font-family:Inter,system-ui,sans-serif;white-space:normal}
+.tampon{position:absolute;top:10px;right:12px;border:3px solid #c0392b;color:#c0392b;font:800 12px ui-monospace,monospace;padding:2px 8px;transform:rotate(8deg);opacity:.8}
+.code-roues{display:flex;gap:10px;justify-content:center;margin:8px 0 12px}
+.roue{display:flex;flex-direction:column;align-items:center;background:#15181c;border:2px solid #5b6270;border-radius:6px;padding:4px}
+.roue b{font:800 28px ui-monospace,monospace;color:#f2c230;padding:4px 10px}
+.roue button{background:none;border:0;color:#cfd6de;cursor:pointer;font-size:14px;padding:2px 10px}
+.coffre.secoue{animation:secoue .4s}@keyframes secoue{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.coffre.ouvert{border-color:#c9a24a;box-shadow:0 0 0 2px #c9a24a55}
+.lettre p{margin:0}
+/* nuit vivante */
+.hangar.veille .wing,.hangar.veille .qg{animation:veille 24s ease-in-out infinite;position:relative}
+.hangar.veille .wing-nord{animation-delay:0s}.hangar.veille .wing-ouest{animation-delay:-4s}.hangar.veille .qg{animation-delay:-8s}.hangar.veille .wing-est{animation-delay:-12s}.hangar.veille .wing-sud{animation-delay:-16s}.hangar.veille .wing-formation{animation-delay:-20s}
+.hangar.veille .quai-zone,.hangar.veille .annexes,.hangar.veille .soussol{animation-delay:-6s}
+@keyframes veille{0%,30%,100%{filter:brightness(.55) saturate(.7)}10%,22%{filter:none}}
+.hangar.veille .wing.neon-panne,.hangar.veille .qg.neon-panne,.wing.neon-panne{animation:neon .35s steps(2) 12!important}
+@keyframes neon{0%{filter:brightness(.25)}50%{filter:brightness(1.15)}}
+.veille-tag{position:absolute;top:-12px;right:16px;background:#15181c;color:#cfd6de;border:1px solid #3a4352;border-radius:999px;padding:2px 10px;font-size:12px;z-index:3}
+.nuit-chat{position:absolute;left:-70px;z-index:6;background:none;border:0;padding:0;cursor:pointer;animation:chat 12s linear forwards}
+.nuit-chat .pattes{animation:pattes .3s steps(2) infinite}.nuit-chat .queue{animation:queue 1s ease-in-out infinite;transform-origin:10px 24px}
+.nuit-chat.miaou{animation-play-state:paused}.nuit-chat.miaou::after{content:"miaou ♥";position:absolute;top:-18px;left:20px;font-size:12px;color:#f2c230;white-space:nowrap}
+@keyframes chat{to{left:calc(100% + 70px)}}@keyframes pattes{50%{transform:translateX(2px)}}@keyframes queue{50%{transform:rotate(14deg)}}
+.colis-nuit{position:absolute;right:20px;top:-14px;z-index:5;display:flex;flex-direction:column;align-items:center;background:#15181c;border:2px solid #bb6bd9;border-radius:8px;padding:4px 10px;color:#e8e3d6;cursor:pointer;box-shadow:0 0 18px #bb6bd9aa;animation:colisnuit 1.6s ease-in-out infinite}
+.colis-nuit span{font-size:22px}.colis-nuit small{font-size:11px}
+.quai-zone{position:relative}
+@keyframes colisnuit{50%{transform:translateY(-4px);box-shadow:0 0 28px #bb6bd9}}
+@media (prefers-reduced-motion:reduce){.hangar.veille .wing,.hangar.veille .qg,.at-slot,.nuit-chat,.colis-nuit{animation:none}}
