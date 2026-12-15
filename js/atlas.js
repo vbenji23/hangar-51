@@ -5,6 +5,9 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['colis','livraison','quai','camion'], 'Toutes les 30 minutes (à l\'heure pile et à la demie), un camion dépose au quai un colis par salle. Ouvre chaque colis puis livre-le à sa salle : il apparaît dans la liste « colis reçus » de la salle. Deux ou trois colis sont piégés à chaque livraison : ceux-là, on les signale au SOC sans les ouvrir.'],
+    [['usb','cle usb','clé usb','suspect','piege','piégé'], 'Un objet trouvé ou envoyé sans raison (clé USB, câble, chargeur, QR code) est un classique de l\'ingénierie sociale : il peut contenir un logiciel malveillant ou se faire passer pour un clavier. Règle d\'or : on ne le branche pas, on le remet à l\'équipe sécurité.'],
+    [['foyer','message','mur','post-it'], 'Le Foyer est la salle commune du hangar : chacun peut y laisser un message public sur le mur. Le propriétaire reçoit un e-mail à chaque nouveau message et peut masquer un message en cochant la colonne « Masqué » de sa feuille Google. N\'y écris ni mot de passe, ni adresse, ni téléphone.'],
     [['bonjour','salut','hello','coucou'], 'Salut ! Je suis Atlas, l\'IA du hangar. Choisis une salle, lance un outil, puis clique sur « Demander à Atlas » : je verrai ton résultat et je t\'expliquerai quoi en faire.'],
     [['qui es','tu es qui','atlas'], 'Je suis Atlas, l\'assistant du Hangar 51. En mode hors ligne je réponds avec ma base intégrée. Branche-moi sur Ollama (⚙) pour des réponses libres générées par un vrai modèle, sans que rien ne quitte ta machine.'],
     [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
@@ -13,6 +16,8 @@ const Atlas = (() => {
     [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 24 salles en cinq ailes. Nord (analyse) : chimie, rétro-ingénierie, crypto, stéganographie, forensic, hasard. Ouest (infrastructure) : serveurs, réseau, Linux, Windows, cloud, certificats. Est (applications) : web, API, dépendances, DevSecOps, vulnérabilités. Sud (défense) : OSINT, courrier, vie privée, SOC, détection, crise. Formation : salle de cours. Au Quartier général : journal de bord, missions, trophées et régie. Astuce : Ctrl K pour chercher un outil.'],
   ];
   const SUGGEST = {
+    quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
+    foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
     serveurs: ['Explique le CIDR', 'Que fait nmap -sS ?', 'Quels ports sont dangereux ?'],
     chimie: ['Comment reconnaître du Base64 ?', 'Comment casser un XOR ?', 'À quoi sert l\'entropie ?'],

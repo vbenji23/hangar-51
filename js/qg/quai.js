@@ -101,6 +101,8 @@
   // colis reçus, affichés en haut de chaque salle
   H.quai = {
     state, waiting, left, slotNow,
+    pourSalle: id => state().colis.some(c => c.room === id && !c.suspect && (c.status === 'attente' || c.status === 'ouvert')),
+    depuis: () => Date.now() - slotNow() * SLOT,
     recus: id => (load()?.recus || {})[id] || [],
     strip(id) {
       const r = H.quai.recus(id); if (!r.length) return '';

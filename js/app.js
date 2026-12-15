@@ -15,7 +15,7 @@
   function hall(v) {
     const visited = H.journal.data.stats.visited || [];
     const badges = Object.keys(H.journal.data.badges).length;
-    const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><span class="ti">${H.icon(id)}</span><i class="led ${visited.includes(id) ? '' : 'off'}"></i><div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
+    const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><span class="ti">${H.icon(id)}</span><i class="led ${visited.includes(id) ? '' : 'off'}"></i>${H.quai.pourSalle(id) ? `<span class="colis-badge" title="Un colis attend cette salle au quai">📦</span>` : ''}<div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
     const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
       <p>${LAYOUT.length} salles réparties en cinq ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
@@ -32,9 +32,9 @@
         </section>
         ${wing(WINGS[2])}${wing(WINGS[3])}${wing(WINGS[4])}
         <section class="wing dock quai-zone" style="--w:#f2c230"><header><span class="stencil">Quai de chargement</span><span class="hint" style="margin:0">Livraisons et salle commune</span></header>
-          <div class="quai-grid"><div class="dock-art-wrap">${H.dock(H.quai.waiting())}</div>
+          <div class="quai-grid"><div class="dock-art-wrap ${H.quai.depuis() < 180000 ? 'arrive' : ''}">${H.dock(H.quai.waiting())}</div>
             <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
-            <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0">Salle commune · laisse un message</span></button></div></section>
+            <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
@@ -44,6 +44,12 @@
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
     requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); });
+    if (H.foyer && H.config?.foyerUrl) H.foyer.fetchMessages().then(r => {
+      const el = H.$('#hall-foyer', v); if (!el || !el.isConnected) return;
+      const nouv = Math.max(0, r.messages.length - H.foyer.vu()), der = r.messages[r.messages.length - 1];
+      el.textContent = der ? `${r.messages.length} message(s) au mur · dernier de ${der.pseudo} : « ${der.message.slice(0, 50)}${der.message.length > 50 ? '…' : ''} »` : 'Le mur est vide : sois le premier !';
+      if (nouv) { const b = document.createElement('span'); b.className = 'foyer-new'; b.textContent = nouv + ' nouveau' + (nouv > 1 ? 'x' : ''); el.closest('.foyer-tile').appendChild(b); }
+    }).catch(() => {});
     const qi = setInterval(() => { const el = H.$('#hall-quai-left', v); if (!el || !el.isConnected) return clearInterval(qi); el.textContent = H.quai.left(); H.$('#hall-quai-n', v).textContent = H.quai.waiting(); }, 1000);
   }
 

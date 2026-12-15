@@ -21,6 +21,13 @@
     return { ok: true, mode: 'google' };
   }
 
+  const VU = 'h51-foyer-vu';
+  H.foyer = {
+    fetchMessages,
+    vu: () => +(localStorage.getItem(VU) || 0),
+    marquer: n => { try { localStorage.setItem(VU, n); } catch {} },
+  };
+
   H.view('foyer', {
     title: 'Le Foyer', icon: 'foyer', sub: 'La salle commune : laisse un message',
     render(v) {
@@ -52,6 +59,7 @@
         const box = H.$('#fy-list', v);
         try {
           const r = await fetchMessages();
+          H.foyer.marquer(r.messages.length);
           box.innerHTML = r.messages.length ? '' : '<p class="hint">Le mur est vide. Sois le premier à laisser un mot !</p>';
           r.messages.slice().reverse().forEach((x, i) => {
             const n = document.createElement('div'); n.className = 'postit'; n.style.setProperty('--r', ((i * 37) % 7 - 3) + 'deg'); n.style.setProperty('--c', ['#fff6b3', '#d9f0ff', '#ffd9d0', '#e1f2e5', '#f2e3ff'][i % 5]);
@@ -63,6 +71,7 @@
         } catch (e) { box.innerHTML = `<p class="tag bad">Impossible de lire le mur (${H.esc(e.message)}).</p><p class="hint">Vérifie ta connexion. Dans l'aperçu Claude, les échanges avec Google sont bloqués : ouvre le hangar depuis GitHub Pages.</p>`; }
       };
       H.$('#fy-refresh', v).onclick = list;
+      const auto = setInterval(() => { if (!v.isConnected) return clearInterval(auto); if (document.visibilityState === 'visible') list(); }, 30000);
       H.$('#fy-form', v).onsubmit = async e => {
         e.preventDefault();
         const pseudo = p.value.trim(), message = m.value.trim();
