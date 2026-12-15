@@ -2,10 +2,10 @@
 (() => {
   // architecture : quatre ailes autour du Quartier général
   const WINGS = [
-    { id: 'nord', name: 'Aile Nord', theme: 'Laboratoires d\'analyse', rooms: ['chimie', 'retro', 'crypto', 'stegano'] },
-    { id: 'ouest', name: 'Aile Ouest', theme: 'Infrastructure', rooms: ['serveurs', 'certificats', 'windows'] },
-    { id: 'est', name: 'Aile Est', theme: 'Applications', rooms: ['web', 'devsecops', 'vuln'] },
-    { id: 'sud', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'soc', 'detection'] },
+    { id: 'nord', color: '#4fc3d9', name: 'Aile Nord', theme: 'Laboratoires d\'analyse', rooms: ['chimie', 'retro', 'crypto', 'stegano'] },
+    { id: 'ouest', color: '#6c9cf0', name: 'Aile Ouest', theme: 'Infrastructure', rooms: ['serveurs', 'certificats', 'windows'] },
+    { id: 'est', color: '#f07a5a', name: 'Aile Est', theme: 'Applications', rooms: ['web', 'devsecops', 'vuln'] },
+    { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'soc', 'detection'] },
   ];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
@@ -13,20 +13,23 @@
   function hall(v) {
     const visited = H.journal.data.stats.visited || [];
     const badges = Object.keys(H.journal.data.badges).length;
-    const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><i class="led ${visited.includes(id) ? '' : 'off'}"></i><div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
-    const wing = w => `<section class="wing wing-${w.id}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
+    const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><span class="ti">${H.icon(id)}</span><i class="led ${visited.includes(id) ? '' : 'off'}"></i><div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
+    const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
       <p>${LAYOUT.length} salles réparties en quatre ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
       <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button></div></div>
+      ${H.facade()}
       <div class="hangar">
+        <div class="ceiling" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+        <i class="pillar p1" aria-hidden="true"></i><i class="pillar p2" aria-hidden="true"></i><i class="pillar p3" aria-hidden="true"></i><i class="pillar p4" aria-hidden="true"></i>
         ${wing(WINGS[0])}${wing(WINGS[1])}
         <section class="wing qg"><header><span class="stencil">Quartier général</span><span class="hint" style="margin:0">Centre de commandement</span></header>
-          <button class="qg-tile" data-view="journal"><span class="qg-ic">📒</span><b>Journal de bord</b><span class="hint" style="margin:0">${H.journal.data.entries.length} récit(s) · ${H.notebook.list().length} résultat(s) épinglé(s)</span></button>
-          <button class="qg-tile" data-qg="atlas"><span class="qg-ic">◉</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button>
+          <button class="qg-tile" data-view="journal"><span class="qg-ic">${H.icon('journal')}</span><b>Journal de bord</b><span class="hint" style="margin:0">${H.journal.data.entries.length} récit(s) · ${H.notebook.list().length} résultat(s) épinglé(s)</span></button>
+          <button class="qg-tile" data-qg="atlas"><span class="qg-ic">${H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button>
           <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>succès</span></div></div>
         </section>
         ${wing(WINGS[2])}${wing(WINGS[3])}
-        <div class="dock"><b>▲</b> QUAI DE CHARGEMENT · ENTRÉE <b>▲</b></div>
+        <div class="dock">${H.dock()}</div>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
@@ -51,7 +54,9 @@
     else {
       H.journal.visit(id);
       const head = document.createElement('div'); head.className = 'room-head';
-      head.innerHTML = `<div><div class="stencil">${wingOf(id)} · Salle ${room.num}</div><h1>${room.name}</h1><p>${room.intro}</p></div>`;
+      const w = WINGS.find(x => x.rooms.includes(id)) || {};
+      head.innerHTML = `<div><div class="stencil" style="color:${w.color}">${wingOf(id)} · Salle ${room.num}</div><h1>${room.name}</h1><p>${room.intro}</p></div>` + H.banner(id, w.color || '#f2c230');
+      head.style.setProperty('--w', w.color || '#f2c230');
       const body = document.createElement('div'); v.append(head, body); room.render(body);
     }
     Atlas.setRoom(H.current);
