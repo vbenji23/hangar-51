@@ -37,6 +37,11 @@
     ['vigilant', '🛡️', 'Vigilant', 'Repérer 3 colis piégés'],
     ['logisticien', '🚚', 'Logisticien', 'Distribuer des colis lors de 5 livraisons différentes'],
     ['sociable', '💬', 'Sociable', 'Laisser un message au Foyer'],
+    ['grimpeur', '🪜', 'Grimpeur', 'Monter sur le toit du hangar'],
+    ['visiteur', '🗺️', 'Tour des annexes', 'Visiter le toit, le garage et la cafétéria'],
+    ['mecano', '🔧', 'Mécano', 'Faire l\'entretien de tous les véhicules'],
+    ['cafeine', '☕', 'Caféiné', 'Boire 10 cafés à la cafétéria'],
+    ['arcade', '🕹️', 'Roi de l\'arcade', 'Marquer 15 points à Hameçon Express'],
   ];
   // règles : libellé du résultat → succès
   const RULES = [
@@ -109,7 +114,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️' };
 
   function markdown() {
     const d = J.data;

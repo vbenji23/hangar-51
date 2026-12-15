@@ -35,11 +35,13 @@
           <div class="quai-grid"><div class="dock-art-wrap ${H.quai.depuis() < 180000 ? 'arrive' : ''}">${H.dock(H.quai.waiting())}</div>
             <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
             <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
+        <section class="wing annexes" style="--w:#56ccf2"><header><span class="stencil" style="color:#56ccf2">Annexes</span><span class="hint" style="margin:0">Le toit, le garage et la cafétéria</span></header>
+          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
     H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
-    H.$$('.quai-zone [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
+    H.$$('.quai-zone [data-view], .annexes [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
@@ -62,7 +64,7 @@
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';
-    H.$('#crumbs').innerHTML = room ? `<a href="#">Hall</a> / ${wingOf(id)} / Salle ${room.num} — ${room.name}` : view ? `<a href="#">Hall</a> / Quartier général / ${view.title}` : '';
+    H.$('#crumbs').innerHTML = room ? `<a href="#">Hall</a> / ${wingOf(id)} / Salle ${room.num} — ${room.name}` : view ? `<a href="#">Hall</a> / ${view.zone || 'Quartier général'} / ${view.title}` : '';
     H.wantTab = tab || null;
     if (view) view.render(v);
     else if (!room) hall(v);
@@ -108,6 +110,9 @@
     items.push({ id: 'trophees', tab: null, label: 'Salle des trophées', sub: 'Quartier général · succès en vitrine', kw: 'badges succes grade' });
     items.push({ id: 'quai', tab: null, label: 'Quai de chargement', sub: 'Colis à ouvrir et distribuer toutes les 30 minutes', kw: 'colis livraison paquet distribuer' });
     items.push({ id: 'foyer', tab: null, label: 'Le Foyer', sub: 'Salle commune · laisser un message', kw: 'message livre d or commentaire salle commune' });
+    items.push({ id: 'toit', tab: null, label: 'Le toit', sub: 'Héliport, panneaux solaires, antennes, télescope', kw: 'helicoptere heliport etoiles solaire antenne' });
+    items.push({ id: 'garage', tab: null, label: 'Le garage', sub: 'Les véhicules du hangar et leur entretien', kw: 'voiture camion drone vehicule entretien' });
+    items.push({ id: 'cafeteria', tab: null, label: 'La cafétéria', sub: 'Café, menu du jour, borne d\'arcade Hameçon Express', kw: 'cafe arcade jeu phishing menu pause' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 

@@ -466,3 +466,50 @@ details.recus summary{cursor:pointer}
 @keyframes phare{50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.room-tile .colis-badge,.dock-art-wrap.arrive .camion,.dock-art-wrap.arrive .phare{animation:none}}
 .dock-art-wrap.arrive .dk-label{opacity:0}
+
+/* v15 : annexes */
+.hangar{grid-template-areas:"nord nord nord" "ouest qg est" "sud sud sud" "formation formation formation" "dock dock dock" "annexes annexes annexes"}
+@media (max-width:1100px){.hangar{grid-template-areas:"qg qg" "nord nord" "ouest est" "sud sud" "formation formation" "dock dock" "annexes annexes"}}
+@media (max-width:900px){.hangar{grid-template-areas:"qg" "nord" "ouest" "est" "sud" "formation" "dock" "annexes"}}
+.hangar .annexes{grid-area:annexes;border-color:color-mix(in srgb,#56ccf2 45%,transparent)}
+.annexes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.annexes-grid{grid-template-columns:1fr}}
+.annexe-tile .qg-ic{width:34px;height:34px;color:#56ccf2}
+.ax-layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.ax-layout{grid-template-columns:1fr}}
+.ax-stage{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.ax-scene{display:block;width:100%;height:auto}
+.ax-hot{cursor:pointer;outline:none}.ax-hot:hover,.ax-hot:focus-visible{filter:drop-shadow(0 0 6px #f2c230)}
+.ax-info.pop{animation:axpop .35s ease}@keyframes axpop{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+.ax-list{margin:6px 0;padding-left:18px;font-size:14px}.ax-list li{margin:4px 0}
+.ax-jauge{height:10px;background:var(--well);border:1px solid var(--line);border-radius:6px;overflow:hidden}.ax-jauge i{display:block;height:100%;background:linear-gradient(90deg,#6fcf7f,#f2c230)}.ax-jauge.bas i{background:#eb5757}
+.twinkle{animation:twk 2.6s ease-in-out infinite}@keyframes twk{50%{opacity:.15}}
+.helico .rotor{transform-origin:62px 0;animation:rotor .18s linear infinite}@keyframes rotor{50%{transform:scaleX(.15)}}
+.helico.arrive{animation:heli-in 6s ease-out both}@keyframes heli-in{from{transform:translate(500px,-260px)}to{transform:none}}
+.helico.part{animation:heli-out 6s ease-in both}@keyframes heli-out{to{transform:translate(-500px,-260px)}}
+.helico.pose .rotor{animation-duration:.9s}
+.ondes{animation:ondes 2s ease-out infinite;transform-origin:790px 116px}@keyframes ondes{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.4)}}
+.ventilo{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ax-pluie{animation:pluie .6s linear infinite}@keyframes pluie{to{transform:translate(-6px,14px)}}
+.ax-neige{animation:neige 4s linear infinite}@keyframes neige{to{transform:translate(-10px,40px)}}
+.garage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.vehicule{display:flex;gap:14px;align-items:flex-start}.vehicule h3{margin:0}
+.veh-svg{width:124px;flex:none}
+.vehicule.fait{border-color:var(--ok)}
+.veh-astuce p{margin:10px 0 0;font-size:14px}
+.gyro{animation:gyro .8s steps(2) infinite}@keyframes gyro{50%{fill:#2f80ed}}
+.helice{animation:rotor .15s linear infinite}
+.cafe-svg{width:130px;display:block;margin:0 auto 10px}
+.coule{animation:coule .5s linear infinite}@keyframes coule{50%{opacity:.5}}
+.menu-list{list-style:none;padding:0;margin:8px 0}.menu-list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0;flex-wrap:wrap}.menu-list span{color:var(--muted);font-style:italic}
+.arcade{margin-top:14px;background:#15181c;border:3px solid #f2994a;padding:10px}
+.arcade-ecran{background:radial-gradient(#10261a,#05100a);border-radius:10px;padding:22px;color:#b8f5c8;font-family:ui-monospace,monospace;text-align:center;min-height:260px;box-shadow:inset 0 0 40px #000;position:relative;overflow:hidden}
+.arcade-ecran::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 4px);pointer-events:none}
+.arcade-ecran .hint{color:#7fbf90}
+.arcade-titre{font-size:26px;font-weight:800;letter-spacing:.12em;color:#f2c230;text-shadow:0 0 10px #f2c23088;margin-bottom:12px}
+.ar-hud{display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px;color:#f2c230}
+.ar-url{background:#000a;border:1px solid #2f6b44;padding:14px;font-size:17px;overflow-wrap:anywhere;margin-bottom:14px;border-radius:4px}
+.arcade .btn{font-family:ui-monospace,monospace}
+#ar-fb{min-height:40px;margin-top:10px}#ar-fb.ok{color:#6fcf7f}#ar-fb.bad{color:#ff8f8f}
+.arcade details{text-align:left;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.twinkle,.helico .rotor,.helico.arrive,.helico.part,.ondes,.ventilo,.ax-pluie,.ax-neige,.gyro,.helice,.coule{animation:none}}

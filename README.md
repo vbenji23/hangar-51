@@ -94,6 +94,12 @@ La mémoire des aventures du hangar, gardée dans le navigateur :
 
 Pour modérer, il suffit de cocher la colonne « Masqué » dans la feuille.
 
+## Annexes
+
+- **Le toit** : héliport (un hélicoptère se pose au début de chaque heure), panneaux solaires dont la production dépend de l'heure et de la météo, antennes qui captent les annonces du haut-parleur, télescope qui pointe une constellation la nuit.
+- **Le garage** : la flotte du hangar (camion H51 Express, chariot élévateur, voiture de patrouille, drone). Chaque véhicule s'use avec le temps. L'entretien affiche une leçon de sécurité : télématique, codes radio, attaque par relais sur les clés sans contact, leurrage GPS.
+- **La cafétéria** : machine à café (une astuce tirée d'une salle à chaque café), menu du jour, et la borne d'arcade **Hameçon Express** (60 secondes pour trier les vraies adresses web et les pièges, avec l'explication de chaque erreur).
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

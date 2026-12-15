@@ -5,6 +5,10 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['relais','sans contact','keyless','cle de voiture','clé de voiture'], 'Attaque par relais : un complice capte le signal de la clé sans contact (restée dans la maison) et le relaie jusqu\'à la voiture, qui croit que la clé est à côté. Parades : pochette anti-ondes, désactiver le sans-contact, ou une clé qui mesure le temps de trajet du signal (UWB).'],
+    [['gps','spoofing','leurrage'], 'Le leurrage GPS consiste à émettre de faux signaux satellites plus forts que les vrais pour tromper un récepteur sur sa position ou l\'heure. Défense : croiser le GPS avec d\'autres capteurs (centrale inertielle, caméra, réseau mobile) et détecter les sauts de position impossibles.'],
+    [['punycode','xn--','homographe'], 'Un domaine qui commence par xn-- contient des caractères non latins encodés (punycode). Les attaquants s\'en servent pour imiter un vrai nom avec des lettres qui se ressemblent (un а cyrillique au lieu d\'un a latin) : c\'est une attaque par homographe.'],
+    [['lire une adresse','lire une url','domaine','arcade','hameçon express'], 'Pour lire une adresse web : repère le premier / après https://. Juste avant, tu as le domaine. Lis-le de droite à gauche : l\'extension (.fr, .com), puis le nom (impots.gouv). Tout ce qui est plus à gauche est un sous-domaine que n\'importe qui peut choisir, et tout ce qui est avant un @ est ignoré.'],
     [['colis','livraison','quai','camion'], 'Toutes les 30 minutes (à l\'heure pile et à la demie), un camion dépose au quai un colis par salle. Ouvre chaque colis puis livre-le à sa salle : il apparaît dans la liste « colis reçus » de la salle. Deux ou trois colis sont piégés à chaque livraison : ceux-là, on les signale au SOC sans les ouvrir.'],
     [['usb','cle usb','clé usb','suspect','piege','piégé'], 'Un objet trouvé ou envoyé sans raison (clé USB, câble, chargeur, QR code) est un classique de l\'ingénierie sociale : il peut contenir un logiciel malveillant ou se faire passer pour un clavier. Règle d\'or : on ne le branche pas, on le remet à l\'équipe sécurité.'],
     [['foyer','message','mur','post-it'], 'Le Foyer est la salle commune du hangar : chacun peut y laisser un message public sur le mur. Le propriétaire reçoit un e-mail à chaque nouveau message et peut masquer un message en cochant la colonne « Masqué » de sa feuille Google. N\'y écris ni mot de passe, ni adresse, ni téléphone.'],
@@ -18,6 +22,9 @@ const Atlas = (() => {
   const SUGGEST = {
     quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
     foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
+    toit: ['À quoi sert l\'antenne ?', 'Quand arrive l\'hélicoptère ?', 'Que voit-on au télescope ?'],
+    garage: ['C\'est quoi une attaque par relais ?', 'Comment piéger un GPS ?', 'Un véhicule connecté, c\'est risqué ?'],
+    cafeteria: ['Comment lire une adresse web ?', 'C\'est quoi le punycode ?', 'Pourquoi se méfier des liens raccourcis ?'],
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
     serveurs: ['Explique le CIDR', 'Que fait nmap -sS ?', 'Quels ports sont dangereux ?'],
     chimie: ['Comment reconnaître du Base64 ?', 'Comment casser un XOR ?', 'À quoi sert l\'entropie ?'],
