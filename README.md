@@ -33,6 +33,10 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | | 23 · Salle de crise | Exercices de réponse à incident minutés avec retour d'expérience |
 | Formation | 24 · Salle de cours | Quiz par thème, parcours guidés qui se cochent tout seuls |
 
+## Extérieur
+
+En haut du hall, l'extérieur du hangar vit : un avion atterrit sur la piste, un camion passe la barrière du poste de garde et s'arrête devant les portes, une voiture se gare sur le parking, le radar de la tour de contrôle tourne. Le ciel suit l'heure réelle (aube, jour, crépuscule, nuit, avec le soleil ou la lune qui se déplace) et la météo change chaque jour (dégagé, nuageux, pluie, brouillard, neige en hiver). La tour de contrôle ouvre Atlas, les portes mènent au plan, le poste de garde à la Régie, et la station météo fait changer le temps.
+
 ## Vie du hangar
 
 Le hall est habité : des techniciens circulent dans les couloirs entre les ailes, avec un chariot élévateur, un robot de nettoyage et un drone ; la nuit, un gardien fait sa ronde avec sa lampe torche. Ils s'arrêtent parfois devant une salle et lancent une réplique. Chaque salle a son intérieur animé (baies de serveurs, paillasses, mur d'écrans, tableau d'enquête, gyrophare, tapis roulant…) avec quelqu'un au travail. La vie du hangar se coupe dans la Régie et s'arrête d'elle-même si le système demande moins d'animations.
@@ -97,6 +101,7 @@ css/style.css
 js/core.js         utilitaires (encodages, entropie, onglets, carnet)
 js/decor.js        icônes, façade, quai, thème jour/nuit
 js/interior.js     intérieurs animés des salles
+js/exterior.js     extérieur : piste, route, parking, tour, ciel et météo
 js/life.js         personnages et véhicules dans les couloirs
 js/md5.js          MD5 (absent de WebCrypto)
 js/rooms/*.js      une salle par fichier

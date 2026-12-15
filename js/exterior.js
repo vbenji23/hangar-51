@@ -1,0 +1,150 @@
+// Hangar 51 — l'extérieur : piste, route, parking, tour de contrôle, ciel selon l'heure et météo
+(() => {
+  /* ---------- moment de la journée ---------- */
+  // l'heure réelle décide du ciel, sauf si la Régie force le jour ou la nuit
+  function phase() {
+    const pref = H.theme?.pref() || 'auto';
+    if (pref === 'jour') return 'jour';
+    if (pref === 'nuit') return 'nuit';
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    return h >= 6.5 && h < 8.5 ? 'aube' : h >= 8.5 && h < 17.5 ? 'jour' : h >= 17.5 && h < 20 ? 'crepuscule' : 'nuit';
+  }
+  const SKY = {
+    nuit: ['#0b1220', '#1e2a3c', '#0d1016', '#1c222c', '#2d3542'],
+    aube: ['#2c3a6b', '#f2a65a', '#3a3f3a', '#4a5260', '#3d4552'],
+    jour: ['#7fb9e6', '#e3f0f8', '#8d9a7c', '#6e7987', '#5e6976'],
+    crepuscule: ['#33285a', '#f07a5a', '#2f2a2a', '#3d3848', '#33303d'],
+  };
+  const LABEL = { nuit: 'Nuit', aube: 'Aube', jour: 'Jour', crepuscule: 'Crépuscule' };
+
+  /* ---------- météo du jour ---------- */
+  const METEOS = ['degage', 'nuageux', 'pluie', 'brouillard', 'neige'];
+  const METEO_LABEL = { degage: 'Ciel dégagé', nuageux: 'Nuageux', pluie: 'Pluie', brouillard: 'Brouillard', neige: 'Neige' };
+  let forced = null;
+  function meteo() {
+    if (forced) return forced;
+    const d = new Date(), seed = [...d.toISOString().slice(0, 10)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const winter = [11, 0, 1].includes(d.getMonth());
+    const pool = winter ? ['degage', 'nuageux', 'nuageux', 'pluie', 'brouillard', 'neige', 'neige'] : ['degage', 'degage', 'degage', 'nuageux', 'nuageux', 'pluie', 'brouillard'];
+    return pool[seed % pool.length];
+  }
+
+  const rnd = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
+
+  H.facade = () => {
+    const ph = phase(), [s0, s1, ground, body, ribs] = SKY[ph], w = meteo();
+    const night = ph === 'nuit', lit = ph !== 'jour', dark = night || w === 'pluie';
+    const hour = new Date().getHours() + new Date().getMinutes() / 60;
+    // trajectoire du soleil ou de la lune
+    const t = night ? ((hour + 24 - 20) % 24) / 10.5 : (hour - 6.5) / 13.5, cx = 80 + Math.max(0, Math.min(1, t)) * 1040, cy = 150 - Math.sin(Math.max(0, Math.min(1, t)) * Math.PI) * 120;
+    const clouds = w === 'degage' ? 1 : w === 'nuageux' ? 5 : w === 'pluie' || w === 'neige' ? 7 : 3;
+    const cloudCol = w === 'pluie' ? '#7d8794' : ph === 'jour' ? '#ffffff' : '#9aa3b5';
+    return `<svg class="facade exterieur" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Extérieur du Hangar 51 : ${LABEL[ph]}, ${METEO_LABEL[w]}. Piste, tour de contrôle, route et parking.">
+    <defs>
+      <linearGradient id="ex-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset="1" stop-color="${s1}"/></linearGradient>
+      <linearGradient id="ex-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity="${lit ? .6 : .3}"/><stop offset="1" stop-color="#f2c230" stop-opacity=".06"/></linearGradient>
+      <radialGradient id="ex-lamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ex-sun"><stop offset="0" stop-color="${ph === 'jour' ? '#fff3c4' : '#ffd08a'}"/><stop offset=".45" stop-color="${ph === 'jour' ? '#ffe08a' : '#f6a356'}" stop-opacity=".6"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ex-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ea" stop-opacity="0"/><stop offset=".6" stop-color="#dfe5ea" stop-opacity=".55"/><stop offset="1" stop-color="#dfe5ea" stop-opacity=".75"/></linearGradient>
+      <pattern id="ex-ribs" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v10" stroke="${ribs}" stroke-width="2"/></pattern>
+      <pattern id="ex-haz" width="28" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="14" height="10" fill="#f2c230"/><rect x="14" width="14" height="10" fill="#111"/></pattern>
+      <pattern id="ex-fence" width="10" height="20" patternUnits="userSpaceOnUse"><path d="M5 0v20M0 0l10 10M10 0L0 10" stroke="${night ? '#4a5260' : '#8a929c'}" stroke-width=".8" fill="none"/></pattern>
+    </defs>
+    <rect width="1200" height="300" fill="url(#ex-sky)"/>
+    ${night ? Array.from({ length: 60 }, (_, i) => `<circle class="${i % 5 ? '' : 'twinkle'}" cx="${rnd(i + 1, 1200)}" cy="${rnd(i + 99, 150) + 4}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${.3 + rnd(i + 7, .6)}"/>`).join('') : ''}
+    ${night ? `<g data-ext="lune" class="ex-click"><circle cx="${cx}" cy="${cy}" r="17" fill="#e8e6dd" opacity=".9"/><circle cx="${cx + 8}" cy="${cy - 5}" r="15" fill="${s0}"/></g>`
+      : `<g data-ext="soleil" opacity="${['pluie', 'neige', 'brouillard'].includes(w) ? .25 : 1}"><circle cx="${cx}" cy="${cy}" r="58" fill="url(#ex-sun)"/><circle cx="${cx}" cy="${cy}" r="20" fill="${ph === 'jour' ? '#ffe08a' : '#f8b26a'}"/></g>`}
+    ${Array.from({ length: clouds }, (_, i) => `<g transform="translate(${rnd(i + 3, 1100) + 40} ${rnd(i + 11, 70) + 20}) scale(${.7 + rnd(i + 5, .7)})"><g class="cloudd" style="animation-duration:${40 + i * 9}s"><ellipse cx="0" cy="10" rx="46" ry="14" fill="${cloudCol}" opacity=".85"/><ellipse cx="-16" cy="2" rx="22" ry="16" fill="${cloudCol}" opacity=".85"/><ellipse cx="14" cy="0" rx="26" ry="18" fill="${cloudCol}" opacity=".85"/></g></g>`).join('')}
+    ${ph === 'jour' && w !== 'pluie' ? `<g class="birds">${[0, 1, 2].map(i => `<path transform="translate(${i * 16} ${i % 2 * 8})" d="M0 0q4-4 8 0q4-4 8 0" stroke="#2b313b" stroke-width="1.4" fill="none"/>`).join('')}</g>` : ''}
+    <path d="M0 196 L90 160 L170 186 L260 150 L360 182 L460 164 L560 190 L700 170 L820 188 L940 158 L1060 184 L1200 166 V210 H0z" fill="${ph === 'jour' ? '#a9b8c6' : '#1b2230'}" opacity="${ph === 'jour' ? .55 : .8}"/>
+    <path d="M0 210 Q 140 198 300 206 T 640 202 T 980 206 T 1200 200 V300 H0z" fill="${ground}"/>
+    ${w === 'neige' ? '<path d="M0 210 Q 140 198 300 206 T 640 202 T 980 206 T 1200 200 V216 H0z" fill="#eef2f5" opacity=".85"/>' : ''}
+
+    <!-- parking -->
+    <g transform="translate(20 216)"><rect width="150" height="22" fill="#3a3f46" opacity=".9"/>${[0, 1, 2, 3, 4].map(i => `<path d="M${10 + i * 28} 0v22" stroke="#d8d8d8" stroke-width="1" opacity=".6"/>`).join('')}
+      ${[[14, '#c0503a'], [42, '#3f6fb5'], [98, '#e8e3d6']].map(([x, c]) => `<g transform="translate(${x} 6)"><rect width="18" height="11" rx="3" fill="${c}"/><rect x="3" y="2" width="12" height="4" rx="1" fill="#0e1218" opacity=".7"/></g>`).join('')}
+      <g class="car-park"><rect x="0" y="6" width="18" height="11" rx="3" fill="#6fcf7f"/><rect x="3" y="8" width="12" height="4" rx="1" fill="#0e1218" opacity=".7"/>${lit ? '<circle cx="18" cy="9" r="1.4" fill="#ffe9a8"/><circle cx="18" cy="14" r="1.4" fill="#ffe9a8"/>' : ''}</g>
+      <text x="75" y="-4" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="${ph === 'jour' ? '#2b313b' : '#9a9c97'}">PARKING</text></g>
+
+    <!-- clôture -->
+    <rect x="0" y="232" width="200" height="14" fill="url(#ex-fence)" opacity=".8"/><rect x="250" y="232" width="950" height="14" fill="url(#ex-fence)" opacity=".8"/>
+
+    <!-- poste de garde et barrière -->
+    <g data-ext="garde" class="ex-click" transform="translate(196 196)"><rect width="46" height="38" fill="${ph === 'jour' ? '#9aa4ae' : '#222a35'}"/><rect x="6" y="8" width="16" height="12" fill="#7fd3e6" opacity="${lit ? .55 : .25}"/><rect x="26" y="8" width="14" height="12" fill="#7fd3e6" opacity="${lit ? .4 : .15}"/><rect x="-2" y="-4" width="50" height="5" fill="#3a4352"/><circle class="blink b2" cx="42" cy="-7" r="2.5" fill="#eb5757"/>
+      <text x="23" y="33" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6" fill="${ph === 'jour' ? '#1d1f22' : '#9a9c97'}">GARDE</text></g>
+    <g transform="translate(246 238)"><rect x="-3" y="-6" width="6" height="10" fill="#3a4352"/><g class="barrier"><rect x="0" y="-5" width="58" height="3.5" fill="url(#ex-haz)"/></g></g>
+
+    <!-- hangar -->
+    <g transform="translate(330 0)">
+      <path d="M0 214 V124 Q270 14 540 124 V214z" fill="${body}"/>
+      <path d="M0 214 V124 Q270 14 540 124 V214z" fill="url(#ex-ribs)" opacity=".7"/>
+      ${w === 'neige' ? '<path d="M0 124 Q270 14 540 124 Q270 26 0 124z" fill="#f2f5f7"/>' : ''}
+      <path d="M0 124 Q270 14 540 124" stroke="#3a4352" stroke-width="5" fill="none"/>
+      <path d="M150 72 Q270 34 390 72" stroke="#7fd3e6" stroke-opacity="${lit ? .45 : .25}" stroke-width="7" fill="none" stroke-dasharray="26 14"/>
+      <g data-ext="porte" class="ex-click"><rect x="150" y="116" width="240" height="98" fill="${ph === 'jour' ? '#2a2f36' : '#0e1116'}"/><rect x="150" y="116" width="240" height="98" fill="url(#ex-door)"/>
+      ${lit ? [0, 1, 2].map(i => `<rect x="${200 + i * 60}" y="120" width="26" height="4" fill="#ffe9a8" opacity=".8"/>`).join('') : ''}
+      <rect x="120" y="116" width="34" height="98" fill="${ribs}"/><rect x="386" y="116" width="34" height="98" fill="${ribs}"/>
+      <rect x="150" y="108" width="240" height="8" fill="url(#ex-haz)"/></g>
+      <text x="270" y="101" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="30" fill="${ph === 'jour' ? '#1d1f22' : '#f2c230'}" letter-spacing="6" class="${lit ? 'neon' : ''}">HANGAR 51</text>
+      <circle cx="20" cy="136" r="5" fill="#ffe9a8"/>${lit ? '<circle cx="20" cy="136" r="46" fill="url(#ex-lamp)" class="lamp"/>' : ''}
+      <circle cx="520" cy="136" r="5" fill="#ffe9a8"/>${lit ? '<circle cx="520" cy="136" r="46" fill="url(#ex-lamp)" class="lamp d2"/>' : ''}
+    </g>
+
+    <!-- station météo -->
+    <g data-ext="meteo" class="ex-click" transform="translate(905 170)"><path d="M0 44V0" stroke="#5b6270" stroke-width="2.5"/><g class="anemo"><path d="M-10 2h20M0 -8v20" stroke="#9aa4ae" stroke-width="1.6"/>${[[-10, 2], [10, 2], [0, -8], [0, 12]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#cfd6de"/>`).join('')}</g><rect x="-7" y="22" width="14" height="10" fill="#e8e3d6"/></g>
+    <g transform="translate(150 190)"><path d="M0 44V0" stroke="#3a4352" stroke-width="3"/><path class="sock" d="M0 4 L40 ${w === 'degage' ? 14 : 9} L38 ${w === 'degage' ? 26 : 21} L0 18z" fill="#f07a5a"/><path d="M14 6v13M27 8v13" stroke="#fff" stroke-width="3" opacity=".8"/></g>
+
+    <!-- tour de contrôle -->
+    <g data-ext="tour" class="ex-click" transform="translate(1000 0)">
+      <path d="M-11 214V108h22v106z" fill="${ph === 'jour' ? '#8a939d' : '#2b313b'}"/>
+      ${[130, 150, 170, 190].map(y => `<rect x="-4" y="${y}" width="8" height="6" fill="#7fd3e6" opacity="${lit ? .55 : .2}"/>`).join('')}
+      <path d="M-34 108h68l-8-26h-52z" fill="${ph === 'jour' ? '#5e6976' : '#1c222c'}"/>
+      <path d="M-28 104h56l-6-18h-44z" fill="#7fd3e6" opacity="${lit ? .6 : .3}"/>
+      <rect x="-36" y="78" width="72" height="5" fill="#3a4352"/>
+      <path d="M0 78v-12" stroke="#5b6270" stroke-width="3"/>
+      <g transform="translate(0 64)"><g class="radar"><ellipse cx="0" cy="0" rx="16" ry="5" fill="#cfd6de" stroke="#5b6270"/></g></g>
+      <circle class="blink b1" cx="0" cy="54" r="2.6" fill="#eb5757"/>
+    </g>
+
+    <!-- route et camion -->
+    <rect x="0" y="246" width="1200" height="18" fill="#2b2f36"/>
+    <path d="M0 255h1200" stroke="#f2c230" stroke-opacity=".6" stroke-dasharray="20 16" stroke-width="2"/>
+    <g class="truck"><g transform="translate(0 232)"><rect x="0" y="0" width="70" height="26" rx="2" fill="#e8e3d6" stroke="#0004"/><text x="35" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#3a4352">H51 LOGISTIQUE</text>
+      <path d="M70 6h16l8 10v10H70z" fill="#c0503a"/><rect x="74" y="9" width="10" height="7" fill="#7fd3e6" opacity=".7"/>
+      <circle cx="14" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/><circle cx="56" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/><circle cx="84" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/>
+      ${lit ? '<path d="M94 18l40 -6v16z" fill="#ffe9a8" opacity=".25"/><circle cx="93" cy="19" r="2" fill="#ffe9a8"/>' : ''}</g></g>
+
+    <!-- piste et avion -->
+    <rect x="0" y="270" width="1200" height="26" fill="#1f2328"/>
+    <path d="M0 283h1200" stroke="#f5f5f5" stroke-opacity=".75" stroke-dasharray="28 22" stroke-width="2.5"/>
+    ${[0, 1].map(r => Array.from({ length: 24 }, (_, i) => `<circle class="runway" style="animation-delay:${(i * .12).toFixed(2)}s" cx="${25 + i * 50}" cy="${r ? 294 : 272}" r="1.8" fill="${r ? '#6fcf7f' : '#7fd3e6'}"/>`).join('')).join('')}
+    <g class="plane"><g transform="translate(0 0)">
+      <path d="M0 0 L60 -3 Q72 -2 74 2 Q72 6 60 7 L0 4z" fill="#eef2f5" stroke="#5b6270" stroke-width=".8"/>
+      <path d="M30 2 L44 2 L22 18 L16 18z" fill="#cfd6de" stroke="#5b6270" stroke-width=".6"/><path d="M30 1 L44 1 L22 -12 L16 -12z" fill="#dfe5ea" stroke="#5b6270" stroke-width=".6"/>
+      <path d="M2 1 L10 -14 L16 -14 L12 1z" fill="#c0503a"/><path d="M62 -1h7" stroke="#2b313b" stroke-width="2"/>
+      <path d="M14 2h44" stroke="#3f6fb5" stroke-width="1.6"/>
+      ${lit ? '<circle class="blink b1" cx="0" cy="2" r="1.6" fill="#eb5757"/><circle cx="74" cy="2" r="1.4" fill="#ffe9a8"/>' : ''}
+    </g></g>
+
+    ${w === 'pluie' ? `<g class="rain">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300) - 300}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g><g class="rain r2">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300)}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g>` : ''}
+    ${w === 'neige' ? `<g class="snow">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300) - 300}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g><g class="snow s2">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300)}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g>` : ''}
+    ${w === 'brouillard' ? '<rect class="fog" x="-100" y="120" width="1400" height="180" fill="url(#ex-fog)"/>' : ''}
+    ${dark && w === 'pluie' ? '<rect class="ex-dim" width="1200" height="300" fill="#0b1220" opacity=".18"/>' : ''}
+
+    <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${LABEL[ph]} · ${METEO_LABEL[w]}</text></g>
+  </svg>`;
+  };
+
+  // les éléments du décor sont cliquables
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-ext]'); if (!t) return;
+    const act = t.dataset.ext;
+    if (act === 'tour') { Atlas.open(); return; }
+    if (act === 'porte') { document.querySelector('.hangar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (act === 'garde') { location.hash = 'regie'; return; }
+    if (act === 'meteo') { const i = METEOS.indexOf(meteo()); forced = METEOS[(i + 1) % METEOS.length]; H.toast?.(`🌦️ Station météo : <b>${METEO_LABEL[forced]}</b>`); H.journal?.log('régie', 'Météo du hangar : ' + METEO_LABEL[forced]); if (H.current === 'hall') H.rerender?.(); }
+  });
+  let lastPhase = phase();
+  setInterval(() => { const p = phase(); if (p !== lastPhase) { lastPhase = p; if (H.current === 'hall') H.rerender?.(); } }, 60000);
+  H.exterior = { phase, meteo, setMeteo(m) { forced = m; }, METEOS };
+})();

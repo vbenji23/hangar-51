@@ -366,3 +366,29 @@ ol.steps li>div{flex:1;min-width:0}ol.steps li>.btn{flex:none}
 @media (max-width:500px){.hangar{gap:22px;padding:36px 14px 14px}}
 @media (prefers-reduced-motion:reduce){.pace,.flipper,.leg1,.leg2,.scroll-lines,.graph,.caret,.steam,.beam,.belt,.wheel,.sway2,.thread,.rotor,.spin2,.torch,.agent .walk{animation:none!important}}
 .room-banner .bglow{animation-name:bglow2}@keyframes bglow2{0%,100%{opacity:.03}50%{opacity:.08}}
+
+/* v10 : extérieur */
+.facade.exterieur{max-height:300px;min-height:190px}
+.ex-click{cursor:pointer}
+.ex-click:hover{filter:brightness(1.25) drop-shadow(0 0 6px #f2c23088)}
+.truck{animation:truck 26s linear infinite}
+@keyframes truck{0%{transform:translateX(-140px)}18%{transform:translateX(140px)}26%{transform:translateX(140px)}40%{transform:translateX(560px)}52%{transform:translateX(560px)}100%{transform:translateX(1300px)}}
+.barrier{transform-box:fill-box;transform-origin:0 50%;animation:barrier 26s ease-in-out infinite}
+@keyframes barrier{0%,19%{transform:rotate(0)}22%,31%{transform:rotate(-78deg)}35%,100%{transform:rotate(0)}}
+.car-park{animation:carpark 30s ease-out infinite}
+@keyframes carpark{0%{transform:translateX(-70px);opacity:0}3%{opacity:1}14%,92%{transform:translateX(70px);opacity:1}100%{transform:translateX(70px);opacity:0}}
+.plane{animation:plane 34s linear infinite;opacity:0}
+@keyframes plane{0%{transform:translate(-140px,140px) rotate(6deg) scale(.6);opacity:0}3%{opacity:1}30%{transform:translate(380px,266px) rotate(0) scale(1);opacity:1}48%{transform:translate(900px,266px)}54%{transform:translate(980px,266px);opacity:1}58%{transform:translate(1010px,266px);opacity:0}100%{transform:translate(1010px,266px);opacity:0}}
+.radar{transform-box:fill-box;transform-origin:center;animation:radar 2.6s linear infinite}
+@keyframes radar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.12)}}
+.anemo{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-18px,300px)}}
+.snow{animation:snow 12s linear infinite}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(14px,150px)}100%{transform:translate(0,300px)}}
+.fog{animation:fog 30s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.birds{animation:birds 38s linear infinite}
+@keyframes birds{from{transform:translate(-60px,70px)}to{transform:translate(1260px,30px)}}
+@media (prefers-reduced-motion:reduce){.truck,.barrier,.car-park,.plane,.radar,.anemo,.rain,.snow,.fog,.birds{animation:none!important}.plane{opacity:0}}
+.rain,.snow,.fog,.ex-dim,.ex-hud,.birds,.plane{pointer-events:none}
