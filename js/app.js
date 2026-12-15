@@ -39,7 +39,7 @@
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
-    requestAnimationFrame(() => H.life?.start(H.$('.hangar', v)));
+    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); });
   }
 
   /* ---------- routeur ---------- */
@@ -47,7 +47,7 @@
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
     const [id, tab] = raw.split(/-(.+)/);
-    H.life?.stop();
+    H.life?.stop(); H.ambiance?.stop();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';
@@ -152,6 +152,8 @@
   nbBtn.onclick = () => { location.hash = 'journal'; };
   H.$('#search-btn').onclick = () => palette.open();
   H.$('#theme-btn').onclick = () => H.theme.set(H.theme.mode() === 'jour' ? 'nuit' : 'jour');
+  H.$('#sound-btn').onclick = () => H.ambiance.sound.set(!H.ambiance.sound.wanted());
+  H.$('#sound-btn').textContent = H.ambiance.sound.wanted() ? '🔊' : '🔈';
   H.theme.apply();
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.open(); }

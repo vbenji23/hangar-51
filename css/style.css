@@ -392,3 +392,31 @@ ol.steps li>div{flex:1;min-width:0}ol.steps li>.btn{flex:none}
 @keyframes birds{from{transform:translate(-60px,70px)}to{transform:translate(1260px,30px)}}
 @media (prefers-reduced-motion:reduce){.truck,.barrier,.car-park,.plane,.radar,.anemo,.rain,.snow,.fog,.birds{animation:none!important}.plane{opacity:0}}
 .rain,.snow,.fog,.ex-dim,.ex-hud,.birds,.plane{pointer-events:none}
+
+/* v11 : ambiance */
+.pa{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:14px;min-height:40px;transition:border-color .3s,box-shadow .3s}
+.pa.live{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+.pa-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pa-txt{flex:1;min-width:0}
+.pa.live .pa-ic{animation:blink .8s steps(2) 4}
+.wall-clock{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;background:#111;border:2px solid #3a4352;border-radius:6px;padding:2px 12px 3px;box-shadow:0 4px 12px #0007}
+.wall-clock b{font-family:var(--mono);font-size:17px;color:#ff5b4a;letter-spacing:.08em;text-shadow:0 0 8px #ff5b4a88}
+.wall-clock b i{font-style:normal;animation:blink 2s steps(2) infinite}
+.wall-clock span{font-size:10px;color:#9a9c97;text-transform:uppercase;letter-spacing:.1em}
+.room-tile.alarm{border-color:var(--bad)!important;animation:alarm .6s ease-in-out infinite alternate}
+.room-tile.alarm .led{background:var(--bad);box-shadow:0 0 12px var(--bad)}
+@keyframes alarm{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 60%,transparent)}to{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 0%,transparent),inset 0 0 30px -10px var(--bad)}}
+.dock.delivery .dock-art{filter:drop-shadow(0 0 10px #f2c23088)}
+.dock.delivery .forklift .lift{animation-duration:1.2s}
+#sound-btn[aria-pressed=true]{border-color:var(--accent)}
+@media (max-width:600px){.pa-lbl{display:none}.wall-clock b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.room-tile.alarm,.pa.live .pa-ic,.wall-clock b i{animation:none!important}}
+.beam-sweep{transform-box:view-box;transform-origin:0 0;animation:sweep 8s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.plane-out{animation:takeoff 34s linear infinite}
+@keyframes takeoff{0%,58%{transform:translate(60px,266px) scale(1);opacity:0}60%{opacity:1;transform:translate(60px,266px)}74%{transform:translate(560px,266px) rotate(0)}84%{transform:translate(860px,200px) rotate(-10deg) scale(.85)}96%{transform:translate(1240px,60px) rotate(-12deg) scale(.55);opacity:1}100%{transform:translate(1300px,40px) scale(.5);opacity:0}}
+.garland{animation:blink 1.4s steps(2) infinite}.garland.g1{animation-delay:.45s}.garland.g2{animation-delay:.9s}
+.fw{transform-box:fill-box;transform-origin:center;animation:fw 3.3s ease-out infinite;opacity:0}
+@keyframes fw{0%{transform:scale(.1);opacity:0}10%{opacity:1}60%{transform:scale(1);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.plane-out{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.beam-sweep,.plane-out,.garland,.fw{animation:none!important}.plane-out{opacity:0}}

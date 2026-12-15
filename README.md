@@ -37,6 +37,17 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 
 En haut du hall, l'extérieur du hangar vit : un avion atterrit sur la piste, un camion passe la barrière du poste de garde et s'arrête devant les portes, une voiture se gare sur le parking, le radar de la tour de contrôle tourne. Le ciel suit l'heure réelle (aube, jour, crépuscule, nuit, avec le soleil ou la lune qui se déplace) et la météo change chaque jour (dégagé, nuageux, pluie, brouillard, neige en hiver). La tour de contrôle ouvre Atlas, les portes mènent au plan, le poste de garde à la Régie, et la station météo fait changer le temps.
 
+## Ambiance
+
+- **Haut-parleur** : annonces dans le hall (accueil selon l'heure et la météo, notes de service, livraisons, pauses), précédées d'un carillon.
+- **Événements** : une alerte fait clignoter une salle et le gardien accourt, une livraison arrive au quai, la pause café est annoncée.
+- **Horloge murale** à l'heure réelle au plafond du hangar.
+- **Sons d'ambiance** générés dans le navigateur (ventilation, bips des serveurs, pluie, vent, carillon, alarme), coupés par défaut : bouton 🔈 en haut de page.
+- **La nuit**, des projecteurs balaient le ciel ; des avions atterrissent et décollent.
+- **Décorations de saison** : guirlandes, sapin et bannière pendant les fêtes de fin d'année, citrouilles à Halloween, feu d'artifice le 14 juillet au soir.
+
+Tout se règle dans la Régie (sons, volume, annonces, vie du hangar).
+
 ## Vie du hangar
 
 Le hall est habité : des techniciens circulent dans les couloirs entre les ailes, avec un chariot élévateur, un robot de nettoyage et un drone ; la nuit, un gardien fait sa ronde avec sa lampe torche. Ils s'arrêtent parfois devant une salle et lancent une réplique. Chaque salle a son intérieur animé (baies de serveurs, paillasses, mur d'écrans, tableau d'enquête, gyrophare, tapis roulant…) avec quelqu'un au travail. La vie du hangar se coupe dans la Régie et s'arrête d'elle-même si le système demande moins d'animations.
@@ -101,7 +112,8 @@ css/style.css
 js/core.js         utilitaires (encodages, entropie, onglets, carnet)
 js/decor.js        icônes, façade, quai, thème jour/nuit
 js/interior.js     intérieurs animés des salles
-js/exterior.js     extérieur : piste, route, parking, tour, ciel et météo
+js/exterior.js     extérieur : piste, route, parking, tour, ciel, météo et saisons
+js/ambiance.js     sons, haut-parleur, événements du hall, horloge murale
 js/life.js         personnages et véhicules dans les couloirs
 js/md5.js          MD5 (absent de WebCrypto)
 js/rooms/*.js      une salle par fichier

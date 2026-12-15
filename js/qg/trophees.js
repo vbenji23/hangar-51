@@ -41,7 +41,11 @@
           <textarea id="rg-in" placeholder="…ou colle ici le contenu d'une sauvegarde" style="min-height:70px;margin-top:8px"></textarea><button class="btn" id="rg-go" style="margin-top:8px">Restaurer</button><p id="rg-msg" class="hint"></p></div></div>
         <div class="grid2"><div class="card"><h3>Ambiance</h3><p>Le hangar de jour ou de nuit. Le réglage « auto » suit celui de ton système.</p><div class="seg" id="rg-theme">${[['auto', 'Auto'], ['nuit', '☾ Nuit'], ['jour', '☀ Jour']].map(([k, l]) => `<button data-t="${k}" class="${H.theme.pref() === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
           <div class="card"><h3>Vie du hangar</h3><p>Les techniciens, le chariot élévateur, le robot, le drone et le gardien de nuit qui circulent dans les couloirs du hall. Ils s'arrêtent aussi d'eux-mêmes si ton système demande moins d'animations.</p><div class="seg" id="rg-vie"><button data-v="on" class="${H.life.on() ? 'on' : ''}">Animée</button><button data-v="off" class="${H.life.on() ? '' : 'on'}">Calme</button></div></div></div>
-        <div class="grid2"><div class="card"><h3>Remise à zéro</h3><p>Efface toutes les données du hangar dans ce navigateur. Pense à télécharger une sauvegarde avant.</p><button class="btn" id="rg-reset">Tout effacer</button></div><div></div></div>`;
+        <div class="grid2"><div class="card"><h3>Remise à zéro</h3><p>Efface toutes les données du hangar dans ce navigateur. Pense à télécharger une sauvegarde avant.</p><button class="btn" id="rg-reset">Tout effacer</button></div>
+          <div class="card"><h3>Sons et haut-parleur</h3><p>Sons d'ambiance générés dans le navigateur (ventilation, bips des serveurs, pluie, alarme), et annonces du haut-parleur dans le hall.</p>
+            <div class="row"><span class="hint" style="margin:0">Sons</span><div class="seg" id="rg-son"><button data-v="on" class="${H.ambiance.sound.wanted() ? 'on' : ''}">🔊 Activés</button><button data-v="off" class="${H.ambiance.sound.wanted() ? '' : 'on'}">🔈 Coupés</button></div></div>
+            <div class="row"><label style="flex:1">Volume <input id="rg-vol" type="range" min="0" max="1" step="0.05" value="${(() => { try { return localStorage.getItem('h51-volume') || .6; } catch { return .6; } })()}"></label><button class="btn" id="rg-test">Tester</button></div>
+            <div class="row"><span class="hint" style="margin:0">Annonces</span><div class="seg" id="rg-pa"><button data-v="on" class="${H.ambiance.annonces.on() ? 'on' : ''}">📢 Activées</button><button data-v="off" class="${H.ambiance.annonces.on() ? '' : 'on'}">Silence</button></div></div></div></div>`;
       const json = () => JSON.stringify(exportAll(), null, 2);
       H.$('#rg-dl', v).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' })); a.download = `hangar51-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); H.journal.log('régie', 'Sauvegarde téléchargée'); };
       H.$('#rg-copy', v).onclick = e => { H.copy(json()); e.target.textContent = '✓ Copié'; };
@@ -54,6 +58,10 @@
       H.$('#rg-go', v).onclick = () => restore(H.$('#rg-in', v).value);
       H.$('#rg-theme', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.theme.set(t.dataset.t); H.$$('#rg-theme button', v).forEach(x => x.classList.toggle('on', x === t)); };
       H.$('#rg-vie', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.life.set(t.dataset.v === 'on'); H.$$('#rg-vie button', v).forEach(x => x.classList.toggle('on', x === t)); };
+      const seg = (id, fn) => H.$(id, v).onclick = e => { const t = e.target.closest('button'); if (!t) return; fn(t.dataset.v === 'on'); H.$$(id + ' button', v).forEach(x => x.classList.toggle('on', x === t)); };
+      seg('#rg-son', on => H.ambiance.sound.set(on)); seg('#rg-pa', on => H.ambiance.annonces.set(on));
+      H.$('#rg-vol', v).oninput = e => H.ambiance.sound.volume(e.target.value);
+      H.$('#rg-test', v).onclick = () => { H.ambiance.sound.set(true); H.$$('#rg-son button', v).forEach(x => x.classList.toggle('on', x.dataset.v === 'on')); setTimeout(() => H.ambiance.sound.chime(), 300); };
       H.$('#rg-reset', v).onclick = e => { if (e.target.dataset.sure) { KEYS().forEach(k => localStorage.removeItem(k)); location.hash = ''; location.reload(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer : tout effacer'; } };
     },
     exportAll, importAll,

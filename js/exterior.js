@@ -29,6 +29,15 @@
     return pool[seed % pool.length];
   }
 
+  function saison() {
+    const d = new Date(), m = d.getMonth() + 1, j = d.getDate();
+    if ((m === 12) || (m === 1 && j <= 6)) return 'fetes';
+    if (m === 10 && j >= 25) return 'halloween';
+    if (m === 7 && (j === 13 || j === 14)) return 'quatorze';
+    return '';
+  }
+  let forcedSeason = null;
+  const season = () => forcedSeason ?? saison();
   const rnd = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
 
   H.facade = () => {
@@ -45,6 +54,7 @@
       <linearGradient id="ex-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity="${lit ? .6 : .3}"/><stop offset="1" stop-color="#f2c230" stop-opacity=".06"/></linearGradient>
       <radialGradient id="ex-lamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
       <radialGradient id="ex-sun"><stop offset="0" stop-color="${ph === 'jour' ? '#fff3c4' : '#ffd08a'}"/><stop offset=".45" stop-color="${ph === 'jour' ? '#ffe08a' : '#f6a356'}" stop-opacity=".6"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ex-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e9f3ff" stop-opacity=".35"/><stop offset="1" stop-color="#e9f3ff" stop-opacity="0"/></linearGradient>
       <linearGradient id="ex-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ea" stop-opacity="0"/><stop offset=".6" stop-color="#dfe5ea" stop-opacity=".55"/><stop offset="1" stop-color="#dfe5ea" stop-opacity=".75"/></linearGradient>
       <pattern id="ex-ribs" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v10" stroke="${ribs}" stroke-width="2"/></pattern>
       <pattern id="ex-haz" width="28" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="14" height="10" fill="#f2c230"/><rect x="14" width="14" height="10" fill="#111"/></pattern>
@@ -57,6 +67,7 @@
     ${Array.from({ length: clouds }, (_, i) => `<g transform="translate(${rnd(i + 3, 1100) + 40} ${rnd(i + 11, 70) + 20}) scale(${.7 + rnd(i + 5, .7)})"><g class="cloudd" style="animation-duration:${40 + i * 9}s"><ellipse cx="0" cy="10" rx="46" ry="14" fill="${cloudCol}" opacity=".85"/><ellipse cx="-16" cy="2" rx="22" ry="16" fill="${cloudCol}" opacity=".85"/><ellipse cx="14" cy="0" rx="26" ry="18" fill="${cloudCol}" opacity=".85"/></g></g>`).join('')}
     ${ph === 'jour' && w !== 'pluie' ? `<g class="birds">${[0, 1, 2].map(i => `<path transform="translate(${i * 16} ${i % 2 * 8})" d="M0 0q4-4 8 0q4-4 8 0" stroke="#2b313b" stroke-width="1.4" fill="none"/>`).join('')}</g>` : ''}
     <path d="M0 196 L90 160 L170 186 L260 150 L360 182 L460 164 L560 190 L700 170 L820 188 L940 158 L1060 184 L1200 166 V210 H0z" fill="${ph === 'jour' ? '#a9b8c6' : '#1b2230'}" opacity="${ph === 'jour' ? .55 : .8}"/>
+    ${night ? `<g class="searchlights" opacity=".8">${[[470, 0], [730, 1]].map(([x, i]) => `<g transform="translate(${x} 205)"><g class="beam-sweep" style="animation-delay:-${i * 4}s"><path d="M-3 0 L-46 -240 L46 -240 L3 0z" fill="url(#ex-beam)"/></g></g>`).join('')}</g>` : ''}
     <path d="M0 210 Q 140 198 300 206 T 640 202 T 980 206 T 1200 200 V300 H0z" fill="${ground}"/>
     ${w === 'neige' ? '<path d="M0 210 Q 140 198 300 206 T 640 202 T 980 206 T 1200 200 V216 H0z" fill="#eef2f5" opacity=".85"/>' : ''}
 
@@ -91,7 +102,7 @@
     </g>
 
     <!-- station météo -->
-    <g data-ext="meteo" class="ex-click" transform="translate(905 170)"><path d="M0 44V0" stroke="#5b6270" stroke-width="2.5"/><g class="anemo"><path d="M-10 2h20M0 -8v20" stroke="#9aa4ae" stroke-width="1.6"/>${[[-10, 2], [10, 2], [0, -8], [0, 12]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#cfd6de"/>`).join('')}</g><rect x="-7" y="22" width="14" height="10" fill="#e8e3d6"/></g>
+    <g data-ext="meteo" class="ex-click" transform="translate(1105 170)"><path d="M0 44V0" stroke="#5b6270" stroke-width="2.5"/><g class="anemo"><path d="M-10 2h20M0 -8v20" stroke="#9aa4ae" stroke-width="1.6"/>${[[-10, 2], [10, 2], [0, -8], [0, 12]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#cfd6de"/>`).join('')}</g><rect x="-7" y="22" width="14" height="10" fill="#e8e3d6"/></g>
     <g transform="translate(150 190)"><path d="M0 44V0" stroke="#3a4352" stroke-width="3"/><path class="sock" d="M0 4 L40 ${w === 'degage' ? 14 : 9} L38 ${w === 'degage' ? 26 : 21} L0 18z" fill="#f07a5a"/><path d="M14 6v13M27 8v13" stroke="#fff" stroke-width="3" opacity=".8"/></g>
 
     <!-- tour de contrôle -->
@@ -126,6 +137,13 @@
       ${lit ? '<circle class="blink b1" cx="0" cy="2" r="1.6" fill="#eb5757"/><circle cx="74" cy="2" r="1.4" fill="#ffe9a8"/>' : ''}
     </g></g>
 
+    <g class="plane plane-out"><g>
+      <path d="M0 0 L60 -3 Q72 -2 74 2 Q72 6 60 7 L0 4z" fill="#f4efe3" stroke="#5b6270" stroke-width=".8"/>
+      <path d="M30 2 L44 2 L22 18 L16 18z" fill="#cfd6de" stroke="#5b6270" stroke-width=".6"/><path d="M30 1 L44 1 L22 -12 L16 -12z" fill="#dfe5ea" stroke="#5b6270" stroke-width=".6"/>
+      <path d="M2 1 L10 -14 L16 -14 L12 1z" fill="#f2c230"/><path d="M62 -1h7" stroke="#2b313b" stroke-width="2"/><path d="M14 2h44" stroke="#c0503a" stroke-width="1.6"/>
+      ${lit ? '<circle class="blink b2" cx="0" cy="2" r="1.6" fill="#6fcf7f"/><circle cx="74" cy="2" r="1.4" fill="#ffe9a8"/>' : ''}
+    </g></g>
+    ${H.exteriorSeason ? H.exteriorSeason(season(), ph, lit) : ''}
     ${w === 'pluie' ? `<g class="rain">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300) - 300}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g><g class="rain r2">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300)}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g>` : ''}
     ${w === 'neige' ? `<g class="snow">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300) - 300}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g><g class="snow s2">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300)}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g>` : ''}
     ${w === 'brouillard' ? '<rect class="fog" x="-100" y="120" width="1400" height="180" fill="url(#ex-fog)"/>' : ''}
@@ -133,6 +151,20 @@
 
     <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${LABEL[ph]} · ${METEO_LABEL[w]}</text></g>
   </svg>`;
+  };
+
+  // décorations selon la période de l'année
+  H.exteriorSeason = (sz, ph, lit) => {
+    if (sz === 'fetes') {
+      const pts = Array.from({ length: 23 }, (_, i) => { const t = i / 22, x = 330 + t * 540, y = 124 - Math.sin(t * Math.PI) * 108 + 2; return [x, y]; });
+      const cols = ['#eb5757', '#f2c230', '#6fcf7f', '#4fc3d9', '#f5f5f5'];
+      return `<g class="season-fetes"><path d="M${pts.map(p => p.join(' ')).join(' L')}" stroke="#2b313b" stroke-width="1.2" fill="none"/>${pts.map(([x, y], i) => `<circle class="garland g${i % 3}" cx="${x}" cy="${y + 4}" r="3.2" fill="${cols[i % 5]}"/>`).join('')}
+        <g transform="translate(905 214)"><rect x="-4" y="-10" width="8" height="10" fill="#6b4c2a"/>${[0, 1, 2].map(k => `<path d="M0 ${-62 + k * 16} L${-22 + k * -4} ${-30 + k * 16} L${22 + k * 4} ${-30 + k * 16}z" fill="#2f6b3a"/>`).join('')}<path d="M0 -70l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="#f2c230" class="${lit ? 'neon' : ''}"/>${[[-10, -36, '#eb5757'], [8, -28, '#4fc3d9'], [-6, -18, '#f2c230'], [12, -14, '#eb5757'], [-14, -10, '#f5f5f5']].map(([x, y, c], i) => `<circle class="garland g${i % 3}" cx="${x}" cy="${y}" r="2.4" fill="${c}"/>`).join('')}</g>
+        <g transform="translate(600 140)"><rect x="-70" y="-6" width="140" height="13" rx="3" fill="#c0503a"/><text y="4" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#fff">JOYEUSES FÊTES</text></g></g>`;
+    }
+    if (sz === 'halloween') return `<g>${[[460, 212], [742, 212], [780, 214]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="-7" rx="${10 - i}" ry="8" fill="#f2994a"/><path d="M0 -15v-4" stroke="#4f8a4a" stroke-width="2"/>${lit ? '<path d="M-4 -9l2-2 2 2M1 -9l2-2 2 2M-4 -4h8" stroke="#ffe08a" stroke-width="1.2" fill="none"/>' : ''}</g>`).join('')}${ph === 'nuit' ? `<g class="birds">${[0, 1, 2].map(i => `<path transform="translate(${i * 18} ${i % 2 * 10})" d="M0 0q3-6 6-1q3-5 6 1q-3-1-6 2q-3-3-6-2z" fill="#111"/>`).join('')}</g>` : ''}</g>`;
+    if (sz === 'quatorze' && ph === 'nuit') return `<g class="fireworks">${[[260, 70, '#4f7fe0', 0], [600, 50, '#f5f5f5', 1.1], [930, 80, '#eb5757', 2.2]].map(([x, y, c, d]) => `<g transform="translate(${x} ${y})"><g class="fw" style="animation-delay:${d}s">${Array.from({ length: 12 }, (_, k) => `<path d="M0 0L${Math.cos(k / 12 * Math.PI * 2) * 26} ${Math.sin(k / 12 * Math.PI * 2) * 26}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`).join('')}</g></g>`).join('')}</g>`;
+    return '';
   };
 
   // les éléments du décor sont cliquables
@@ -146,5 +178,5 @@
   });
   let lastPhase = phase();
   setInterval(() => { const p = phase(); if (p !== lastPhase) { lastPhase = p; if (H.current === 'hall') H.rerender?.(); } }, 60000);
-  H.exterior = { phase, meteo, setMeteo(m) { forced = m; }, METEOS };
+  H.exterior = { season, setSeason(x) { forcedSeason = x; }, phase, meteo, setMeteo(m) { forced = m; }, METEOS };
 })();
