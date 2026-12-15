@@ -18,6 +18,8 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | 08 · Atelier DevSecOps | Détection de secrets dans le code (clés AWS, GitHub, Stripe, clés privées, mots de passe en dur, chaînes à forte entropie) avec valeurs masquées, audit de Dockerfile noté sur 100 |
 | 09 · Salle courrier | Analyse d'en-têtes de mail (SPF, DKIM, DMARC, trajet Received, Reply-To, usurpation du nom affiché) avec verdict ; analyse de lien suspect sans le visiter (typosquatting, punycode, sous-domaines trompeurs, raccourcisseurs) |
 | 10 · Salle Windows | Encyclopédie des Event ID (Security, System, Sysmon, PowerShell, Defender) et types de logon ; décodeur de PowerShell obfusqué (-EncodedCommand, FromBase64String, [char], concaténations) avec extraction d'IOC |
+| 11 · Salle des vulnérabilités | Calculateur CVSS 3.1 (boutons, import de vecteur, exemples de failles typiques), OWASP Top 10 2021 avec exemples et parades, CWE courantes |
+| 12 · Labo de détection | Testeur de règles YARA dans le navigateur (chaînes texte/hex/regex, modificateurs, conditions) sur un fichier ou du texte, avec échantillon fictif ; testeur de regex avec surlignage, groupes et bibliothèque de motifs (IP, hash, CVE, clés…) |
 
 ## Dans tout le hangar
 

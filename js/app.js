@@ -1,12 +1,12 @@
 // Hangar 51 — plan du hangar, navigation, recherche, carnet, copie
 (() => {
-  const LAYOUT = ['serveurs', 'chimie', 'retro', 'crypto', 'web', 'osint', 'soc', 'devsecops', 'courrier', 'windows'];
+  const LAYOUT = ['serveurs', 'chimie', 'retro', 'crypto', 'web', 'osint', 'soc', 'devsecops', 'courrier', 'windows', 'vuln', 'detection'];
 
   /* ---------- hall ---------- */
   function hall(v) {
     const visited = (() => { try { return JSON.parse(localStorage.getItem('h51-visites') || '[]'); } catch { return []; } })();
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
-      <p>Dix salles, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Atlas, l'assistant IA du hangar, te suit de salle en salle et connaît ce que tu viens d'analyser.</p></div>
+      <p>Douze salles, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Atlas, l'assistant IA du hangar, te suit de salle en salle et connaît ce que tu viens d'analyser.</p></div>
       <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button></div></div>
       <div class="plan" id="plan"></div>
       <p class="hint" style="margin-top:10px">${visited.length}/${LAYOUT.length} salles visitées · voyant vert : salle déjà ouverte.</p>`;

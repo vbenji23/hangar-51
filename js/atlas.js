@@ -10,7 +10,7 @@ const Atlas = (() => {
     [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
     [['legal','légal','autoris','droit','permis'], 'Règle du hangar : on n\'utilise ces outils que sur ce qui t\'appartient, un labo, une plateforme d\'entraînement (TryHackMe, Root-Me) ou un périmètre couvert par une autorisation écrite. Article 323-1 du Code pénal : accéder sans droit à un système, c\'est jusqu\'à 3 ans de prison.'],
     [['write-up','writeup','rapport','carnet'], 'Un bon write-up suit l\'ordre de l\'enquête : contexte, reconnaissance, chaque piste (même les impasses courtes), la preuve, puis la remédiation. Épingle tes résultats au carnet au fur et à mesure, puis exporte-le en Markdown : c\'est ta trame.'],
-    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 10 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile), 09 courrier (mails de phishing, liens piégés), 10 Windows (Event ID, PowerShell obfusqué). Astuce : Ctrl K pour chercher un outil, et 📌 pour garder un résultat dans le carnet de bord.'],
+    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 12 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile), 09 courrier (mails de phishing, liens piégés), 10 Windows (Event ID, PowerShell obfusqué), 11 vulnérabilités (CVSS 3.1, OWASP Top 10, CWE), 12 labo de détection (règles YARA, regex). Astuce : Ctrl K pour chercher un outil, et 📌 pour garder un résultat dans le carnet de bord.'],
   ];
   const SUGGEST = {
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
@@ -24,6 +24,8 @@ const Atlas = (() => {
     devsecops: ['J\'ai poussé une clé, que faire ?', 'Un Dockerfile sûr ?', 'Un pipeline DevSecOps minimal ?'],
     courrier: ['C\'est quoi SPF, DKIM, DMARC ?', 'Comment lire les en-têtes Received ?', 'J\'ai cliqué sur un lien, que faire ?'],
     windows: ['Que signifie l\'événement 1102 ?', 'C\'est quoi le Kerberoasting ?', 'Pourquoi -EncodedCommand ?'],
+    vuln: ['Comment choisir la portée CVSS ?', 'CVE ou CWE, quelle différence ?', 'Comment rédiger une fiche de vulnérabilité ?'],
+    detection: ['Comment écrire une bonne règle YARA ?', 'Comment éviter les faux positifs ?', 'C\'est quoi Sigma ?'],
     carnet: ['Comment rédiger un write-up ?', 'Quelles salles existent ?'],
   };
 
