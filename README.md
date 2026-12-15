@@ -37,7 +37,7 @@ python3 -m http.server 8000
 # puis http://localhost:8000
 ```
 
-Ou en ligne via GitHub Pages (Settings → Pages → branche `main`, dossier `/`).
+Ou en ligne via GitHub Pages (Settings → Pages → branche `main`, dossier `/`). site est en ligne sur https://vbenji23.github.io/hangar-51/
 
 ## Structure
 
