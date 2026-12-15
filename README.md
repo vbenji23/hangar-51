@@ -23,10 +23,30 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | 13 · Salle des certificats | Décodeur de certificats X.509 (PEM ou DER) : sujet, émetteur, SAN, dates, clé, extensions, empreintes, avec diagnostic (expiration, durée, auto-signé, algorithmes faibles, CN hors SAN, joker) ; analyse de suites de chiffrement TLS |
 | 14 · Labo de stéganographie | Plans de bits par canal, extraction LSB, détection de données collées après la fin d'un PNG/JPEG, et outil pour cacher un message dans une image PNG ; image de démonstration avec deux secrets |
 
+## Architecture
+
+Le hangar est organisé en quatre ailes autour d'un Quartier général :
+
+- **Aile Nord — Laboratoires d'analyse** : chimie, rétro-ingénierie, crypto, stéganographie
+- **Aile Ouest — Infrastructure** : serveurs, certificats, Windows
+- **Aile Est — Applications** : web, DevSecOps, vulnérabilités
+- **Aile Sud — Renseignement et défense** : OSINT, courrier, SOC, détection
+- **Quartier général** : le journal de bord et le poste d'Atlas
+
+## Journal de bord
+
+La mémoire des aventures du hangar, gardée dans le navigateur :
+
+- **Récits d'aventure** : tes comptes rendus de session, avec étiquettes ; le bouton ✨ prépare un brouillon à partir de la chronologie.
+- **Chronologie** automatique : salles visitées, résultats obtenus, questions à Atlas, succès, filtrable par type.
+- **Résultats épinglés** avec tes notes.
+- **Succès** à débloquer (extraire un message caché, démasquer un phishing, noter une faille critique…).
+- Export complet en Markdown.
+
 ## Dans tout le hangar
 
 - **Recherche rapide** : `Ctrl K` (ou `/`) pour aller directement à n'importe quel outil.
-- **Carnet de bord** : le bouton 📌 épingle un résultat ; le carnet garde tes résultats et tes notes dans le navigateur et s'exporte en Markdown (trame de rapport ou de write-up).
+- **📌 Épingler** : garde un résultat dans le journal de bord.
 - **Liens directs** : chaque outil a son adresse, par exemple `#web-jwt` ou `#crypto-pwd`.
 - **Bouton Copier** sur chaque sortie.
 

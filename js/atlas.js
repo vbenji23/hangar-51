@@ -9,8 +9,8 @@ const Atlas = (() => {
     [['qui es','tu es qui','atlas'], 'Je suis Atlas, l\'assistant du Hangar 51. En mode hors ligne je réponds avec ma base intégrée. Branche-moi sur Ollama (⚙) pour des réponses libres générées par un vrai modèle, sans que rien ne quitte ta machine.'],
     [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
     [['legal','légal','autoris','droit','permis'], 'Règle du hangar : on n\'utilise ces outils que sur ce qui t\'appartient, un labo, une plateforme d\'entraînement (TryHackMe, Root-Me) ou un périmètre couvert par une autorisation écrite. Article 323-1 du Code pénal : accéder sans droit à un système, c\'est jusqu\'à 3 ans de prison.'],
-    [['write-up','writeup','rapport','carnet'], 'Un bon write-up suit l\'ordre de l\'enquête : contexte, reconnaissance, chaque piste (même les impasses courtes), la preuve, puis la remédiation. Épingle tes résultats au carnet au fur et à mesure, puis exporte-le en Markdown : c\'est ta trame.'],
-    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 14 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile), 09 courrier (mails de phishing, liens piégés), 10 Windows (Event ID, PowerShell obfusqué), 11 vulnérabilités (CVSS 3.1, OWASP Top 10, CWE), 12 labo de détection (règles YARA, regex), 13 certificats (X.509, suites TLS), 14 stéganographie (plans de bits, LSB, données après la fin). Astuce : Ctrl K pour chercher un outil, et 📌 pour garder un résultat dans le carnet de bord.'],
+    [['write-up','writeup','rapport','carnet','journal'], 'Un bon write-up suit l\'ordre de l\'enquête : contexte, reconnaissance, chaque piste (même les impasses courtes), la preuve, puis la remédiation. Épingle tes résultats au journal de bord au fur et à mesure, raconte la session dans un récit (le bouton ✨ prépare un brouillon depuis la chronologie), puis exporte le tout en Markdown : c\'est ta trame.'],
+    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 14 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile), 09 courrier (mails de phishing, liens piégés), 10 Windows (Event ID, PowerShell obfusqué), 11 vulnérabilités (CVSS 3.1, OWASP Top 10, CWE), 12 labo de détection (règles YARA, regex), 13 certificats (X.509, suites TLS), 14 stéganographie (plans de bits, LSB, données après la fin). Astuce : Ctrl K pour chercher un outil, 📌 pour garder un résultat, et le journal de bord du Quartier général garde la mémoire de tes aventures.'],
   ];
   const SUGGEST = {
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
@@ -28,7 +28,7 @@ const Atlas = (() => {
     detection: ['Comment écrire une bonne règle YARA ?', 'Comment éviter les faux positifs ?', 'C\'est quoi Sigma ?'],
     certificats: ['Pourquoi le SAN et pas le CN ?', 'C\'est quoi la PFS ?', 'Une bonne config TLS ?'],
     stegano: ['Comment marche le LSB ?', 'Quels outils en CTF ?', 'Pourquoi le JPEG détruit le message ?'],
-    carnet: ['Comment rédiger un write-up ?', 'Quelles salles existent ?'],
+    journal: ['Comment rédiger un write-up ?', 'Quelles salles existent ?'],
   };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -97,6 +97,7 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
 
   async function ask(q, withResult = false) {
     open(); q = q.trim(); if (!q) return;
+    if (H.journal) { H.journal.log('atlas', 'Question à Atlas : ' + q.slice(0, 80)); if (H.journal.count('atlas') >= 5) H.journal.earn('confident'); }
     say('user', q + (withResult && H.lastResult ? '\n📎 résultat joint' : ''));
     let answer;
     if (cfg.engine === 'offline') { answer = offline(q, withResult); say('bot', answer); }
@@ -116,7 +117,7 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
   function setRoom(id) {
     if (id === room && $('atlas-log').childElementCount) return;
     room = id; const r = H.rooms[id];
-    $('atlas-room').textContent = r ? `Salle ${r.num} — ${r.name}` : id === 'carnet' ? 'Carnet de bord' : 'Hall d\'entrée';
+    $('atlas-room').textContent = r ? `Salle ${r.num} — ${r.name}` : H.views[id] ? 'Quartier général — ' + H.views[id].title : 'Hall d\'entrée';
     say('bot', r ? `Tu entres dans : ${r.name}. Lance un outil puis « Demander à Atlas » pour que je lise ton résultat.` : 'Bienvenue au Hangar 51. Je suis Atlas : pose-moi une question ou choisis une salle sur le plan.');
     suggestions();
   }

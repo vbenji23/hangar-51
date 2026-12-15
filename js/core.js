@@ -38,7 +38,12 @@ const H = {
   copy(text) { navigator.clipboard?.writeText(text); },
 
   // Résultat que l'utilisateur pourra envoyer à Atlas ou épingler au carnet
-  setResult(label, text) { H.lastResult = `${label}\n${String(text).slice(0, 3000)}`; },
+  setResult(label, text) {
+    H.lastResult = `${label}\n${String(text).slice(0, 3000)}`;
+    if (H.rooms[H.current]) H.journal?.onResult(label, String(text));
+  },
+  views: {},       // vues du Quartier général (journal de bord)
+  view(id, def) { H.views[id] = def; },
 
   // boutons standard « Demander à Atlas » + « Épingler au carnet »
   askBtn(question) {
@@ -47,8 +52,8 @@ const H = {
     b.className = 'btn ask'; b.textContent = '◉ Demander à Atlas';
     b.addEventListener('click', () => Atlas.ask(question(), true));
     const p = document.createElement('button');
-    p.className = 'btn pin'; p.textContent = '📌 Épingler au carnet';
-    p.addEventListener('click', () => { if (H.notebook.add()) { p.textContent = '✓ Épinglé'; setTimeout(() => p.textContent = '📌 Épingler au carnet', 1500); } });
+    p.className = 'btn pin'; p.textContent = '📌 Épingler au journal';
+    p.addEventListener('click', () => { if (H.notebook.add()) { p.textContent = '✓ Épinglé'; setTimeout(() => p.textContent = '📌 Épingler au journal', 1500); } });
     w.append(b, p);
     return w;
   },
@@ -86,7 +91,7 @@ const H = {
       const [title, ...rest] = raw.split('\n');
       const room = H.rooms[H.current];
       const l = this.list(); l.unshift({ id: Date.now(), at: new Date().toLocaleString('fr-FR'), room: room ? room.name : 'Hall', title, body: rest.join('\n'), note: '' });
-      this.save(l.slice(0, 200)); return true;
+      this.save(l.slice(0, 200)); H.journal?.log('pin', `Résultat épinglé : ${title}`); return true;
     },
     remove(id) { this.save(this.list().filter(e => e.id !== id)); },
     update(id, note) { const l = this.list(); const e = l.find(x => x.id === id); if (e) { e.note = note; this.save(l); } },

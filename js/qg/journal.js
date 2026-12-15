@@ -1,0 +1,166 @@
+// Quartier général — Journal de bord : la mémoire des aventures du hangar
+(() => {
+  const KEY = 'h51-journal';
+  const load = () => { try { return Object.assign({ events: [], entries: [], badges: {}, stats: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return { events: [], entries: [], badges: {}, stats: {} }; } };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+  const now = () => new Date().toLocaleString('fr-FR');
+
+  // succès à débloquer
+  const BADGES = [
+    ['premier-pas', '🚪', 'Premier pas', 'Ouvrir une première salle'],
+    ['explorateur', '🧭', 'Explorateur', 'Visiter toutes les salles du hangar'],
+    ['archiviste', '📌', 'Archiviste', 'Épingler 5 résultats au journal'],
+    ['chroniqueur', '✍️', 'Chroniqueur', 'Écrire 3 récits d\'aventure'],
+    ['chimiste', '⚗️', 'Chimiste', 'Enchaîner 3 réactifs ou plus au labo'],
+    ['oeil-de-lynx', '🔍', 'Œil de lynx', 'Extraire un message caché dans une image'],
+    ['demineur', '💣', 'Démineur', 'Désamorcer une commande PowerShell et en sortir un IOC'],
+    ['vigie', '🚨', 'Vigie du SOC', 'Repérer une alerte critique dans des journaux'],
+    ['facteur', '✉️', 'Facteur méfiant', 'Démasquer un mail de phishing (score ≥ 50)'],
+    ['chasseur', '🎯', 'Chasseur de menaces', 'Déclencher une règle YARA'],
+    ['juge', '⚖️', 'Juge CVSS', 'Noter une faille critique (9.0 ou plus)'],
+    ['passeport', '🛂', 'Douanier', 'Décoder un certificat X.509'],
+    ['confident', '◉', 'Confident d\'Atlas', 'Poser 5 questions à Atlas'],
+  ];
+  // règles : libellé du résultat → succès
+  const RULES = [
+    [(l, t) => /^Chaîne de réactifs/.test(l) && (l.match(/→/g) || []).length >= 2, 'chimiste'],
+    [(l, t) => /^Extraction LSB/.test(l) && /^Message :/.test(t), 'oeil-de-lynx'],
+    [(l, t) => /^Décodage PowerShell/.test(l) && /IOC : \S/.test(t), 'demineur'],
+    [(l, t) => /^Analyse SOC/.test(l) && /\[critique\]/.test(t), 'vigie'],
+    [(l, t) => /^Analyse de mail \((\d+)/.test(l) && +l.match(/\((\d+)/)[1] >= 50, 'facteur'],
+    [(l, t) => /^Scan YARA/.test(l) && /DÉTECTÉ/.test(t), 'chasseur'],
+    [(l, t) => /^Score CVSS (\d+(\.\d)?)/.test(l) && parseFloat(l.match(/CVSS ([\d.]+)/)[1]) >= 9, 'juge'],
+    [(l, t) => /^Certificat /.test(l), 'passeport'],
+  ];
+
+  const J = {
+    data: load(),
+    persist() { save(this.data); this.onchange?.(); },
+    log(type, text) {
+      const room = H.rooms[H.current];
+      this.data.events.unshift({ t: Date.now(), at: now(), type, room: room ? room.name : (H.views[H.current]?.title || 'Hall'), text });
+      this.data.events = this.data.events.slice(0, 600); this.persist();
+    },
+    count(k, n = 1) { this.data.stats[k] = (this.data.stats[k] || 0) + n; this.persist(); return this.data.stats[k]; },
+    earn(id) {
+      if (this.data.badges[id]) return;
+      const b = BADGES.find(x => x[0] === id); if (!b) return;
+      this.data.badges[id] = now(); this.log('badge', `Succès débloqué : ${b[1]} ${b[2]}`);
+      toast(`${b[1]} Succès débloqué : <b>${b[2]}</b><br><span class="hint" style="margin:0">${b[3]}</span>`);
+    },
+    visit(id) {
+      const v = new Set(this.data.stats.visited || []); const fresh = !v.has(id); v.add(id);
+      this.data.stats.visited = [...v]; this.log('visite', `Entrée dans : ${H.rooms[id].name}`);
+      if (fresh) this.earn('premier-pas');
+      if (Object.keys(H.rooms).every(r => v.has(r))) this.earn('explorateur');
+    },
+    onResult(label, text) {
+      RULES.forEach(([f, id]) => { try { if (f(label, text)) this.earn(id); } catch {} });
+      // on ne journalise qu'une fois par libellé et par minute, pour ne pas noyer le journal
+      const last = this.data.events.find(e => e.type === 'résultat');
+      if (!last || last.text !== label || Date.now() - last.t > 60000) this.log('résultat', label);
+    },
+    addEntry(title, body, tags) {
+      this.data.entries.unshift({ id: Date.now(), at: now(), title, body, tags });
+      this.log('récit', 'Nouveau récit : ' + title);
+      if (this.data.entries.length >= 3) this.earn('chroniqueur');
+      this.persist();
+    },
+    BADGES,
+  };
+  H.journal = J;
+  // reprise des visites enregistrées par les versions précédentes
+  try { const old = JSON.parse(localStorage.getItem('h51-visites') || '[]'); if (old.length) { J.data.stats.visited = [...new Set([...(J.data.stats.visited || []), ...old])]; save(J.data); } } catch {}
+  // anciennes données du carnet : conservées telles quelles (clé h51-carnet)
+  const pinCount = () => H.notebook.list().length;
+  const _add = H.notebook.add.bind(H.notebook);
+  H.notebook.add = (...a) => { const ok = _add(...a); if (ok && pinCount() >= 5) J.earn('archiviste'); return ok; };
+
+  function toast(html) {
+    let box = document.getElementById('toasts');
+    if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; box.appendChild(t);
+    setTimeout(() => t.classList.add('out'), 4200); setTimeout(() => t.remove(), 4800);
+  }
+  H.toast = toast;
+
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉' };
+
+  function markdown() {
+    const d = J.data;
+    return `# Journal de bord — Hangar 51\n\n## Récits\n\n` + (d.entries.map(e => `### ${e.title}\n*${e.at}${e.tags ? ' · ' + e.tags : ''}*\n\n${e.body}\n`).join('\n') || '_Aucun récit._\n') +
+      `\n## Succès (${Object.keys(d.badges).length}/${BADGES.length})\n\n` + BADGES.filter(b => d.badges[b[0]]).map(b => `- ${b[1]} **${b[2]}** — ${b[3]} (${d.badges[b[0]]})`).join('\n') +
+      `\n\n## Chronologie\n\n` + d.events.slice(0, 200).map(e => `- ${e.at} · ${e.room} · ${e.text}`).join('\n') + '\n\n' + H.notebook.markdown().replace(/^# Carnet de bord — Hangar 51/, '## Résultats épinglés');
+  }
+
+  H.view('journal', {
+    title: 'Journal de bord', icon: '📒', sub: 'Récits, chronologie, résultats épinglés, succès',
+    render(v) {
+      const d = J.data, nb = H.notebook.list().length;
+      const visited = (d.stats.visited || []).length, total = Object.keys(H.rooms).length;
+      v.innerHTML = `<div class="room-head"><div><div class="stencil">Quartier général</div><h1>Journal de bord</h1>
+        <p>La mémoire du hangar : tes récits d'aventure, tout ce qui s'est passé salle après salle, les résultats que tu as gardés et les succès débloqués. Tout reste dans ce navigateur ; exporte-le pour le garder ailleurs.</p></div>
+        <div class="row"><button class="btn primary" id="jr-dl">Exporter en Markdown</button><button class="btn" id="jr-copy">Copier</button></div></div>
+        <div class="stats"><div class="stat"><b>${visited}/${total}</b><span>salles visitées</span></div><div class="stat"><b>${d.entries.length}</b><span>récits</span></div><div class="stat"><b>${nb}</b><span>résultats épinglés</span></div>
+        <div class="stat ok"><b>${Object.keys(d.badges).length}/${BADGES.length}</b><span>succès</span></div><div class="stat"><b>${d.events.length}</b><span>événements</span></div><div class="stat"><b>${d.stats.atlas || 0}</b><span>questions à Atlas</span></div></div>
+        <div id="jr-tabs"></div>`;
+      H.$('#jr-copy', v).onclick = e => { H.copy(markdown()); e.target.textContent = '✓ Copié'; };
+      H.$('#jr-dl', v).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' })); a.download = 'journal-hangar51.md'; document.body.appendChild(a); a.click(); a.remove(); };
+      H.tabs(H.$('#jr-tabs', v), [
+        { id: 'recits', label: 'Récits d\'aventure', render(b) {
+          b.innerHTML = `<div class="card"><h3>Raconter une aventure</h3><div class="row"><input id="jr-t" style="flex:1" placeholder="Titre : « Nuit agitée au Centre SOC »"><input id="jr-tags" style="width:220px" placeholder="Étiquettes : soc, phishing…"></div>
+            <textarea id="jr-b" style="font-family:var(--sans);min-height:110px" placeholder="Ce que tu cherchais, ce que tu as trouvé, les impasses, ce que tu retiens…"></textarea>
+            <div class="row" style="margin-top:8px"><button class="btn primary" id="jr-add">Ajouter au journal</button><button class="btn" id="jr-draft" title="Pré-remplir avec ce qui s'est passé depuis le dernier récit">✨ Brouillon depuis la chronologie</button></div></div><div id="jr-list"></div>`;
+          const list = () => {
+            H.$('#jr-list', b).innerHTML = d.entries.map(e => `<div class="card entry"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${H.esc(e.title)}</h3><div class="hint" style="margin:0">${H.esc(e.at)}${e.tags ? ' · ' + e.tags.split(',').map(t => `<span class="tag ok">${H.esc(t.trim())}</span>`).join(' ') : ''}</div></div><button class="icon-btn" data-del="${e.id}" title="Supprimer">✕</button></div><p style="white-space:pre-wrap;margin:10px 0 0">${H.esc(e.body)}</p></div>`).join('') || '<p class="hint">Pas encore de récit. Le premier est le plus dur !</p>';
+            H.$$('[data-del]', b).forEach(x => x.onclick = () => { d.entries = d.entries.filter(e => e.id !== +x.dataset.del); J.persist(); list(); });
+          };
+          H.$('#jr-add', b).onclick = () => {
+            const t = H.$('#jr-t', b).value.trim(), body = H.$('#jr-b', b).value.trim(); if (!t || !body) { H.toast('Il faut un titre et un texte.'); return; }
+            J.addEntry(t, body, H.$('#jr-tags', b).value.trim()); H.$('#jr-t', b).value = H.$('#jr-b', b).value = H.$('#jr-tags', b).value = ''; list();
+          };
+          H.$('#jr-draft', b).onclick = () => {
+            const since = d.entries[0]?.id || 0, ev = d.events.filter(e => e.t > since && e.type !== 'visite').reverse();
+            const rooms = [...new Set(d.events.filter(e => e.t > since && e.type === 'visite').map(e => e.text.replace('Entrée dans : ', '')))];
+            H.$('#jr-b', b).value = (rooms.length ? `Salles parcourues : ${rooms.join(', ')}.\n\n` : '') + (ev.map(e => `- ${e.at.slice(-8, -3)} ${e.text}`).join('\n') || 'Rien de nouveau depuis le dernier récit.') + '\n\nCe que j\'en retiens : ';
+            if (!H.$('#jr-t', b).value) H.$('#jr-t', b).value = 'Session du ' + new Date().toLocaleDateString('fr-FR');
+          };
+          list();
+        }},
+        { id: 'chrono', label: 'Chronologie', render(b) {
+          const types = [...new Set(d.events.map(e => e.type))];
+          b.innerHTML = `<div class="card"><div class="row"><span class="hint" style="margin:0">Filtrer</span><div class="seg" id="jr-f"><button class="on" data-f="">Tout</button>${types.map(t => `<button data-f="${t}">${TYPE_ICON[t] || '•'} ${t}</button>`).join('')}</div></div><div id="jr-tl" class="timeline"></div></div>`;
+          let f = '';
+          const draw = () => {
+            let day = '';
+            H.$('#jr-tl', b).innerHTML = d.events.filter(e => !f || e.type === f).slice(0, 300).map(e => {
+              const dd = e.at.split(' ')[0], head = dd !== day ? `<div class="tl-day">${dd}</div>` : ''; day = dd;
+              return head + `<div class="tl-row"><span class="tl-ic">${TYPE_ICON[e.type] || '•'}</span><span class="mono hint" style="margin:0">${H.esc(e.at.split(' ')[1]?.slice(0, 5) || '')}</span><span>${H.esc(e.text)}</span><span class="hint" style="margin:0">${H.esc(e.room)}</span></div>`;
+            }).join('') || '<p class="hint">La chronologie se remplit toute seule pendant que tu explores.</p>';
+          };
+          H.$('#jr-f', b).onclick = e => { const t = e.target.closest('button'); if (!t) return; f = t.dataset.f; H.$$('#jr-f button', b).forEach(x => x.classList.toggle('on', x === t)); draw(); };
+          draw();
+        }},
+        { id: 'epingles', label: `Résultats épinglés (${nb})`, render(b) {
+          const draw = () => {
+            const l = H.notebook.list();
+            b.innerHTML = l.length ? '' : '<div class="card"><p class="hint" style="margin:0">Rien d\'épinglé. Dans une salle, lance un outil puis clique sur « 📌 Épingler au journal ».</p></div>';
+            l.forEach(e => {
+              const c = document.createElement('div'); c.className = 'card';
+              c.innerHTML = `<div class="row" style="justify-content:space-between"><div><b>${H.esc(e.title)}</b><div class="hint" style="margin:0">${H.esc(e.room)} · ${H.esc(e.at)}</div></div><button class="icon-btn" title="Supprimer">✕</button></div>
+                <div class="out"></div><textarea placeholder="Ta note : ce que tu en conclus, la suite…" style="min-height:54px;margin-top:8px;font-family:var(--sans)"></textarea>`;
+              H.$('.out', c).textContent = e.body;
+              const ta = H.$('textarea', c); ta.value = e.note || ''; ta.onchange = () => H.notebook.update(e.id, ta.value);
+              H.$('.icon-btn', c).onclick = () => { H.notebook.remove(e.id); draw(); };
+              b.appendChild(c);
+            });
+          };
+          draw();
+        }},
+        { id: 'succes', label: 'Succès', render(b) {
+          b.innerHTML = `<div class="badges">${BADGES.map(([id, ic, n, how]) => `<div class="badge ${d.badges[id] ? 'got' : ''}"><span class="bi">${ic}</span><b>${n}</b><span class="hint" style="margin:0">${how}</span>${d.badges[id] ? `<span class="tag ok">${H.esc(d.badges[id].split(' ')[0])}</span>` : '<span class="tag">à débloquer</span>'}</div>`).join('')}</div>`;
+        }},
+      ]);
+    },
+  });
+})();
