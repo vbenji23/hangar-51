@@ -16,6 +16,8 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | 06 · Salle OSINT | Dorks Google pour un domaine, pivots (crt.sh, Wayback, Shodan…), métadonnées EXIF et GPS, audit de son propre pseudo |
 | 07 · Centre SOC | Analyse de journaux sshd et Apache/Nginx : force brute, connexion réussie après force brute, injections SQL, XSS, LFI, webshells, scanners ; alertes par gravité, IP les plus actives, activité par heure, commandes de blocage |
 | 08 · Atelier DevSecOps | Détection de secrets dans le code (clés AWS, GitHub, Stripe, clés privées, mots de passe en dur, chaînes à forte entropie) avec valeurs masquées, audit de Dockerfile noté sur 100 |
+| 09 · Salle courrier | Analyse d'en-têtes de mail (SPF, DKIM, DMARC, trajet Received, Reply-To, usurpation du nom affiché) avec verdict ; analyse de lien suspect sans le visiter (typosquatting, punycode, sous-domaines trompeurs, raccourcisseurs) |
+| 10 · Salle Windows | Encyclopédie des Event ID (Security, System, Sysmon, PowerShell, Defender) et types de logon ; décodeur de PowerShell obfusqué (-EncodedCommand, FromBase64String, [char], concaténations) avec extraction d'IOC |
 
 ## Dans tout le hangar
 
