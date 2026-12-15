@@ -9,11 +9,20 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | Salle | Outils |
 |---|---|
 | 01 · Salle des serveurs | Calculateur IPv4/CIDR et découpage en sous-réseaux, annuaire des ports, constructeur de commandes nmap |
-| 02 · Labo de chimie | Chaîne de « réactifs » (Base64, hex, URL, binaire, ROT, XOR, entités HTML…) et réaction automatique qui détecte les couches d'encodage |
+| 02 · Labo de chimie | Chaîne de « réactifs » (Base64, Base32, hex, URL, binaire, Gzip, Morse, ROT, XOR, entités HTML…), réaction automatique qui détecte les couches d'encodage, recettes mémorisées |
 | 03 · Rétro-ingénierie | Identification par magic bytes, MD5/SHA-1/SHA-256, entropie globale et par bloc, chaînes suspectes, hexdump |
 | 04 · Salle crypto | Empreintes, identification de hash, César (force brute) et Vigenère, analyse de fréquences, résistance d'un mot de passe |
 | 05 · Salle web | Décodeur JWT avec points d'attention, audit des en-têtes HTTP et des cookies, dissection d'URL |
 | 06 · Salle OSINT | Dorks Google pour un domaine, pivots (crt.sh, Wayback, Shodan…), métadonnées EXIF et GPS, audit de son propre pseudo |
+| 07 · Centre SOC | Analyse de journaux sshd et Apache/Nginx : force brute, connexion réussie après force brute, injections SQL, XSS, LFI, webshells, scanners ; alertes par gravité, IP les plus actives, activité par heure, commandes de blocage |
+| 08 · Atelier DevSecOps | Détection de secrets dans le code (clés AWS, GitHub, Stripe, clés privées, mots de passe en dur, chaînes à forte entropie) avec valeurs masquées, audit de Dockerfile noté sur 100 |
+
+## Dans tout le hangar
+
+- **Recherche rapide** : `Ctrl K` (ou `/`) pour aller directement à n'importe quel outil.
+- **Carnet de bord** : le bouton 📌 épingle un résultat ; le carnet garde tes résultats et tes notes dans le navigateur et s'exporte en Markdown (trame de rapport ou de write-up).
+- **Liens directs** : chaque outil a son adresse, par exemple `#web-jwt` ou `#crypto-pwd`.
+- **Bouton Copier** sur chaque sortie.
 
 ## Atlas, l'assistant IA
 
@@ -28,7 +37,7 @@ Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :
   Puis URL `http://localhost:11434`, modèle `llama3.1`.
 - **API compatible OpenAI** : URL, modèle et clé. La clé est stockée dans le `localStorage` de ton navigateur et n'est envoyée qu'à l'URL indiquée.
 
-Atlas connaît la salle où tu te trouves et, quand tu cliques sur « Demander à Atlas », le dernier résultat affiché.
+Avec Ollama ou une API, la réponse s'affiche au fil de l'eau. Atlas connaît la salle où tu te trouves et, quand tu cliques sur « Demander à Atlas », le dernier résultat affiché.
 
 ## Lancer
 

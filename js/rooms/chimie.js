@@ -10,6 +10,11 @@
     'urld':  { n: '← URL',      f: b => H.toBytes(decodeURIComponent(H.toText(b).replace(/\+/g, ' '))) },
     'bine':  { n: 'Binaire →',  f: b => H.toBytes([...b].map(x => x.toString(2).padStart(8, '0')).join(' ')) },
     'bind':  { n: '← Binaire',  f: b => { const s = H.toText(b).replace(/[^01]/g, ''); return new Uint8Array(s.match(/.{8}/g)?.map(x => parseInt(x, 2)) || []); } },
+    'b32e':  { n: 'Base32 →',   f: b => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; let bits = '', o = ''; b.forEach(x => bits += x.toString(2).padStart(8, '0')); for (let i = 0; i < bits.length; i += 5) o += A[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)]; while (o.length % 8) o += '='; return H.toBytes(o); } },
+    'b32d':  { n: '← Base32',   f: b => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; const s = H.toText(b).toUpperCase().replace(/[=\s]/g, ''); let bits = ''; for (const c of s) { const i = A.indexOf(c); if (i < 0) throw new Error('Caractère Base32 invalide : ' + c); bits += i.toString(2).padStart(5, '0'); } return new Uint8Array(bits.match(/.{8}/g)?.map(x => parseInt(x, 2)) || []); } },
+    'gzipd': { n: '← Gzip',     f: async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) },
+    'gzipe': { n: 'Gzip →',     f: async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()) },
+    'morsed':{ n: '← Morse',    f: b => { const M = {'.-':'A','-...':'B','-.-.':'C','-..':'D','.':'E','..-.':'F','--.':'G','....':'H','..':'I','.---':'J','-.-':'K','.-..':'L','--':'M','-.':'N','---':'O','.--.':'P','--.-':'Q','.-.':'R','...':'S','-':'T','..-':'U','...-':'V','.--':'W','-..-':'X','-.--':'Y','--..':'Z','-----':'0','.----':'1','..---':'2','...--':'3','....-':'4','.....':'5','-....':'6','--...':'7','---..':'8','----.':'9'}; return H.toBytes(H.toText(b).trim().split(/\s*\/\s*|\s{3,}/).map(w => w.split(/\s+/).map(c => M[c] || '?').join('')).join(' ')); } },
     'html':  { n: '← Entités HTML', f: b => { const t = document.createElement('textarea'); t.innerHTML = H.toText(b); return H.toBytes(t.value); } },
     'rot13': { n: 'ROT13',      f: b => rot(b, 13) },
     'rotn':  { n: 'ROT n',      p: { k: 'Décalage', v: '3' }, f: (b, p) => rot(b, +p || 0) },
@@ -56,7 +61,7 @@
         <div class="card"><h3>Produit (sortie)</h3><div class="out" id="ch-out"></div><p class="hint" id="ch-meta"></p></div></div>
         <div class="card"><h3>Paillasse — ordre des réactifs</h3><div class="bench" id="ch-bench"></div>
         <div class="shelf" id="ch-shelf"></div>
-        <div class="row" style="margin-top:12px"><button class="btn primary" id="ch-auto">⚗ Réaction automatique</button><button class="btn" id="ch-clear">Vider la paillasse</button><span class="hint" id="ch-auto-out"></span></div></div>`;
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="ch-auto">⚗ Réaction automatique</button><button class="btn" id="ch-clear">Vider la paillasse</button><button class="btn" id="ch-save">Mémoriser la recette</button><select id="ch-recipes" style="max-width:220px"><option value="">Recettes mémorisées…</option></select><span class="hint" id="ch-auto-out"></span></div></div>`;
       const shelf = H.$('#ch-shelf', v);
       Object.entries(R).forEach(([id, r]) => {
         const b = document.createElement('button'); b.className = 'btn'; b.textContent = '+ ' + r.n; b.dataset.r = id;
@@ -73,18 +78,26 @@
         });
         run();
       };
-      const run = () => {
+      let runId = 0;
+      const run = async () => {
+        const me = ++runId;
         let b = H.toBytes(H.$('#ch-in', v).value); const out = H.$('#ch-out', v), meta = H.$('#ch-meta', v);
         try {
-          bench.forEach(s => { b = R[s.id].f(b, s.p); });
+          for (const s of bench) b = await R[s.id].f(b, s.p);
+          if (me !== runId) return;
           const txt = H.printable(b) ? H.toText(b) : '(binaire) ' + H.hex(b);
           out.textContent = txt; out.style.color = '';
           meta.textContent = `${b.length} octets · entropie ${H.entropy(b).toFixed(2)} bits/octet`;
           H.setResult('Chaîne de réactifs : ' + bench.map(s => R[s.id].n).join(' → '), 'Entrée : ' + H.$('#ch-in', v).value.slice(0, 500) + '\nSortie : ' + txt);
-        } catch (e) { out.textContent = 'Réaction impossible : ' + e.message; out.style.color = 'var(--bad)'; meta.textContent = ''; }
+        } catch (e) { if (me !== runId) return; out.textContent = 'Réaction impossible : ' + e.message; out.style.color = 'var(--bad)'; meta.textContent = ''; }
       };
       H.$('#ch-in', v).oninput = run;
       H.$('#ch-clear', v).onclick = () => { bench = []; draw(); };
+      const RK = 'h51-recettes', getR = () => { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch { return {}; } };
+      const fillR = () => { const sel = H.$('#ch-recipes', v); sel.innerHTML = '<option value="">Recettes mémorisées…</option>' + Object.keys(getR()).map(k => `<option>${H.esc(k)}</option>`).join(''); };
+      H.$('#ch-save', v).onclick = () => { if (!bench.length) return; const name = bench.map(s => R[s.id].n).join(' → ').slice(0, 60); const r = getR(); r[name] = bench; try { localStorage.setItem(RK, JSON.stringify(r)); } catch {} fillR(); H.$('#ch-recipes', v).value = name; };
+      H.$('#ch-recipes', v).onchange = e => { const r = getR()[e.target.value]; if (r) { bench = r.map(x => ({ ...x })); draw(); } };
+      fillR();
       H.$('#ch-auto', v).onclick = () => {
         const { steps } = autoReact(H.$('#ch-in', v).value);
         bench = steps.map(n => { const id = Object.keys(R).find(k => R[k].n === n); return { id }; });

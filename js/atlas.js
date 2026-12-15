@@ -9,7 +9,8 @@ const Atlas = (() => {
     [['qui es','tu es qui','atlas'], 'Je suis Atlas, l\'assistant du Hangar 51. En mode hors ligne je réponds avec ma base intégrée. Branche-moi sur Ollama (⚙) pour des réponses libres générées par un vrai modèle, sans que rien ne quitte ta machine.'],
     [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
     [['legal','légal','autoris','droit','permis'], 'Règle du hangar : on n\'utilise ces outils que sur ce qui t\'appartient, un labo, une plateforme d\'entraînement (TryHackMe, Root-Me) ou un périmètre couvert par une autorisation écrite. Article 323-1 du Code pénal : accéder sans droit à un système, c\'est jusqu\'à 3 ans de prison.'],
-    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 6 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigénère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF).'],
+    [['write-up','writeup','rapport','carnet'], 'Un bon write-up suit l\'ordre de l\'enquête : contexte, reconnaissance, chaque piste (même les impasses courtes), la preuve, puis la remédiation. Épingle tes résultats au carnet au fur et à mesure, puis exporte-le en Markdown : c\'est ta trame.'],
+    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 8 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile). Astuce : Ctrl K pour chercher un outil, et 📌 pour garder un résultat dans le carnet de bord.'],
   ];
   const SUGGEST = {
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
@@ -19,6 +20,9 @@ const Atlas = (() => {
     crypto: ['Différence hash et chiffrement ?', 'Pourquoi saler ?', 'Comment casser Vigenère ?'],
     web: ['Quelles attaques sur un JWT ?', 'Une bonne CSP ?', 'C\'est quoi une IDOR ?'],
     osint: ['C\'est quoi un dork ?', 'Comment trouver des sous-domaines ?', 'Est-ce légal ?'],
+    soc: ['Que faire après une connexion réussie ?', 'C\'est quoi fail2ban ?', 'Comment écrire un rapport d\'incident ?'],
+    devsecops: ['J\'ai poussé une clé, que faire ?', 'Un Dockerfile sûr ?', 'Un pipeline DevSecOps minimal ?'],
+    carnet: ['Comment rédiger un write-up ?', 'Quelles salles existent ?'],
   };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -48,18 +52,30 @@ const Atlas = (() => {
 Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.lastResult ? `\nDernier résultat affiché dans la salle :\n${H.lastResult}` : '');
   }
 
-  async function llm(q) {
+  // lit une réponse en flux (NDJSON pour Ollama, SSE pour OpenAI) et appelle onChunk à chaque morceau
+  async function stream(r, pick, onChunk) {
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', full = '';
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const l of lines) { const t = pick(l.trim()); if (t) { full += t; onChunk(full); } }
+    }
+    const t = pick(buf.trim()); if (t) { full += t; onChunk(full); }
+    return full;
+  }
+  async function llm(q, onChunk) {
     const msgs = [{ role: 'system', content: systemPrompt() }, ...history.slice(-10), { role: 'user', content: q }];
     if (cfg.engine === 'ollama') {
       const base = (cfg.url || 'http://localhost:11434').replace(/\/$/, '');
-      const r = await fetch(base + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: cfg.model || 'llama3.1', messages: msgs, stream: false }) });
+      const r = await fetch(base + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: cfg.model || 'llama3.1', messages: msgs, stream: true }) });
       if (!r.ok) throw new Error(`Ollama a répondu ${r.status}`);
-      return (await r.json()).message.content;
+      return stream(r, l => { if (!l) return ''; try { return JSON.parse(l).message?.content || ''; } catch { return ''; } }, onChunk);
     }
     const base = (cfg.url || 'https://api.openai.com/v1').replace(/\/$/, '');
-    const r = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key }, body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', messages: msgs }) });
+    const r = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key }, body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', messages: msgs, stream: true }) });
     if (!r.ok) throw new Error(`L'API a répondu ${r.status}`);
-    return (await r.json()).choices[0].message.content;
+    return stream(r, l => { if (!l.startsWith('data:') || l.includes('[DONE]')) return ''; try { return JSON.parse(l.slice(5)).choices[0].delta?.content || ''; } catch { return ''; } }, onChunk);
   }
 
   const fmt = s => H.esc(s).replace(/```[\w-]*\n?([\s\S]*?)```/g, '<code style="display:block;white-space:pre-wrap">$1</code>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -77,14 +93,13 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
     open(); q = q.trim(); if (!q) return;
     say('user', q + (withResult && H.lastResult ? '\n📎 résultat joint' : ''));
     let answer;
-    if (cfg.engine === 'offline') answer = offline(q, withResult);
+    if (cfg.engine === 'offline') { answer = offline(q, withResult); say('bot', answer); }
     else {
-      const wait = say('bot', '…');
-      try { answer = await llm(q); wait.remove(); }
-      catch (e) { wait.remove(); answer = `Je n'arrive pas à joindre le modèle (${e.message}). Vérifie qu'il tourne et qu'il accepte les requêtes du navigateur (pour Ollama : OLLAMA_ORIGINS=*). En attendant, voici ma réponse hors ligne :\n\n` + offline(q, withResult); }
+      const live = say('bot', '…'); live.classList.add('typing');
+      try { answer = await llm(q, t => { live.innerHTML = fmt(t); $('atlas-log').scrollTop = 1e9; }); live.classList.remove('typing'); if (!answer) throw new Error('réponse vide'); }
+      catch (e) { live.remove(); answer = `Je n'arrive pas à joindre le modèle (${e.message}). Vérifie qu'il tourne et qu'il accepte les requêtes du navigateur (pour Ollama : OLLAMA_ORIGINS=*). En attendant, voici ma réponse hors ligne :\n\n` + offline(q, withResult); say('bot', answer); }
     }
     history.push({ role: 'user', content: q }, { role: 'assistant', content: answer });
-    say('bot', answer);
     return answer;
   }
 
@@ -95,7 +110,7 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
   function setRoom(id) {
     if (id === room && $('atlas-log').childElementCount) return;
     room = id; const r = H.rooms[id];
-    $('atlas-room').textContent = r ? `Salle ${r.num} — ${r.name}` : 'Hall d\'entrée';
+    $('atlas-room').textContent = r ? `Salle ${r.num} — ${r.name}` : id === 'carnet' ? 'Carnet de bord' : 'Hall d\'entrée';
     say('bot', r ? `Tu entres dans : ${r.name}. Lance un outil puis « Demander à Atlas » pour que je lise ton résultat.` : 'Bienvenue au Hangar 51. Je suis Atlas : pose-moi une question ou choisis une salle sur le plan.');
     suggestions();
   }
