@@ -39,6 +39,7 @@
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
+    requestAnimationFrame(() => H.life?.start(H.$('.hangar', v)));
   }
 
   /* ---------- routeur ---------- */
@@ -46,6 +47,7 @@
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
     const [id, tab] = raw.split(/-(.+)/);
+    H.life?.stop();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';

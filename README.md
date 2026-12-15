@@ -33,6 +33,10 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 | | 23 · Salle de crise | Exercices de réponse à incident minutés avec retour d'expérience |
 | Formation | 24 · Salle de cours | Quiz par thème, parcours guidés qui se cochent tout seuls |
 
+## Vie du hangar
+
+Le hall est habité : des techniciens circulent dans les couloirs entre les ailes, avec un chariot élévateur, un robot de nettoyage et un drone ; la nuit, un gardien fait sa ronde avec sa lampe torche. Ils s'arrêtent parfois devant une salle et lancent une réplique. Chaque salle a son intérieur animé (baies de serveurs, paillasses, mur d'écrans, tableau d'enquête, gyrophare, tapis roulant…) avec quelqu'un au travail. La vie du hangar se coupe dans la Régie et s'arrête d'elle-même si le système demande moins d'animations.
+
 ## Quartier général
 
 - **Journal de bord** : récits d'aventure, chronologie automatique, résultats épinglés, export Markdown.
@@ -91,7 +95,9 @@ Ou en ligne via GitHub Pages (Settings → Pages → branche `main`, dossier `/`
 index.html
 css/style.css
 js/core.js         utilitaires (encodages, entropie, onglets, carnet)
-js/decor.js        icônes, façade, quai, bannières, thème jour/nuit
+js/decor.js        icônes, façade, quai, thème jour/nuit
+js/interior.js     intérieurs animés des salles
+js/life.js         personnages et véhicules dans les couloirs
 js/md5.js          MD5 (absent de WebCrypto)
 js/rooms/*.js      une salle par fichier
 js/qg/*.js         journal de bord, missions, trophées et régie

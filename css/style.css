@@ -314,3 +314,55 @@ ol.steps li>div{flex:1;min-width:0}ol.steps li>.btn{flex:none}
 :root[data-mode=jour] .stencil{color:#8a6a00}
 @media (prefers-reduced-motion:reduce){.cloudd{animation:none!important}}
 @media (max-width:900px){.etagere{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:500px){.etagere{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v9 : vie intérieure */
+.hangar{gap:30px;padding:46px 30px 22px}
+.wing{position:relative;z-index:1}
+.life{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:inherit}
+.corridors{position:absolute;left:0;top:0;overflow:visible}
+.corridors path{fill:none;stroke:#f2c230;stroke-opacity:.22;stroke-width:2;stroke-dasharray:10 8}
+:root[data-mode=jour] .corridors path{stroke:#a87b00;stroke-opacity:.3}
+.agent{position:absolute;left:0;top:0;will-change:transform}
+.agent>svg{display:block;transition:transform .25s ease;overflow:visible}
+.agent-drone{z-index:2;filter:drop-shadow(0 10px 6px #0006)}
+.agent:not(.idle) .walk{animation:bob .38s ease-in-out infinite alternate}
+@keyframes bob{from{transform:scale(1)}to{transform:scale(.9,1.06)}}
+.rotor{animation:spin .18s linear infinite;transform-box:fill-box;transform-origin:center}
+.spin2{animation:spin 2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.torch{animation:torch 3s ease-in-out infinite;transform-box:view-box;transform-origin:0 0}
+@keyframes torch{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.agent .bubble{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:9px;padding:3px 9px;font-size:12px;box-shadow:0 6px 16px #0006;animation:pop .25s ease-out}
+.agent .bubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--accent)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,6px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+.room-tile.busy{border-color:var(--w,var(--accent));box-shadow:0 0 0 2px color-mix(in srgb,var(--w,var(--accent)) 45%,transparent)}
+.room-tile.busy .led{background:var(--w,var(--accent));box-shadow:0 0 10px var(--w,var(--accent));animation:blink .5s steps(2) 6}
+/* intérieurs des salles */
+.room-banner{flex:0 1 470px;min-height:120px}
+.rb-icon{right:12px;top:12px;transform:none;width:44px;height:44px;padding:7px;border-radius:10px;background:#0e1218cc;border:1px solid color-mix(in srgb,var(--w) 50%,transparent)}
+.pace{animation-name:pace;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes pace{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+.flipper{animation-name:flip;animation-timing-function:steps(1);animation-iteration-count:infinite}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.leg1,.leg2{transform-box:fill-box;transform-origin:50% 0;animation:stride .45s ease-in-out infinite alternate}
+.leg2{animation-direction:alternate-reverse}
+@keyframes stride{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.scroll-lines{animation:scrolll 3.2s linear infinite}
+@keyframes scrolll{from{transform:translateY(0)}to{transform:translateY(-36px)}}
+.graph{stroke-dasharray:60;animation:graph 4s linear infinite}
+@keyframes graph{from{stroke-dashoffset:60}to{stroke-dashoffset:-60}}
+.caret{animation:blink 1s steps(2) infinite}
+.steam{animation:steam 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.beam{transform-box:fill-box;transform-origin:center;animation:beam 1.4s linear infinite}
+@keyframes beam{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.08)}}
+.belt{animation:belt 4s linear infinite}
+@keyframes belt{from{transform:translateX(-52px)}to{transform:translateX(0)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:wheel 6s ease-in-out infinite}
+@keyframes wheel{0%,100%{transform:rotate(0)}40%{transform:rotate(140deg)}70%{transform:rotate(60deg)}}
+.sway2{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.thread{stroke-dasharray:4 3;animation:graph 9s linear infinite}
+@media (max-width:900px){.hangar{gap:24px;padding:40px 18px 18px}}
+@media (max-width:500px){.hangar{gap:22px;padding:36px 14px 14px}}
+@media (prefers-reduced-motion:reduce){.pace,.flipper,.leg1,.leg2,.scroll-lines,.graph,.caret,.steam,.beam,.belt,.wheel,.sway2,.thread,.rotor,.spin2,.torch,.agent .walk{animation:none!important}}
+.room-banner .bglow{animation-name:bglow2}@keyframes bglow2{0%,100%{opacity:.03}50%{opacity:.08}}
