@@ -20,6 +20,19 @@
     ['juge', '⚖️', 'Juge CVSS', 'Noter une faille critique (9.0 ou plus)'],
     ['passeport', '🛂', 'Douanier', 'Décoder un certificat X.509'],
     ['confident', '◉', 'Confident d\'Atlas', 'Poser 5 questions à Atlas'],
+    ['radio', '📡', 'Oreille du réseau', 'Analyser une capture réseau'],
+    ['mecanicien', '🐧', 'Mécanicien Linux', 'Auditer une configuration Linux'],
+    ['nuage', '☁️', 'Gardien des nuages', 'Auditer une politique IAM ou du Terraform'],
+    ['archeologue', '🧭', 'Archéologue', 'Reconstruire une chronologie d\'incident'],
+    ['des', '🎲', 'Maître du hasard', 'Tester une source d\'aléa'],
+    ['inventaire', '📦', 'Inventaire', 'Scanner des dépendances'],
+    ['standard', '🔌', 'Standardiste', 'Auditer une API'],
+    ['fantome', '👻', 'Fantôme', 'Mesurer l\'empreinte de son navigateur'],
+    ['gestionnaire', '🚒', 'Gestionnaire de crise', 'Réussir un exercice de crise à 80 % ou plus'],
+    ['eleve', '🎓', 'Bon élève', 'Obtenir 80 % ou plus à un quiz'],
+    ['diplome', '📜', 'Diplômé', 'Terminer un parcours guidé'],
+    ['detective', '🕵️', 'Détective', 'Résoudre une mission'],
+    ['legende', '🌟', 'Légende du hangar', 'Résoudre toutes les missions'],
   ];
   // règles : libellé du résultat → succès
   const RULES = [
@@ -31,6 +44,14 @@
     [(l, t) => /^Scan YARA/.test(l) && /DÉTECTÉ/.test(t), 'chasseur'],
     [(l, t) => /^Score CVSS (\d+(\.\d)?)/.test(l) && parseFloat(l.match(/CVSS ([\d.]+)/)[1]) >= 9, 'juge'],
     [(l, t) => /^Certificat /.test(l), 'passeport'],
+    [(l, t) => /^Capture réseau/.test(l), 'radio'],
+    [(l, t) => /^Audit Linux/.test(l), 'mecanicien'],
+    [(l, t) => /^Audit (de politique IAM|Terraform)/.test(l), 'nuage'],
+    [(l, t) => /^Chronologie forensic/.test(l) && /suspects/.test(t), 'archeologue'],
+    [(l, t) => /^Test d'aléa/.test(l), 'des'],
+    [(l, t) => /^Scan de dépendances/.test(l), 'inventaire'],
+    [(l, t) => /^Audit API/.test(l), 'standard'],
+    [(l, t) => /^Empreinte du navigateur/.test(l), 'fantome'],
   ];
 
   const J = {
@@ -84,7 +105,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️' };
 
   function markdown() {
     const d = J.data;
@@ -94,7 +115,7 @@
   }
 
   H.view('journal', {
-    title: 'Journal de bord', icon: '📒', sub: 'Récits, chronologie, résultats épinglés, succès',
+    title: 'Journal de bord', icon: 'journal', sub: 'Récits, chronologie, résultats épinglés, succès',
     render(v) {
       const d = J.data, nb = H.notebook.list().length;
       const visited = (d.stats.visited || []).length, total = Object.keys(H.rooms).length;

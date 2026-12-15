@@ -2,11 +2,13 @@
 (() => {
   // architecture : quatre ailes autour du Quartier général
   const WINGS = [
-    { id: 'nord', color: '#4fc3d9', name: 'Aile Nord', theme: 'Laboratoires d\'analyse', rooms: ['chimie', 'retro', 'crypto', 'stegano'] },
-    { id: 'ouest', color: '#6c9cf0', name: 'Aile Ouest', theme: 'Infrastructure', rooms: ['serveurs', 'certificats', 'windows'] },
-    { id: 'est', color: '#f07a5a', name: 'Aile Est', theme: 'Applications', rooms: ['web', 'devsecops', 'vuln'] },
-    { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'soc', 'detection'] },
+    { id: 'nord', color: '#4fc3d9', name: 'Aile Nord', theme: 'Laboratoires d\'analyse', rooms: ['chimie', 'retro', 'crypto', 'stegano', 'forensic', 'hasard'] },
+    { id: 'ouest', color: '#6c9cf0', name: 'Aile Ouest', theme: 'Infrastructure', rooms: ['serveurs', 'reseau', 'linux', 'windows', 'cloud', 'certificats'] },
+    { id: 'est', color: '#f07a5a', name: 'Aile Est', theme: 'Applications', rooms: ['web', 'api', 'deps', 'devsecops', 'vuln'] },
+    { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
+    { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
+  const QG = ['journal', 'missions', 'trophees', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -16,7 +18,7 @@
     const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><span class="ti">${H.icon(id)}</span><i class="led ${visited.includes(id) ? '' : 'off'}"></i><div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
     const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
-      <p>${LAYOUT.length} salles réparties en quatre ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
+      <p>${LAYOUT.length} salles réparties en cinq ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
       <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button></div></div>
       ${H.facade()}
       <div class="hangar">
@@ -24,16 +26,16 @@
         <i class="pillar p1" aria-hidden="true"></i><i class="pillar p2" aria-hidden="true"></i><i class="pillar p3" aria-hidden="true"></i><i class="pillar p4" aria-hidden="true"></i>
         ${wing(WINGS[0])}${wing(WINGS[1])}
         <section class="wing qg"><header><span class="stencil">Quartier général</span><span class="hint" style="margin:0">Centre de commandement</span></header>
-          <button class="qg-tile" data-view="journal"><span class="qg-ic">${H.icon('journal')}</span><b>Journal de bord</b><span class="hint" style="margin:0">${H.journal.data.entries.length} récit(s) · ${H.notebook.list().length} résultat(s) épinglé(s)</span></button>
-          <button class="qg-tile" data-qg="atlas"><span class="qg-ic">${H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button>
-          <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>succès</span></div></div>
+          <div class="qg-grid">${QG.map(id => { const vw = H.views[id]; return `<button class="qg-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${vw.title}</b><span class="hint" style="margin:0">${qgSub(id)}</span></button>`; }).join('')}
+          <button class="qg-tile" data-qg="atlas"><span class="qg-ic">${H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button></div>
+          <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>trophées</span></div></div>
         </section>
-        ${wing(WINGS[2])}${wing(WINGS[3])}
+        ${wing(WINGS[2])}${wing(WINGS[3])}${wing(WINGS[4])}
         <div class="dock">${H.dock()}</div>
       </div>
       <p class="hint" style="margin-top:10px">Voyant vert : salle déjà ouverte.</p>`;
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
-    H.$('[data-view="journal"]', v).onclick = () => go('journal');
+    H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
@@ -61,6 +63,15 @@
     }
     Atlas.setRoom(H.current);
   }
+  function qgSub(id) {
+    const d = H.journal.data;
+    if (id === 'journal') return `${d.entries.length} récit(s) · ${H.notebook.list().length} épinglé(s)`;
+    if (id === 'missions') { let st = {}; try { st = JSON.parse(localStorage.getItem('h51-missions') || '{}'); } catch {} const M = H.views.missions.MISSIONS; return `${M.filter(m => m.steps.every((_, i) => st[m.id + i])).length}/${M.length} résolue(s)`; }
+    if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
+    if (id === 'regie') return 'Sauvegardes et ambiance';
+    return '';
+  }
+  H.rerender = () => render();
   const wingOf = id => (WINGS.find(w => w.rooms.includes(id)) || {}).name || '';
   function go(id, tab) { location.hash = id === 'hall' ? '' : id + (tab ? '-' + tab : ''); }
 
@@ -80,6 +91,9 @@
     });
     H.current = saved; H.lastResult = '';
     items.push({ id: 'journal', tab: null, label: 'Journal de bord', sub: 'Quartier général · récits, chronologie, succès', kw: 'carnet notes rapport export aventures memoire badges' });
+    items.push({ id: 'missions', tab: null, label: 'Missions', sub: 'Quartier général · affaires à résoudre', kw: 'enquete jeu scenario defi' });
+    items.push({ id: 'trophees', tab: null, label: 'Salle des trophées', sub: 'Quartier général · succès en vitrine', kw: 'badges succes grade' });
+    items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
 
     const box = document.createElement('div'); box.className = 'palette'; box.hidden = true;
@@ -100,7 +114,7 @@
     const pick = i => {
       const it = shown[i]; if (!it) return; close();
       if (it.id === 'atlas') return Atlas.open();
-      if (it.id === 'journal') return void (location.hash = 'journal');
+      if (H.views[it.id]) return void (location.hash = it.id);
       const target = it.id + (it.tab ? '-' + it.tab : '');
       if (location.hash.slice(1) === target) render(); else go(it.id, it.tab);
     };
@@ -135,6 +149,8 @@
   H.notebook.onchange = nbCount; nbCount();
   nbBtn.onclick = () => { location.hash = 'journal'; };
   H.$('#search-btn').onclick = () => palette.open();
+  H.$('#theme-btn').onclick = () => H.theme.set(H.theme.mode() === 'jour' ? 'nuit' : 'jour');
+  H.theme.apply();
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.open(); }
     else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); palette.open(); }

@@ -6,32 +6,43 @@ Tout tourne côté navigateur (HTML/CSS/JavaScript, aucune dépendance) : les fi
 
 ## Les salles
 
-| Salle | Outils |
-|---|---|
-| 01 · Salle des serveurs | Calculateur IPv4/CIDR et découpage en sous-réseaux, annuaire des ports, constructeur de commandes nmap |
-| 02 · Labo de chimie | Chaîne de « réactifs » (Base64, Base32, hex, URL, binaire, Gzip, Morse, ROT, XOR, entités HTML…), réaction automatique qui détecte les couches d'encodage, recettes mémorisées |
-| 03 · Rétro-ingénierie | Identification par magic bytes, MD5/SHA-1/SHA-256, entropie globale et par bloc, chaînes suspectes, hexdump |
-| 04 · Salle crypto | Empreintes, identification de hash, César (force brute) et Vigenère, analyse de fréquences, résistance d'un mot de passe |
-| 05 · Salle web | Décodeur JWT avec points d'attention, audit des en-têtes HTTP et des cookies, dissection d'URL |
-| 06 · Salle OSINT | Dorks Google pour un domaine, pivots (crt.sh, Wayback, Shodan…), métadonnées EXIF et GPS, audit de son propre pseudo |
-| 07 · Centre SOC | Analyse de journaux sshd et Apache/Nginx : force brute, connexion réussie après force brute, injections SQL, XSS, LFI, webshells, scanners ; alertes par gravité, IP les plus actives, activité par heure, commandes de blocage |
-| 08 · Atelier DevSecOps | Détection de secrets dans le code (clés AWS, GitHub, Stripe, clés privées, mots de passe en dur, chaînes à forte entropie) avec valeurs masquées, audit de Dockerfile noté sur 100 |
-| 09 · Salle courrier | Analyse d'en-têtes de mail (SPF, DKIM, DMARC, trajet Received, Reply-To, usurpation du nom affiché) avec verdict ; analyse de lien suspect sans le visiter (typosquatting, punycode, sous-domaines trompeurs, raccourcisseurs) |
-| 10 · Salle Windows | Encyclopédie des Event ID (Security, System, Sysmon, PowerShell, Defender) et types de logon ; décodeur de PowerShell obfusqué (-EncodedCommand, FromBase64String, [char], concaténations) avec extraction d'IOC |
-| 11 · Salle des vulnérabilités | Calculateur CVSS 3.1 (boutons, import de vecteur, exemples de failles typiques), OWASP Top 10 2021 avec exemples et parades, CWE courantes |
-| 12 · Labo de détection | Testeur de règles YARA dans le navigateur (chaînes texte/hex/regex, modificateurs, conditions) sur un fichier ou du texte, avec échantillon fictif ; testeur de regex avec surlignage, groupes et bibliothèque de motifs (IP, hash, CVE, clés…) |
-| 13 · Salle des certificats | Décodeur de certificats X.509 (PEM ou DER) : sujet, émetteur, SAN, dates, clé, extensions, empreintes, avec diagnostic (expiration, durée, auto-signé, algorithmes faibles, CN hors SAN, joker) ; analyse de suites de chiffrement TLS |
-| 14 · Labo de stéganographie | Plans de bits par canal, extraction LSB, détection de données collées après la fin d'un PNG/JPEG, et outil pour cacher un message dans une image PNG ; image de démonstration avec deux secrets |
+| Aile | Salle | Outils |
+|---|---|---|
+| Nord · Analyse | 02 · Labo de chimie | Encodages en chaîne (Base64, Base32, hex, URL, binaire, Gzip, Morse, ROT, XOR…), réaction automatique, recettes |
+| | 03 · Rétro-ingénierie | Magic bytes, empreintes, entropie par bloc, chaînes suspectes, hexdump |
+| | 04 · Salle crypto | Empreintes, identification de hash, César/Vigenère, fréquences, robustesse d'un mot de passe |
+| | 14 · Labo de stéganographie | Plans de bits, extraction LSB, données après la fin du fichier, cacher un message |
+| | 18 · Salle forensic | Frise chronologique multi-sources (syslog, Nginx, ISO, Unix…), événements suspects, dates de fichiers |
+| | 19 · Labo du hasard | Générateur de mots et phrases de passe, tests d'aléa (inspirés du NIST SP 800-22) |
+| Ouest · Infrastructure | 01 · Salle des serveurs | Sous-réseaux, ports, constructeur nmap |
+| | 15 · Salle réseau | Lecture de captures PCAP/PCAPNG : protocoles, conversations, DNS, HTTP, SNI, identifiants en clair, scans |
+| | 16 · Salle Linux | Audit de sshd_config, binaires SUID, sudoers, /etc/passwd, crontab |
+| | 10 · Salle Windows | Event ID, types de logon, décodeur PowerShell |
+| | 17 · Salle cloud | Audit de politiques IAM (utilisateur, bucket S3) et de Terraform |
+| | 13 · Salle des certificats | Décodeur X.509 avec diagnostic, suites TLS |
+| Est · Applications | 05 · Salle web | JWT, en-têtes HTTP, dissection d'URL |
+| | 21 · Salle API | Audit de spécification OpenAPI/Swagger (YAML ou JSON) : routes publiques, IDOR, SSRF, affectation de masse, fuites |
+| | 20 · Salle des dépendances | npm, PyPI, Composer, Go : vulnérabilités connues via OSV.dev |
+| | 08 · Atelier DevSecOps | Secrets dans le code, audit de Dockerfile |
+| | 11 · Salle des vulnérabilités | CVSS 3.1, OWASP Top 10, CWE |
+| Sud · Renseignement et défense | 06 · Salle OSINT | Dorks, pivots, EXIF, audit de son propre pseudo |
+| | 09 · Salle courrier | En-têtes de mail (SPF/DKIM/DMARC), liens suspects |
+| | 22 · Salle vie privée | Empreinte du navigateur, fuite WebRTC, conseils |
+| | 07 · Centre SOC | Analyse de journaux SSH et web |
+| | 12 · Labo de détection | Règles YARA, testeur de regex |
+| | 23 · Salle de crise | Exercices de réponse à incident minutés avec retour d'expérience |
+| Formation | 24 · Salle de cours | Quiz par thème, parcours guidés qui se cochent tout seuls |
+
+## Quartier général
+
+- **Journal de bord** : récits d'aventure, chronologie automatique, résultats épinglés, export Markdown.
+- **Missions** : quatre affaires fictives qui font traverser plusieurs salles ; chaque réponse se trouve avec les outils et leurs exemples.
+- **Salle des trophées** : 26 succès à débloquer et un grade.
+- **Régie** : sauvegarde et restauration de toutes les données du hangar (fichier JSON), thème jour/nuit, remise à zéro.
 
 ## Architecture
 
-Le hangar est organisé en quatre ailes autour d'un Quartier général :
-
-- **Aile Nord — Laboratoires d'analyse** : chimie, rétro-ingénierie, crypto, stéganographie
-- **Aile Ouest — Infrastructure** : serveurs, certificats, Windows
-- **Aile Est — Applications** : web, DevSecOps, vulnérabilités
-- **Aile Sud — Renseignement et défense** : OSINT, courrier, SOC, détection
-- **Quartier général** : le journal de bord et le poste d'Atlas
+Cinq ailes autour d'un Quartier général : Nord (analyse), Ouest (infrastructure), Est (applications), Sud (renseignement et défense) et Formation. Chaque aile a sa couleur, chaque salle son icône et sa bannière d'ambiance ; la façade du hangar passe en version jour ou nuit.
 
 ## Journal de bord
 
@@ -79,14 +90,16 @@ Ou en ligne via GitHub Pages (Settings → Pages → branche `main`, dossier `/`
 ```
 index.html
 css/style.css
-js/core.js         utilitaires (encodages, entropie, onglets)
+js/core.js         utilitaires (encodages, entropie, onglets, carnet)
+js/decor.js        icônes, façade, quai, bannières, thème jour/nuit
 js/md5.js          MD5 (absent de WebCrypto)
 js/rooms/*.js      une salle par fichier
+js/qg/*.js         journal de bord, missions, trophées et régie
 js/atlas.js        assistant IA
-js/app.js          plan du hangar et navigation
+js/app.js          plan du hangar, navigation, recherche
 ```
 
-Ajouter une salle : créer `js/rooms/ma-salle.js` qui appelle `H.register('id', { num, name, tools, intro, render, kb })`, l'inclure dans `index.html` et l'ajouter au plan dans `js/app.js`.
+Ajouter une salle : créer `js/rooms/ma-salle.js` qui appelle `H.register('id', { num, name, tools, intro, render, kb })`, l'inclure dans `index.html`, l'ajouter à une aile dans `js/app.js` et lui dessiner une icône dans `js/decor.js`.
 
 ## Cadre
 

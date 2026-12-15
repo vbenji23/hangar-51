@@ -18,41 +18,65 @@
     stegano: s('<rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M2.5 16l5-5 4 4 3-3 4.5 4.5"/><path d="M14.5 8.5c1-1.2 2.2-1.8 3.5-1.8"/><circle cx="8" cy="8.5" r="1.4"/>'),
     journal: s('<path d="M5 3.5h11.5a2 2 0 0 1 2 2V21H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 7.5h6M9 10.5h4"/><path d="M15 3.5v6l1.5-1 1.5 1v-6"/>'),
     atlas: s('<circle cx="12" cy="12" r="3"/><ellipse class="orbit" cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/><circle cx="20" cy="8" r="1" fill="currentColor"/>'),
+    reseau: s('<rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M5.5 12.5h1.5M9 12.5h1.5M12.5 12.5h1.5"/><circle class="blink b1" cx="17" cy="12.5" r=".8" fill="currentColor"/><circle class="blink b3" cx="19" cy="12.5" r=".8" fill="currentColor"/><path d="M6 9V5.5a2 2 0 0 1 2-2h2M18 16v2.5a2 2 0 0 1-2 2h-3"/>'),
+    linux: s('<rect x="2.5" y="3.5" width="19" height="15" rx="1.5"/><path d="M6 8l3 2.5L6 13"/><path class="cursor" d="M11 13h6"/><path d="M8 21h8"/>'),
+    cloud: s('<path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z"/><rect x="10" y="12.5" width="5" height="4" rx=".7"/><path d="M11 12.5v-1.3a1.5 1.5 0 0 1 3 0v1.3"/>'),
+    forensic: s('<path d="M5 2.5h9l4 4v14H5z"/><path d="M14 2.5v4h4M8 10h6M8 13h3"/><circle cx="14.5" cy="15.5" r="3"/><path d="M16.7 17.7l3 3"/>'),
+    hasard: s('<rect x="3" y="3" width="13" height="13" rx="2.5"/><circle cx="6.8" cy="6.8" r="1" fill="currentColor"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor"/><circle cx="12.2" cy="12.2" r="1" fill="currentColor"/><path d="M16 9.5h2.5a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5H12a2.5 2.5 0 0 1-2.5-2.5V16"/><circle cx="17.5" cy="17.5" r="1" fill="currentColor"/>'),
+    deps: s('<path d="M12 2.5l8 4v9l-8 4-8-4v-9z"/><path d="M4 6.5l8 4 8-4M12 10.5v9"/><path d="M8 4.5l8 4"/>'),
+    api: s('<path d="M7 7l-4.5 5L7 17M17 7l4.5 5L17 17"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/>'),
+    vieprivee: s('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>'),
+    crise: s('<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14v3H5z"/><path class="alert" d="M12 9.5v4" /><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 12h2M20 12h2"/>'),
+    ecole: s('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'),
+    missions: s('<path d="M3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/><circle class="pulse" cx="17.8" cy="11" r="1.2" fill="currentColor"/>'),
+    trophees: s('<path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4v1.5a3 3 0 0 0 3 3M17 5.5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8 21h8M9 17h6v4H9z"/>'),
+    regie: s('<path d="M5 3v18M12 3v18M19 3v18"/><rect x="3" y="13" width="4" height="3" rx=".8" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx=".8" fill="currentColor"/><rect x="17" y="10" width="4" height="3" rx=".8" fill="currentColor"/>'),
   };
   H.icon = id => ICONS[id] || '';
 
+  // thème jour / nuit
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  H.theme = {
+    pref() { try { return localStorage.getItem('h51-theme') || 'auto'; } catch { return 'auto'; } },
+    mode() { const p = this.pref(); return p === 'auto' ? (mq.matches ? 'jour' : 'nuit') : p; },
+    apply() { document.documentElement.dataset.mode = this.mode(); const b = document.getElementById('theme-btn'); if (b) b.textContent = this.mode() === 'jour' ? '☀' : '☾'; },
+    set(p) { try { localStorage.setItem('h51-theme', p); } catch {} this.apply(); H.journal?.log('régie', 'Ambiance : ' + (p === 'auto' ? 'automatique' : p)); if (H.current === 'hall') H.rerender?.(); },
+  };
+  mq.addEventListener?.('change', () => { if (H.theme.pref() === 'auto') { H.theme.apply(); if (H.current === 'hall') H.rerender?.(); } });
+  H.theme.apply();
+
   // façade du hangar, vue de nuit
-  H.facade = () => `<svg class="facade" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Façade du Hangar 51 de nuit, portes ouvertes, éclairée par des projecteurs">
+  H.facade = () => { const day = H.theme?.mode() === 'jour'; return `<svg class="facade" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Façade du Hangar 51 de nuit, portes ouvertes, éclairée par des projecteurs">
     <defs>
-      <linearGradient id="fz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1e2a3c"/></linearGradient>
+      <linearGradient id="fz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${day ? '#7fb9e6' : '#0b1220'}"/><stop offset="1" stop-color="${day ? '#e3f0f8' : '#1e2a3c'}"/></linearGradient>
       <linearGradient id="fz-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity=".55"/><stop offset="1" stop-color="#f2c230" stop-opacity=".08"/></linearGradient>
       <radialGradient id="fz-lamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
-      <pattern id="fz-ribs" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v10" stroke="#2d3542" stroke-width="2"/></pattern>
+      <pattern id="fz-ribs" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v10" stroke="${day ? '#5e6976' : '#2d3542'}" stroke-width="2"/></pattern>
       <pattern id="fz-haz" width="28" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="14" height="10" fill="#f2c230"/><rect x="14" width="14" height="10" fill="#111"/></pattern>
     </defs>
     <rect width="1200" height="230" fill="url(#fz-sky)"/>
-    ${Array.from({ length: 46 }, (_, i) => `<circle class="${i % 5 ? '' : 'twinkle'}" cx="${(i * 263) % 1200}" cy="${(i * 71) % 110 + 6}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${(i * 37 % 6 + 3) / 10}"/>`).join('')}
-    <circle cx="1080" cy="42" r="18" fill="#e8e6dd" opacity=".85"/><circle cx="1088" cy="37" r="16" fill="#0f1828"/>
-    <path d="M0 205 Q 120 196 260 204 T 600 200 T 940 204 T 1200 198 V230 H0z" fill="#0d1016"/>
+    ${day ? `<circle cx="1060" cy="52" r="26" fill="#ffe08a"/><circle cx="1060" cy="52" r="44" fill="#ffe08a" opacity=".25"/>${[[120, 40, 1], [420, 60, .8], [760, 34, 1.1]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="cloudd"><ellipse cx="0" cy="10" rx="46" ry="14" fill="#fff" opacity=".9"/><ellipse cx="-16" cy="2" rx="22" ry="16" fill="#fff" opacity=".9"/><ellipse cx="14" cy="0" rx="26" ry="18" fill="#fff" opacity=".9"/></g></g>`).join('')}`
+      : `${Array.from({ length: 46 }, (_, i) => `<circle class="${i % 5 ? '' : 'twinkle'}" cx="${(i * 263) % 1200}" cy="${(i * 71) % 110 + 6}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${(i * 37 % 6 + 3) / 10}"/>`).join('')}<circle cx="1080" cy="42" r="18" fill="#e8e6dd" opacity=".85"/><circle cx="1088" cy="37" r="16" fill="#0f1828"/>`}
+    <path d="M0 205 Q 120 196 260 204 T 600 200 T 940 204 T 1200 198 V230 H0z" fill="${day ? '#8d9a7c' : '#0d1016'}"/>
     <g transform="translate(330 0)">
-      <path d="M0 210 V120 Q270 10 540 120 V210z" fill="#1c222c"/>
+      <path d="M0 210 V120 Q270 10 540 120 V210z" fill="${day ? '#6e7987' : '#1c222c'}"/>
       <path d="M0 210 V120 Q270 10 540 120 V210z" fill="url(#fz-ribs)" opacity=".7"/>
       <path d="M0 120 Q270 10 540 120" stroke="#3a4352" stroke-width="5" fill="none"/>
       <path d="M150 68 Q270 30 390 68" stroke="#7fd3e6" stroke-opacity=".35" stroke-width="7" fill="none" stroke-dasharray="26 14"/>
-      <rect x="150" y="112" width="240" height="98" fill="#0e1116"/>
+      <rect x="150" y="112" width="240" height="98" fill="${day ? '#2a2f36' : '#0e1116'}"/>
       <rect x="150" y="112" width="240" height="98" fill="url(#fz-door)"/>
       <rect x="120" y="112" width="34" height="98" fill="#262e3a"/><rect x="386" y="112" width="34" height="98" fill="#262e3a"/>
       <rect x="150" y="104" width="240" height="8" fill="url(#fz-haz)"/>
-      <text x="270" y="98" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="30" fill="#f2c230" letter-spacing="6" class="neon">HANGAR 51</text>
+      <text x="270" y="98" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="30" fill="${day ? '#1d1f22' : '#f2c230'}" letter-spacing="6" class="neon">HANGAR 51</text>
       <g stroke="#f2c230" stroke-opacity=".5" stroke-width="2"><path d="M270 210 V176"/><path d="M262 186 L270 176 L278 186" fill="none"/></g>
-      <circle cx="20" cy="132" r="5" fill="#ffe9a8"/><circle cx="20" cy="132" r="46" fill="url(#fz-lamp)" class="lamp"/>
-      <circle cx="520" cy="132" r="5" fill="#ffe9a8"/><circle cx="520" cy="132" r="46" fill="url(#fz-lamp)" class="lamp d2"/>
+      <circle cx="20" cy="132" r="5" fill="#ffe9a8"/>${day ? '' : '<circle cx="20" cy="132" r="46" fill="url(#fz-lamp)" class="lamp"/>'}
+      <circle cx="520" cy="132" r="5" fill="#ffe9a8"/>${day ? '' : '<circle cx="520" cy="132" r="46" fill="url(#fz-lamp)" class="lamp d2"/>'}
       <path d="M268 210 L170 230 H370 L272 210z" fill="#f2c230" opacity=".08"/>
     </g>
     <g transform="translate(120 160)"><path d="M0 50 V0" stroke="#3a4352" stroke-width="3"/><path class="sock" d="M0 4 L42 10 L40 22 L0 18z" fill="#f07a5a"/><path d="M14 6v14M28 8v13" stroke="#fff" stroke-width="3" opacity=".8"/></g>
-    <g transform="translate(940 150)"><rect x="0" y="0" width="90" height="56" fill="#222a35"/><rect x="8" y="10" width="34" height="20" fill="#7fd3e6" opacity=".25"/><rect x="50" y="10" width="32" height="20" fill="#7fd3e6" opacity=".12"/><text x="45" y="48" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#9a9c97">POSTE DE GARDE</text><circle class="blink b2" cx="84" cy="6" r="2.5" fill="#eb5757"/></g>
+    <g transform="translate(940 150)"><rect x="0" y="0" width="90" height="56" fill="${day ? '#9aa4ae' : '#222a35'}"/><rect x="8" y="10" width="34" height="20" fill="#7fd3e6" opacity=".25"/><rect x="50" y="10" width="32" height="20" fill="#7fd3e6" opacity=".12"/><text x="45" y="48" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#9a9c97">POSTE DE GARDE</text><circle class="blink b2" cx="84" cy="6" r="2.5" fill="#eb5757"/></g>
     <g>${Array.from({ length: 14 }, (_, i) => `<circle class="runway" style="animation-delay:${i * .18}s" cx="${40 + i * 84}" cy="222" r="2.2" fill="#7fd3e6"/>`).join('')}</g>
-  </svg>`;
+  </svg>`; };
 
   // quai de chargement avec chariot élévateur, palettes et caisses
   H.dock = () => `<svg class="dock-art" viewBox="0 0 1100 120" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Quai de chargement : chariot élévateur, caisses et conteneur">

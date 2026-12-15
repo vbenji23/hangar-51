@@ -10,7 +10,7 @@ const Atlas = (() => {
     [['ollama','modele','modèle','llm','ia locale'], 'Pour me brancher sur Ollama : installe-le, fais « ollama pull llama3.1 », puis lance « OLLAMA_ORIGINS=* ollama serve ». Dans ⚙ choisis Ollama, URL http://localhost:11434, modèle llama3.1.'],
     [['legal','légal','autoris','droit','permis'], 'Règle du hangar : on n\'utilise ces outils que sur ce qui t\'appartient, un labo, une plateforme d\'entraînement (TryHackMe, Root-Me) ou un périmètre couvert par une autorisation écrite. Article 323-1 du Code pénal : accéder sans droit à un système, c\'est jusqu\'à 3 ans de prison.'],
     [['write-up','writeup','rapport','carnet','journal'], 'Un bon write-up suit l\'ordre de l\'enquête : contexte, reconnaissance, chaque piste (même les impasses courtes), la preuve, puis la remédiation. Épingle tes résultats au journal de bord au fur et à mesure, raconte la session dans un récit (le bouton ✨ prépare un brouillon depuis la chronologie), puis exporte le tout en Markdown : c\'est ta trame.'],
-    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 14 salles : 01 serveurs (sous-réseaux, ports, nmap), 02 labo de chimie (encodages en chaîne), 03 rétro-ingénierie (autopsie de fichiers), 04 crypto (hachés, César/Vigenère, mots de passe), 05 web (JWT, en-têtes, URL), 06 OSINT (dorks, pivots, EXIF), 07 SOC (analyse de journaux), 08 DevSecOps (secrets, Dockerfile), 09 courrier (mails de phishing, liens piégés), 10 Windows (Event ID, PowerShell obfusqué), 11 vulnérabilités (CVSS 3.1, OWASP Top 10, CWE), 12 labo de détection (règles YARA, regex), 13 certificats (X.509, suites TLS), 14 stéganographie (plans de bits, LSB, données après la fin). Astuce : Ctrl K pour chercher un outil, 📌 pour garder un résultat, et le journal de bord du Quartier général garde la mémoire de tes aventures.'],
+    [['salle','outil','quoi faire','aide','help'], 'Le hangar compte 24 salles en cinq ailes. Nord (analyse) : chimie, rétro-ingénierie, crypto, stéganographie, forensic, hasard. Ouest (infrastructure) : serveurs, réseau, Linux, Windows, cloud, certificats. Est (applications) : web, API, dépendances, DevSecOps, vulnérabilités. Sud (défense) : OSINT, courrier, vie privée, SOC, détection, crise. Formation : salle de cours. Au Quartier général : journal de bord, missions, trophées et régie. Astuce : Ctrl K pour chercher un outil.'],
   ];
   const SUGGEST = {
     hall: ['Quelles salles existent ?', 'Comment te brancher sur Ollama ?', 'Qu\'est-ce que j\'ai le droit de tester ?'],
@@ -29,6 +29,19 @@ const Atlas = (() => {
     certificats: ['Pourquoi le SAN et pas le CN ?', 'C\'est quoi la PFS ?', 'Une bonne config TLS ?'],
     stegano: ['Comment marche le LSB ?', 'Quels outils en CTF ?', 'Pourquoi le JPEG détruit le message ?'],
     journal: ['Comment rédiger un write-up ?', 'Quelles salles existent ?'],
+    reseau: ['Comment capturer du trafic ?', 'C\'est quoi le SNI ?', 'Comment repérer un tunnel DNS ?'],
+    linux: ['Comment durcir SSH ?', 'Pourquoi le SUID est dangereux ?', 'Une bonne règle sudo ?'],
+    cloud: ['C\'est quoi le moindre privilège ?', 'Pourquoi iam:PassRole est risqué ?', 'C\'est quoi IMDSv2 ?'],
+    forensic: ['Pourquoi tout mettre en UTC ?', 'Quels outils forensic ?', 'C\'est quoi la chaîne de garde ?'],
+    hasard: ['C\'est quoi Diceware ?', 'Pourquoi pas Math.random ?', 'Combien de bits faut-il ?'],
+    deps: ['C\'est quoi OSV ?', 'Comment automatiser les mises à jour ?', 'Dépendances transitives ?'],
+    api: ['C\'est quoi le BOLA ?', 'Affectation de masse ?', 'Où mettre une clé d\'API ?'],
+    vieprivee: ['C\'est quoi l\'empreinte canvas ?', 'Comment me protéger ?', 'Est-ce légal ?'],
+    crise: ['Que faire face à un rançongiciel ?', 'Qui prévenir ?', 'C\'est quoi une main courante ?'],
+    ecole: ['Par où commencer ?', 'Quels quiz existent ?'],
+    missions: ['Quelles salles existent ?', 'Comment rédiger un write-up ?'],
+    trophees: ['Quelles salles existent ?'],
+    regie: ['Comment te brancher sur Ollama ?'],
   };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
