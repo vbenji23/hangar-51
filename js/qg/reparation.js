@@ -127,6 +127,8 @@
     },
   ];
 
+  const ZNOM = { power: 'le bouton d\'alimentation (en haut à gauche)', tapis: 'le tapis ESD (à droite)', capot: 'le capot (au milieu)', conn: 'le connecteur de la batterie', capotside: 'le capot posé (en bas à gauche)', batt: 'la batterie', baie_batt: 'la baie de batterie vide', ventilo: 'le ventilateur', fanside: 'le ventilateur posé sur le tapis', radiateur: 'le radiateur en cuivre', radside: 'le radiateur posé sur le tapis', cpu: 'le processeur', ram: 'la barrette de mémoire', slotram: 'l\'emplacement de mémoire vide', hdd: 'le disque', baiehdd: 'la baie 2,5 pouces vide', cmos: 'la pile du BIOS', slotcmos: 'le support de pile vide', wifi: 'la carte Wi-Fi' };
+  VIS.forEach(([, , l], i) => { ZNOM['v' + i] = `la vis ${i + 1}${l === 'L' ? ' (longue)' : ''}`; });
   const LIB = { eteint: 'éteindre l\'ordinateur', esd: 'mettre le bracelet antistatique', batt_deco: 'déconnecter la batterie', capot_off: 'ouvrir le capot', sauvegarde: 'sauvegarder les données' };
 
   /* ---------- dessin de l'établi ---------- */
@@ -143,7 +145,7 @@
         ${T.etat.batterie === 'gonflee' && !has('batt_out') ? '<path d="M200 250q200 -40 400 0" stroke="#f2994a" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="400" y="232" text-anchor="middle" font-size="11" fill="#f2994a">le capot bombe ici</text>' : ''}`;
       g += VIS.map(([x, y, l], i) => { const present = !has('v' + i + '_out') || has('v' + i + '_in'); return `<g><circle cx="${x}" cy="${y}" r="13" fill="#2b313b"/>${present ? `<circle cx="${x}" cy="${y}" r="${l === 'L' ? 10 : 8}" fill="#c0c6cc"/><path d="M${x - 5} ${y}h10M${x} ${y - 5}v10" stroke="#5b6270" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="#15181c"/>`}<text x="${x}" y="${y + 26}" text-anchor="middle" font-size="9" fill="#cfd6de">${i + 1}${l === 'L' ? ' L' : ''}</text></g>` + spot('v' + i, x - 16, y - 16, 32, 32, `Vis ${i + 1}${l === 'L' ? ' (longue)' : ''}`); }).join('');
       g += spot('capot', 240, 180, 200, 100, 'Capot inférieur');
-      g += `<g transform="translate(20 470)"><rect width="150" height="38" rx="8" fill="${has('eteint') ? '#3a4352' : '#1f6f43'}"/><circle cx="22" cy="19" r="9" fill="none" stroke="#e8e3d6" stroke-width="2.4"/><path d="M22 9v9" stroke="#e8e3d6" stroke-width="2.4"/><text x="42" y="24" font-size="12" fill="#e8e3d6">${has('fini') ? 'Test réussi ✓' : has('eteint') ? 'Éteint, débranché' : 'Allumé, sur secteur'}</text></g>` + spot('power', 20, 470, 150, 38, 'Bouton d\'alimentation et chargeur');
+      g += `<g transform="translate(14 10)"><rect width="150" height="38" rx="8" fill="${has('eteint') ? '#3a4352' : '#1f6f43'}"/><circle cx="22" cy="19" r="9" fill="none" stroke="#e8e3d6" stroke-width="2.4"/><path d="M22 9v9" stroke="#e8e3d6" stroke-width="2.4"/><text x="42" y="24" font-size="12" fill="#e8e3d6">${has('fini') ? 'Test réussi ✓' : has('eteint') ? 'Éteint, débranché' : 'Allumé, sur secteur'}</text></g>` + spot('power', 14, 10, 150, 38, 'Bouton d\'alimentation et chargeur');
     } else {
       // intérieur du portable
       g += `<rect x="90" y="60" width="620" height="390" rx="22" fill="#1f2328" stroke="#2b313b" stroke-width="4"/><rect x="120" y="80" width="560" height="190" rx="6" fill="#1f5a3a"/>${Array.from({ length: 10 }, (_, i) => `<path d="M${140 + i * 52} 90v170" stroke="#2f7a52" stroke-width="1"/>`).join('')}`;
@@ -182,12 +184,19 @@
   /* ---------- moteur de la simulation ---------- */
   function jouer(v, T) {
     const s = new Set(), log = [];
-    let outil = 'main', fautes = 0, coups = 0;
-    const toutes = [...communes(T.fin, { avantArret: T.avantArret, avantOuverture: T.avantOuverture }), ...T.actions()];
+    let outil = 'main', fautes = 0, coups = 0, dernier = null, guide = (() => { try { return localStorage.getItem('h51-rp-guide') !== 'off'; } catch { return true; } })();
+    const com = communes(T.fin, { avantArret: T.avantArret, avantOuverture: T.avantOuverture }), spe = T.actions();
+    const toutes = [...com, ...spe];
+    // ordre idéal d'une intervention, pour le mode guidé
+    const iReco = com.findIndex(a => a.z === 'conn' && (a.req || []).includes('batt_deco'));
+    const ideal = [...spe.filter(a => a.z === 'power' && !a.faute && !a.del), ...com.slice(0, iReco), ...spe.filter(a => a.z !== 'power'), ...com.slice(iReco)].filter(a => !a.faute && !a.del);
+    const possible = a => (a.req || []).every(f => s.has(f)) && (a.no || []).every(f => !s.has(f)) && (a.danger || []).every(f => s.has(f));
+    const prochaine = () => ideal.find(possible);
     const outils = [...COMMUNS, ...(T.outilsPlus || []), ...T.pieces];
-    const ecrire = (txt, type) => { log.unshift([type, txt]); };
+    const ecrire = (txt, type) => { log.unshift([type, txt]); dernier = [type, txt]; };
+    let zoneClic = null;
     function clic(z) {
-      coups++;
+      coups++; zoneClic = z;
       const memes = toutes.filter(a => a.z === z && a.t === outil);
       const ok = memes.find(a => !a.faute && (a.req || []).every(f => s.has(f)) && (a.no || []).every(f => !s.has(f)));
       const faute = memes.find(a => a.faute && (a.req || []).every(f => s.has(f)) && (a.no || []).every(f => !s.has(f)));
@@ -217,12 +226,18 @@
     }
     function dessiner() {
       const zone = H.$('#rp-zone', v);
+      const nx = prochaine();
       zone.innerHTML = `<div class="rp-ticket card"><b>${T.emoji} Ticket : ${T.titre}</b> · ${T.client}<p class="hint" style="margin:4px 0">${T.plainte}</p><p style="margin:0"><b>Diagnostic :</b> ${T.diag}</p></div>
-        <div class="rp-layout"><div class="rp-etabli">${svg(T, s)}<p class="hint">Choisis un outil (ou une pièce), puis clique sur l'endroit de l'ordinateur où l'utiliser. Erreurs : <b>${fautes}</b></p></div>
+        <div class="rp-guide-bar"><div class="rp-etape">${guide && nx ? `👉 <b>Étape suivante :</b> prends <b>${OUTILS[nx.t][0]} ${OUTILS[nx.t][1]}</b>, puis clique sur <b>${ZNOM[nx.z] || nx.z}</b>.` : guide ? '👉 Tout est prêt.' : '🎓 Mode expert : aucune aide, à toi de jouer.'}</div><label class="rp-switch"><input type="checkbox" id="rp-guide" ${guide ? 'checked' : ''}> Mode guidé</label></div>
+        <div class="rp-layout"><div class="rp-etabli" style="--curseur:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><text y='26' font-size='26'>${OUTILS[outil][0]}</text></svg>`)}&quot;) 4 4">${svg(T, s)}${dernier ? `<div class="rp-bulle rpb-${dernier[0]}" role="status"></div>` : ''}<p class="hint">En main : <b>${OUTILS[outil][0]} ${OUTILS[outil][1]}</b> · Erreurs : <b>${fautes}</b> · Choisis un outil à droite, puis clique sur l'ordinateur.</p></div>
           <div class="rp-cote"><div class="card"><h3>Outils et pièces</h3><div class="rp-outils">${outils.map(k => `<button class="rp-outil ${k === outil ? 'on' : ''} ${T.pieces.includes(k) || k === 'cle' ? 'piece' : ''}" data-o="${k}" title="${OUTILS[k][1]}"><span>${OUTILS[k][0]}</span>${OUTILS[k][1]}</button>`).join('')}</div></div>
           <div class="card"><h3>Journal d'intervention</h3><ol class="rp-log" aria-live="polite"></ol><button class="btn" id="rp-abandon">Abandonner</button></div></div></div>`;
+      if (dernier) H.$('.rp-bulle', zone).textContent = dernier[1];
+      if (guide && nx) { H.$(`.rp-hot[data-z="${nx.z}"]`, zone)?.classList.add('guide'); H.$(`.rp-outil[data-o="${nx.t}"]`, zone)?.classList.add('guide'); }
+      if (zoneClic && dernier) { const h = H.$(`.rp-hot[data-z="${zoneClic}"]`, zone); h?.classList.add('flash-' + dernier[0]); zoneClic = null; }
+      H.$('#rp-guide', zone).onchange = e => { guide = e.target.checked; try { localStorage.setItem('h51-rp-guide', guide ? 'on' : 'off'); } catch {} dessiner(); };
       const ol = H.$('.rp-log', zone); log.slice(0, 8).forEach(([t, x]) => { const li = document.createElement('li'); li.className = t; li.textContent = x; ol.appendChild(li); });
-      H.$$('.rp-outil', zone).forEach(b => b.onclick = () => { outil = b.dataset.o; H.$$('.rp-outil', zone).forEach(x => x.classList.toggle('on', x === b)); });
+      H.$$('.rp-outil', zone).forEach(b => b.onclick = () => { outil = b.dataset.o; dessiner(); });
       H.$$('.rp-hot', zone).forEach(h => { h.onclick = () => clic(h.dataset.z); h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clic(h.dataset.z); } }; });
       H.$('#rp-abandon', zone).onclick = () => H.rerender();
     }

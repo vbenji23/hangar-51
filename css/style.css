@@ -663,3 +663,22 @@ details.recus summary{cursor:pointer}
 .rp-log{margin:0 0 10px;padding-left:18px;font-size:13.5px;max-height:330px;overflow:auto}
 .rp-log li{margin:5px 0}.rp-log li.ok{color:var(--ok)}.rp-log li.faute{color:var(--bad);font-weight:600}.rp-log li.info{color:var(--muted)}
 .rp-fin{text-align:center}.rp-etoiles{font-size:44px;color:#f2c230;letter-spacing:6px}.rp-etoiles span{color:var(--line)}
+
+/* v22 : atelier réparation plus clair */
+.rp-guide-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 10px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,#f2c230 14%,var(--panel));border:1px solid #f2c230}
+.rp-etape{font-size:15px}
+.rp-switch{display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer;white-space:nowrap}
+.rp-etabli{position:relative}
+.rp-etabli .rp-svg{cursor:var(--curseur),crosshair}
+.rp-etabli .rp-hot{cursor:var(--curseur),pointer}
+.rp-bulle{margin-top:8px;padding:10px 14px;border-radius:8px;font-size:14px;font-weight:600;box-shadow:0 8px 20px #0006;pointer-events:none;animation:rpbulle .25s ease}
+.rp-bulle.rpb-ok{background:#1f6f43;color:#fff}.rp-bulle.rpb-faute{background:#a83232;color:#fff}.rp-bulle.rpb-info{background:#3a4352;color:#fff}
+@keyframes rpbulle{from{transform:translateY(-6px);opacity:0}}
+.rp-hot.guide{stroke:#f2c230;stroke-width:3;stroke-dasharray:6 4;fill:#f2c2301f;animation:rpguide 1s linear infinite}
+@keyframes rpguide{to{stroke-dashoffset:-20}}
+.rp-outil.guide:not(.on){animation:rpoutil 1.2s ease-in-out infinite}
+@keyframes rpoutil{50%{box-shadow:0 0 0 3px #f2c230}}
+.rp-hot.flash-ok{animation:flashok .6s}.rp-hot.flash-faute{animation:flashko .6s}.rp-hot.flash-info{animation:flashinfo .6s}
+@keyframes flashok{from{fill:#6fcf7f88}}@keyframes flashko{from{fill:#eb575799}}@keyframes flashinfo{from{fill:#f2c23066}}
+@media (prefers-reduced-motion:reduce){.rp-hot.guide,.rp-outil.guide{animation:none}}
+.rp-etabli .rp-svg{max-height:calc(100vh - 270px);width:auto;max-width:100%;margin:0 auto}
