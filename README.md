@@ -144,6 +144,16 @@ Le démontage et le remontage suivent les règles d'atelier : arrêt complet, br
 - **Visite guidée** : huit étapes qui présentent le hangar, l'extérieur, le haut-parleur, les ailes, le QG, le quai, les annexes, le sous-sol et Atlas. Elle se lance seule à la première visite, puis avec le bouton « Visite guidée » du hall. Les flèches du clavier et Échap fonctionnent aussi.
 - **Plan du hall** : une mini-carte des zones, sur le côté de l'écran (ou en bas sur mobile), pour sauter d'une zone à l'autre. Elle affiche aussi le nombre de colis en attente et les pannes du sous-sol.
 
+## PC Sécurité et alerte intrusion
+
+Un poste de vidéosurveillance dans le Quartier général. Lors d'une intrusion (exercice à la demande, ou alerte réelle au plus une fois toutes les trois heures, avec le hangar qui passe en rouge), on croise trois sources :
+
+- **Caméras** : six écrans, dont un en panne ;
+- **Journal des lecteurs de badges et planning du personnel** : qui est présent, qui est en congés ;
+- **Alertes réseau** : un Raspberry Pi inconnu branché sur un switch.
+
+Il faut trouver le badge cloné, la position de l'intrus et la bonne première réaction. Chaque incident est généré aléatoirement mais reste cohérent, avec ses fausses pistes. Le bilan explique les indices décisifs.
+
 ## Application installable et tableau d'affichage
 
 - **Installable et hors ligne** : le hangar est une application web installable (manifeste et service worker). Le bouton « 📲 Installer » apparaît en haut quand le navigateur le permet (Chrome, Edge, Android). Une fois visité, il fonctionne même sans connexion. La météo réelle, le Foyer et Ollama restent en direct. Après chaque changement de version, `python3 scripts/maj-sw.py` met à jour la liste des fichiers en cache.

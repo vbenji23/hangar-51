@@ -5,6 +5,7 @@ const Atlas = (() => {
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
+    [['intrus','intrusion','badge clone','badge cloné','camera','caméra','securite physique'], 'Pour une intrusion, on croise trois sources : les caméras (qui ?), le journal des badges (par où, avec quel badge ?) et les alertes réseau (où est-il maintenant ?). Un badge utilisé par quelqu\'un qui est en congés est le signe d\'un badge cloné. On réagit dans l\'ordre : désactiver le badge, verrouiller la zone, envoyer une équipe (jamais seul), puis conserver les preuves.'],
     [['batterie gonflee','batterie gonflée','lithium','batterie'], 'Une batterie lithium gonflée est dangereuse : on ne la perce pas, on ne la plie pas et on ne fait pas levier dessous. On la dévisse, on la soulève à plat et on la dépose dans un bac de recyclage, jamais à la poubelle. La remplaçante doit avoir la même tension, le même connecteur et la référence du constructeur.'],
     [['pate thermique','pâte thermique','surchauffe','ventilateur'], 'Pour une surchauffe : on sort le ventilateur pour le souffler (pales bloquées), on desserre le radiateur dans l\'ordre inverse des numéros, on nettoie l\'ancienne pâte à l\'alcool isopropylique, on met une noisette de pâte neuve (taille d\'un grain de riz) et on resserre en croix dans l\'ordre des numéros.'],
     [['demontage','démontage','vis','reparation','réparation','antistatique'], 'Règles d\'atelier : éteindre et débrancher, bracelet antistatique, ranger les vis à leur place (une vis longue dans un trou court perce ce qu\'il y a au-dessus), ouvrir avec du plastique, déconnecter la batterie en premier et la reconnecter en dernier, sauvegarder les données avant de toucher un disque.'],
@@ -32,6 +33,7 @@ const Atlas = (() => {
   const SUGGEST = {
     quai: ['Pourquoi signaler un colis suspect ?', 'Une clé USB trouvée, que faire ?', 'Quand arrive la prochaine livraison ?'],
     foyer: ['Que puis-je écrire au Foyer ?', 'Qui voit mes messages ?', 'Comment masquer un message ?'],
+    securite: ['Comment repérer un badge cloné ?', 'Que faire en premier face à un intrus ?', 'Pourquoi croiser les sources ?'],
     reparation: ['Pourquoi déconnecter la batterie en premier ?', 'Comment changer la pâte thermique ?', 'Que faire d\'une batterie gonflée ?'],
     atelier: ['Pourquoi une bonne alimentation pour un Pi ?', 'C\'est quoi une clé SDR ?', 'Comment sécuriser un ESP32 ?'],
     directeur: ['Comment entrer dans le bureau ?', 'Comment décoder un message César ?', 'Comment monter en grade ?'],

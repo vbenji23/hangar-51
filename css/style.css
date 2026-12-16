@@ -710,3 +710,24 @@ i.flip{animation:palette .07s linear infinite}
 @keyframes palette{50%{transform:scaleY(.2)}}
 @media (max-width:760px){.tb-row{grid-template-columns:20px 70px 1fr}.tb-etat{display:none}.tb-val i{width:12px;height:19px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){i.flip{animation:none}}
+
+/* v25 : PC Sécurité et alerte intrusion */
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cam{background:#0e1013;border:2px solid #2b313b;border-radius:6px;padding:6px;color:#e8e3d6}
+.cam-t{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.06em;margin-bottom:4px}
+.rec{color:#eb5757;animation:twk 1.4s steps(2) infinite}.rec.off{animation:none;color:#9aa5b1}
+.cam-svg{display:block;width:100%;height:auto;border-radius:3px}
+.cam-ev{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}.cam-ev li{margin:3px 0}.cam-ev b{font-family:var(--mono);color:#f2c230}
+.cam .hint{color:#9aa5b1;font-size:12px;margin:6px 0 0}
+.sc-tab{width:100%;border-collapse:collapse;font-size:13px}.sc-tab th,.sc-tab td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+.sc-tab tr.refus td{color:var(--bad)}
+.sc-conge{color:#f2994a}.sc-grave{color:var(--bad);font-weight:600}
+.sc-questions label{display:block;margin-top:12px;font-weight:600}.sc-questions select{min-width:min(100%,360px)}
+.sc-act{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important;margin:0!important;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);cursor:pointer}
+.sc-sirene{position:fixed;inset:0;pointer-events:none;z-index:40;box-shadow:inset 0 0 60px #eb575766;animation:sirene 1.6s ease-in-out infinite}
+@keyframes sirene{50%{box-shadow:inset 0 0 120px #eb5757aa}}
+html.alerte-intrusion .hangar{box-shadow:0 0 0 3px #eb5757,0 0 40px #eb575766;animation:sirene-h 1.6s ease-in-out infinite}
+@keyframes sirene-h{50%{box-shadow:0 0 0 3px #eb5757,0 0 70px #eb5757aa}}
+@media (max-width:700px){.sc-tab th:nth-child(3),.sc-tab td:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.sc-sirene,html.alerte-intrusion .hangar,.rec{animation:none}}
+.sc-act input{width:auto!important;margin:3px 0 0;flex:none}

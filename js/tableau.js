@@ -8,6 +8,7 @@
     const L = [];
     if (H.quai) { const prochaine = new Date((H.quai.slotNow() + 1) * 30 * 60e3); L.push(['📦', 'QUAI', `PROCHAINE LIVRAISON ${hh(prochaine)}`, H.quai.waiting() ? `${H.quai.waiting()} COLIS` : 'A JOUR', H.quai.waiting() ? 'jaune' : 'vert', '#quai']); }
     if (H.soussol) { const p = H.soussol.active(); L.push(['⚡', 'SOUS-SOL', p ? `PANNE : ${H.soussol.NOMS[p.lieu]}` : 'TOUS SYSTEMES OK', p ? 'ALERTE' : 'RAS', p ? 'rouge' : 'vert', p ? '#' + p.lieu : '#datacenter']); }
+    if (H.securite) { const a = H.securite.alerte(); L.push(['🚨', 'SECURITE', a ? 'INTRUSION : BADGE ANORMAL' : 'AUCUNE INTRUSION', a ? 'ALERTE' : 'RAS', a ? 'rouge' : 'vert', '#securite']); }
     const m = H.meteoReelle?.infos(); L.push(['🌦️', 'METEO', m ? `${m.ville} ${m.temp}°C ${m.libelle}` : `PISTE : ${({ degage: 'CIEL DEGAGE', nuageux: 'NUAGEUX', pluie: 'PLUIE', brouillard: 'BROUILLARD', neige: 'NEIGE' })[H.exterior?.meteo()] || ''}`, m ? `SOLEIL ${m.coucher}` : 'SIMULEE', 'bleu', '#regie']);
     if (H.equipe) { const q = H.equipe.quetes(), g = H.equipe.grade(); L.push(['🎯', 'QUETES', `${q.filter(x => x.ok).length}/3 CETTE SEMAINE`, g.nom, 'jaune', '#quetes']); }
     try { const r = JSON.parse(localStorage.getItem('h51-reparation') || '{}'); L.push(['🔧', 'ATELIER', `${H.reparation?.TICKETS.length || 0} TICKETS AU COMPTOIR`, `CAISSE ${r.caisse || 0}€`, 'vert', '#reparation']); } catch {}

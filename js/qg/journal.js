@@ -42,6 +42,9 @@
     ['maitre-reparateur', '🏅', 'Maître réparateur', 'Réussir toutes les réparations sans aucune erreur'],
     ['atelier-rentable', '💶', 'Atelier rentable', 'Encaisser 500 € à l\'atelier réparation'],
     ['installe', '📲', 'Toujours sur moi', 'Installer le hangar comme une application'],
+    ['vigile', '🚨', 'Vigile', 'Arrêter un intrus depuis le PC Sécurité'],
+    ['sherlock', '🕵️', 'Sherlock', 'Résoudre une intrusion du premier coup'],
+    ['chef-securite', '🛡️', 'Chef de la sécurité', 'Arrêter 5 intrus'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],
@@ -132,7 +135,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨' };
 
   function markdown() {
     const d = J.data;

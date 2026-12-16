@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'directeur', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'securite', 'directeur', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -88,6 +88,7 @@
     if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
     if (id === 'regie') return 'Sauvegardes et ambiance';
     if (id === 'quetes') { const q = H.equipe.quetes(); return `${q.filter(x => x.ok).length}/3 cette semaine`; }
+    if (id === 'securite') return H.securite.alerte() ? '🚨 ALERTE INTRUSION' : 'Caméras · Badges · Exercices';
     if (id === 'directeur') return H.directeur.ouvert() ? '🔓 Accès autorisé' : '🔒 Réservé au grade Expert';
     if (id === 'badge') { const g = H.equipe.grade(); return `${g.nom} · ${g.xp} points`; }
     return '';
@@ -126,6 +127,7 @@
     items.push({ id: 'badge', tab: null, label: 'Badge d\'employé', sub: 'Ta carte du hangar, ton avatar et ton grade', kw: 'avatar carte profil grade niveau pseudo' });
     items.push({ id: 'atelier', tab: null, label: 'L\'atelier', sub: 'Impression 3D et labo électronique : assembler des montages', kw: 'raspberry pi sdr radio esp32 montage electronique impression 3d' });
     items.push({ id: 'reparation', tab: null, label: 'Atelier réparation', sub: 'Démonter, réparer et remonter un ordinateur portable', kw: 'reparer batterie demontage remontage ventilateur pate thermique ssd ram pile cmos vis' });
+    items.push({ id: 'securite', tab: null, label: 'PC Sécurité', sub: 'Vidéosurveillance et alertes intrusion', kw: 'camera intrus intrusion badge alarme videosurveillance securite physique' });
     items.push({ id: 'directeur', tab: null, label: 'Bureau du directeur', sub: 'Salle secrète réservée au grade Expert', kw: 'directeur coffre secret enigme' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });
