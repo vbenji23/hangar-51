@@ -125,7 +125,7 @@ Le haut-parleur est relié à l'horloge du hangar et affiche en permanence le mo
 
 ## Atelier réparation
 
-Un établi où l'on répare un ordinateur portable comme en vrai. On choisit un outil ou une pièce, puis on clique sur l'endroit de la machine où l'utiliser. Quatre tickets clients :
+Un établi où l'on répare un ordinateur portable comme en vrai. Chaque ticket commence par un **diagnostic** : on lance des examens (rapport de batterie, températures, SMART du disque, multimètre…), puis on choisit la cause. Ensuite on répare : on choisit un outil ou une pièce et on clique sur l'endroit de la machine où l'utiliser. Un mode guidé indique l'étape suivante. Chaque réparation donne une facture, une caisse et une réputation. Six tickets clients :
 
 | Ticket | Ce qu'il faut faire |
 |---|---|
@@ -133,6 +133,8 @@ Un établi où l'on répare un ordinateur portable comme en vrai. On choisit un 
 | 🔥 Surchauffe | Sortir et souffler le ventilateur, démonter le radiateur, nettoyer et remettre de la pâte thermique, resserrer en croix |
 | 🐢 PC lent | Sauvegarder les données du client, passer de 4 à 16 Go de RAM, remplacer le disque dur par un SSD compatible |
 | ⏰ Heure perdue et Wi-Fi faible | Changer la pile du BIOS (CR2032), reclipser le câble d'antenne Wi-Fi |
+| ☕ Café renversé | Ouvrir le connecteur ZIF, nettoyer la carte à l'alcool, changer le clavier (AZERTY, pas QWERTY) |
+| 🔌 Ne charge plus | Prouver au multimètre que seul le chargeur est en cause et le remplacer sans rien démonter |
 
 Le démontage et le remontage suivent les règles d'atelier : arrêt complet, bracelet antistatique, 8 vis rangées sur le tapis aimanté (une vis longue dans un trou court perce le châssis), ouverture au plastique, batterie déconnectée en premier et reconnectée en dernier. Chaque erreur est expliquée, et la réparation est notée de 1 à 3 étoiles.
 
