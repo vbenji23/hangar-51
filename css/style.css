@@ -643,3 +643,23 @@ details.recus summary{cursor:pointer}
 @media (max-width:1380px){.minicarte{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 20px);overflow-x:auto;padding:4px}.minicarte button{min-width:54px}}
 .mr-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (max-width:1380px){body:has(.minicarte) main{padding-bottom:80px}}
+
+/* v21 : atelier réparation */
+.rp-tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:10px 0 16px}
+.rp-tk{display:flex;gap:12px;text-align:left;cursor:pointer;color:var(--text);font:inherit}.rp-tk:hover{border-color:var(--accent)}
+.rp-tk b{display:block}.rp-tk p{margin:6px 0;font-size:13.5px;font-style:italic}.rp-emoji{font-size:30px}
+.rp-best{font-size:13px;color:#f2c230}
+.rp-ticket{margin-bottom:12px;border-left:4px solid #56ccf2}
+.rp-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1000px){.rp-layout{grid-template-columns:1fr}}
+.rp-svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.rp-hot{fill:transparent;cursor:pointer;outline:none}
+.rp-hot:hover,.rp-hot:focus-visible{fill:#f2c23026;stroke:#f2c230;stroke-width:2}
+.rp-cote{display:grid;gap:12px}
+.rp-outils{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.rp-outil{display:flex;gap:6px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:6px 8px;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;line-height:1.2}
+.rp-outil span{font-size:18px}.rp-outil.piece{border-style:dashed}
+.rp-outil.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent)}
+.rp-log{margin:0 0 10px;padding-left:18px;font-size:13.5px;max-height:330px;overflow:auto}
+.rp-log li{margin:5px 0}.rp-log li.ok{color:var(--ok)}.rp-log li.faute{color:var(--bad);font-weight:600}.rp-log li.info{color:var(--muted)}
+.rp-fin{text-align:center}.rp-etoiles{font-size:44px;color:#f2c230;letter-spacing:6px}.rp-etoiles span{color:var(--line)}

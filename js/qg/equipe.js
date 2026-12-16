@@ -32,6 +32,7 @@
     { id: 'garage', titre: n => `Faire ${n} entretiens au garage`, n: [2, 4, 6], val: () => compte('garage') },
     { id: 'foyer', titre: () => 'Laisser un message au Foyer', n: [1, 1, 1], val: () => compte('foyer') },
     { id: 'missions', titre: n => `Trouver ${n} indice(s) de mission`, n: [1, 2, 3], val: () => compte('mission', /indice/) },
+    { id: 'repa', titre: n => `Réussir ${n} réparation(s) à l'atelier réparation`, n: [1, 2, 3], val: () => compte('reparation') },
     { id: 'atlas', titre: n => `Poser ${n} questions à Atlas`, n: [3, 5, 8], val: () => compte('atlas') },
   ];
   function quetes() {

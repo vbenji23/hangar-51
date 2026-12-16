@@ -123,6 +123,19 @@ Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut
 
 Le haut-parleur est relié à l'horloge du hangar et affiche en permanence le moment de la journée et l'heure : Matin (6h-11h), Pleine journée (11h-14h), Après-midi (14h-18h), Soir (18h-22h) ou Nuit (22h-6h). À chaque changement de moment, il fait une annonce (« Il est 14 heures. Bon après-midi : le hangar passe en mode après-midi… »), puis il sonne à chaque heure pile. Ses messages changent selon le moment de la journée.
 
+## Atelier réparation
+
+Un établi où l'on répare un ordinateur portable comme en vrai. On choisit un outil ou une pièce, puis on clique sur l'endroit de la machine où l'utiliser. Quatre tickets clients :
+
+| Ticket | Ce qu'il faut faire |
+|---|---|
+| 🔋 Batterie gonflée | Retirer la batterie usée sans la percer, choisir la bonne batterie de remplacement (tension, référence) |
+| 🔥 Surchauffe | Sortir et souffler le ventilateur, démonter le radiateur, nettoyer et remettre de la pâte thermique, resserrer en croix |
+| 🐢 PC lent | Sauvegarder les données du client, passer de 4 à 16 Go de RAM, remplacer le disque dur par un SSD compatible |
+| ⏰ Heure perdue et Wi-Fi faible | Changer la pile du BIOS (CR2032), reclipser le câble d'antenne Wi-Fi |
+
+Le démontage et le remontage suivent les règles d'atelier : arrêt complet, bracelet antistatique, 8 vis rangées sur le tapis aimanté (une vis longue dans un trou court perce le châssis), ouverture au plastique, batterie déconnectée en premier et reconnectée en dernier. Chaque erreur est expliquée, et la réparation est notée de 1 à 3 étoiles.
+
 ## Météo réelle, visite guidée et plan
 
 - **Météo réelle** : le ciel, la pluie, la neige, l'aube et le crépuscule suivent la vraie météo et les vrais horaires du soleil d'une ville. Ces données viennent d'[Open-Meteo](https://open-meteo.com), un service gratuit et sans clé. La ville par défaut est Paris, et on peut la changer dans la Régie. Sans connexion, le hangar reprend sa météo simulée.
