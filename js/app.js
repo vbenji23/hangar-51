@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'quetes', 'trophees', 'badge', 'securite', 'directeur', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'badge', 'securite', 'directeur', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -19,7 +19,7 @@
     const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
       <p>${LAYOUT.length} salles réparties en cinq ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
-      <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button><button class="btn" id="hall-visite">🧭 Visite guidée</button></div></div>
+      <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button><button class="btn" id="hall-visite">🧭 Visite guidée</button><button class="btn" id="hall-carte">📸 Carte postale</button>${H.surprises?.dispo() ? `<a class="btn cal-btn" href="#calendrier">${H.surprises.avent() ? '🎄 Calendrier de l\'Avent' : '🎁 Cadeau du jour'}</a>` : ''}</div></div>
       ${H.facade()}
       <div class="hangar">
         <div class="ceiling" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
@@ -45,6 +45,7 @@
     H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$$('.quai-zone [data-view], .annexes [data-view], .soussol [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$('#hall-visite', v).onclick = () => H.visite.demarrer();
+    H.$('#hall-carte', v).onclick = () => H.surprises.cartePostale();
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
@@ -88,6 +89,7 @@
     if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
     if (id === 'regie') return 'Sauvegardes et ambiance';
     if (id === 'quetes') { const q = H.equipe.quetes(); return `${q.filter(x => x.ok).length}/3 cette semaine`; }
+    if (id === 'calendrier') return H.surprises.dispo() ? (H.surprises.avent() ? '🎄 Une case t\'attend !' : '🎁 Un cadeau t\'attend !') : 'Reviens demain';
     if (id === 'securite') return H.securite.alerte() ? '🚨 ALERTE INTRUSION' : 'Caméras · Badges · Exercices';
     if (id === 'directeur') return H.directeur.ouvert() ? '🔓 Accès autorisé' : '🔒 Réservé au grade Expert';
     if (id === 'badge') { const g = H.equipe.grade(); return `${g.nom} · ${g.xp} points`; }
@@ -129,6 +131,7 @@
     items.push({ id: 'reparation', tab: null, label: 'Atelier réparation', sub: 'Démonter, réparer et remonter un ordinateur portable', kw: 'reparer batterie demontage remontage ventilateur pate thermique ssd ram pile cmos vis' });
     items.push({ id: 'securite', tab: null, label: 'PC Sécurité', sub: 'Vidéosurveillance et alertes intrusion', kw: 'camera intrus intrusion badge alarme videosurveillance securite physique' });
     items.push({ id: 'boutique', tab: null, label: 'La boutique', sub: 'Dépenser ses gains en décorations pour le hangar', kw: 'acheter argent decoration plante chat neon aquarium feu artifice' });
+    items.push({ id: 'calendrier', tab: null, label: 'Calendrier de l\'Avent · cadeau du jour', sub: 'Une astuce et une prime par jour', kw: 'cadeau noel avent calendrier surprise' });
     items.push({ id: 'directeur', tab: null, label: 'Bureau du directeur', sub: 'Salle secrète réservée au grade Expert', kw: 'directeur coffre secret enigme' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });

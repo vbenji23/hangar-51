@@ -48,6 +48,10 @@
     ['client', '🛍️', 'Premier achat', 'Acheter une décoration à la boutique'],
     ['collectionneur', '💎', 'Collectionneur', 'Acheter toutes les décorations de la boutique'],
     ['auditeur', '📻', 'Auditeur fidèle', 'Allumer Hangar FM'],
+    ['cadeau', '🎁', 'Petit cadeau', 'Ouvrir une case du calendrier ou le cadeau du jour'],
+    ['avent-complet', '🎄', 'Avent complet', 'Ouvrir les 24 cases du calendrier de l\'Avent'],
+    ['firewall', '🧱', 'Mur de feu', 'Marquer 20 points à la borne Pare-feu'],
+    ['photographe', '📸', 'Photographe', 'Envoyer une carte postale du hangar'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],
@@ -138,7 +142,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁' };
 
   function markdown() {
     const d = J.data;

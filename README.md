@@ -172,6 +172,13 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **La boutique** (annexes) : chaque colis livré, colis piégé repéré, panne réparée, intrus arrêté, quête accomplie et réparation facturée remplit un porte-monnaie. On le dépense en décorations qui apparaissent dans le hangar : plantes, posters rétro, tapis rouge devant le QG, camion à flammes, enseigne néon « OPEN 24/7 », aquarium, chat du hangar qui se promène le jour, boule à facettes, et un feu d'artifice à tirer quand on veut. Chaque décoration peut être masquée ou réaffichée.
 - **Hangar FM** (bouton 📻) : trois stations (Lo-fi du quai, Synthwave de la piste, 8 bits du sous-sol). La musique est composée en direct par le navigateur avec Web Audio : accords, basse, batterie et mélodie générés au hasard. Elle ne se répète jamais et ne pose aucun problème de droits d'auteur.
 
+## Surprises
+
+- **Calendrier de l'Avent** (du 1er au 24 décembre) : 24 cases à ouvrir, chacune avec une astuce de cybersécurité et une prime pour la boutique. Le reste de l'année, c'est un **cadeau du jour**.
+- **Borne d'arcade « Pare-feu »** (cafétéria) : en 45 secondes, autoriser ou bloquer des paquets selon les règles d'un pare-feu en liste blanche (HTTPS, DNS interne, SMTP, SSH par VPN). Les pièges classiques sont tous là : SMB 445, RDP 3389, MySQL ou Telnet exposés sur Internet.
+- **Carte postale** : le bouton « 📸 Carte postale » du hall enregistre une image du hangar tel qu'il est à cet instant (heure, météo, décorations), avec la date.
+- **Nouvelles décorations** : guirlandes lumineuses et robot aspirateur.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

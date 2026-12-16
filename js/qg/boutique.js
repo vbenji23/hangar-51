@@ -15,6 +15,8 @@
       ['⚡ Pannes réparées (10 €)', (j.pannes || 0) * 10],
       ['🚨 Intrus arrêtés (20 €)', (sec.arrets || 0) * 20],
       ['🎯 Quêtes accomplies (15 €)', Object.keys(q.faites || {}).length * 15],
+      ['🎄 Calendrier et cadeaux du jour', H.surprises?.bonus() || 0],
+      ['🕹️ Records d\'arcade (1 € le point)', H.surprises?.arcade() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     return { lignes: l, total: l.reduce((a, [, v]) => a + v, 0) };
@@ -30,6 +32,8 @@
     ['aquarium', '🐠', 'Aquarium', 'Un aquarium avec des poissons dans l\'open space.', 90],
     ['feux', '🎆', 'Feu d\'artifice', 'Un bouton pour tirer un feu d\'artifice au-dessus du hangar quand tu veux.', 100],
     ['chat', '🐈', 'Adopter le chat du hangar', 'Le chat noir ne vient plus seulement la nuit : il se promène dans le hall toute la journée.', 120],
+    ['guirlandes', '✨', 'Guirlandes lumineuses', 'Des guirlandes qui clignotent au-dessus de chaque zone du hall.', 70],
+    ['robot', '🤖', 'Robot aspirateur', 'Un petit robot qui nettoie les allées du hangar en bipant.', 110],
     ['disco', '🪩', 'Boule à facettes', 'Une boule à facettes au plafond de la cafétéria… et du hall.', 150],
   ];
   const possede = id => { const a = load().achats[id]; return !!a && a !== 'off'; };

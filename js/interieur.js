@@ -63,6 +63,7 @@
     const ch = document.createElement('div'); ch.className = 'chat-jour'; ch.setAttribute('aria-hidden', 'true');
     ch.innerHTML = '<svg viewBox="0 0 60 36" width="48" height="29"><path d="M8 26c0-8 8-14 20-14s18 4 20 10l6-12 2 14c0 6-4 10-10 10H14c-4 0-6-4-6-8z" fill="#1d1f22"/><path d="M48 14l3-8 3 8z" fill="#1d1f22"/><circle cx="51" cy="17" r="1.6" fill="#f2c230"/><path class="queue" d="M10 24c-6-2-8-10-4-14" stroke="#1d1f22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g class="pattes"><path d="M16 34v-6M24 34v-6M38 34v-6M44 34v-6" stroke="#1d1f22" stroke-width="3" stroke-linecap="round"/></g></svg>';
     host.appendChild(ch);
+    const ro = document.createElement('div'); ro.className = 'robot-asp'; ro.setAttribute('aria-hidden', 'true'); ro.innerHTML = '<svg viewBox="0 0 40 20" width="40" height="20"><ellipse cx="20" cy="12" rx="18" ry="7" fill="#3a4352"/><ellipse cx="20" cy="9" rx="16" ry="6" fill="#cfd6de"/><circle class="robot-led" cx="20" cy="7" r="2" fill="#6fcf7f"/><path d="M6 14q-6 2-4 5M34 14q6 2 4 5" stroke="#9aa5b1" stroke-width="1.4" fill="none"/></svg>'; host.appendChild(ro);
     requestAnimationFrame(() => { const a = host.querySelectorAll('.allee')[1] || host.querySelector('.allee'); if (a) ch.style.top = (parseFloat(a.style.top) + parseFloat(a.style.height) / 2 - 18) + 'px'; });
   }
 
@@ -70,7 +71,7 @@
   H.interieur = {
     hall(host) {
       if (!host) return; decors(host); boutique(host);
-      requestAnimationFrame(() => { allees(host); const a = host.querySelectorAll('.allee')[1], ch = host.querySelector('.chat-jour'); if (a && ch) ch.style.top = (parseFloat(a.style.top) + parseFloat(a.style.height) / 2 - 18) + 'px'; });
+      requestAnimationFrame(() => { allees(host); const al = host.querySelectorAll('.allee'), a = al[1], ch = host.querySelector('.chat-jour'), rb = host.querySelector('.robot-asp'), a2 = al[3] || al[0]; if (a && ch) ch.style.top = (parseFloat(a.style.top) + parseFloat(a.style.height) / 2 - 18) + 'px'; if (a2 && rb) rb.style.top = (parseFloat(a2.style.top) + parseFloat(a2.style.height) / 2 - 10) + 'px'; });
       ro?.disconnect(); let t = 0; ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => host.isConnected && allees(host), 200); }); ro.observe(host);
     },
     stop() { ro?.disconnect(); ro = null; },

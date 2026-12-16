@@ -12,6 +12,7 @@
     const m = H.meteoReelle?.infos(); L.push(['🌦️', 'METEO', m ? `${m.ville} ${m.temp}°C ${m.libelle}` : `PISTE : ${({ degage: 'CIEL DEGAGE', nuageux: 'NUAGEUX', pluie: 'PLUIE', brouillard: 'BROUILLARD', neige: 'NEIGE' })[H.exterior?.meteo()] || ''}`, m ? `SOLEIL ${m.coucher}` : 'SIMULEE', 'bleu', '#regie']);
     if (H.equipe) { const q = H.equipe.quetes(), g = H.equipe.grade(); L.push(['🎯', 'QUETES', `${q.filter(x => x.ok).length}/3 CETTE SEMAINE`, g.nom, 'jaune', '#quetes']); }
     try { const r = JSON.parse(localStorage.getItem('h51-reparation') || '{}'); L.push(['🔧', 'ATELIER', `${H.reparation?.TICKETS.length || 0} TICKETS AU COMPTOIR`, `CAISSE ${r.caisse || 0}€`, 'vert', '#reparation']); } catch {}
+    if (H.surprises) L.push(['🎁', H.surprises.avent() ? 'AVENT' : 'CADEAU', H.surprises.avent() ? `J-${Math.max(0, 25 - new Date().getDate())} AVANT NOEL` : 'CADEAU DU JOUR', H.surprises.dispo() ? 'A OUVRIR' : 'OUVERT', H.surprises.dispo() ? 'rouge' : 'vert', '#calendrier']);
     const n = H.nuit?.actif() ? 'VEILLE DE NUIT' : 'HANGAR OUVERT'; L.push(['🕐', 'HANGAR', n, H.ambiance?.periode ? H.ambiance.periode().nom : '', 'bleu', '#']);
     return L;
   }

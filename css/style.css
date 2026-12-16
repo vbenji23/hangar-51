@@ -834,3 +834,33 @@ html.deco-chat .chat-jour{display:block}
 .radio-pop.joue .rd-eq i{animation:eq .5s ease-in-out infinite alternate}.radio-pop.joue .rd-eq i:nth-child(2){animation-delay:-.2s}.radio-pop.joue .rd-eq i:nth-child(3){animation-delay:-.35s}.radio-pop.joue .rd-eq i:nth-child(4){animation-delay:-.1s}
 @keyframes eq{to{height:14px}}
 @media (prefers-reduced-motion:reduce){.chat-jour,.disco i,.disco::after,.poisson,.bulle-aq,#radio-btn.on,.radio-pop .rd-eq i{animation:none}}
+
+/* v29 : calendrier, pare-feu, guirlandes, robot */
+.cal-btn{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff!important;border-color:#c0392b;animation:calbtn 2s ease-in-out infinite}
+@keyframes calbtn{50%{box-shadow:0 0 0 4px #e74c3c44}}
+.avent{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:700px){.avent{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.case{position:relative;aspect-ratio:1;border-radius:8px;border:2px solid #8a2a1f;background:repeating-linear-gradient(45deg,#c0392b 0 12px,#b03024 12px 24px);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;box-shadow:inset 0 0 0 3px #f2c23055;transition:transform .15s}
+.case:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
+.case .num{font:800 26px var(--mono);text-shadow:0 2px 0 #0005}.case .noeud{font-size:20px}
+.case.scellee{filter:grayscale(.6) brightness(.7);cursor:not-allowed}
+.case.aujourdhui{border-color:#f2c230;box-shadow:0 0 0 3px #f2c230,0 0 18px #f2c23099;animation:calbtn 1.6s ease-in-out infinite}
+.case.ouverte{background:#f4f1e6;color:#15181c;border-color:#6fcf7f}.case.ouverte .contenu{font-weight:700;font-size:13px}
+.case.anim{animation:ouvre .5s ease}@keyframes ouvre{0%{transform:scale(1)}40%{transform:scale(1.15) rotate(4deg)}100%{transform:none}}
+.cal-msg{border-left:4px solid #e74c3c}
+.cadeau-jour{text-align:center}.gros-cadeau{font-size:90px;animation:cadeau 1.4s ease-in-out infinite}.gros-cadeau.ouvert{animation:none;opacity:.4}
+@keyframes cadeau{50%{transform:rotate(-6deg) scale(1.05)}}
+.pf-ecran{background:radial-gradient(#26100f,#0d0505)}.pf .arcade-titre{color:#ff6b4a;text-shadow:0 0 10px #ff6b4a88}
+.pf{border-color:#ff6b4a}
+.pf-regles{text-align:left;font-size:13px;margin:8px auto;max-width:420px}.pf-regles li.ok{color:#6fcf7f}.pf-regles li.ko{color:#ff8f8f}
+.pf-regles.mini{font-size:11px;opacity:.8;columns:2}
+.pf-paquet{background:#000a;border:1px solid #6b2f2a;padding:14px;font-size:17px;margin:12px 0;border-radius:4px}.pf-port{margin-left:10px;color:#f2c230}
+.guirlande{display:none}
+html.deco-guirlandes .hangar > .wing::after{content:"";position:absolute;left:4%;right:4%;top:-7px;height:8px;pointer-events:none;background:radial-gradient(circle,#eb5757 0 3px,transparent 3.5px) 0 0/30px 8px,radial-gradient(circle,#f2c230 0 3px,transparent 3.5px) 10px 0/30px 8px,radial-gradient(circle,#56ccf2 0 3px,transparent 3.5px) 20px 0/30px 8px;animation:guirl 1.5s steps(3) infinite;filter:drop-shadow(0 0 3px #fff8)}
+@keyframes guirl{33%{filter:drop-shadow(0 0 4px #f2c230) hue-rotate(120deg)}66%{filter:drop-shadow(0 0 4px #56ccf2) hue-rotate(240deg)}}
+.robot-asp{display:none;position:absolute;left:30px;z-index:5;pointer-events:none;animation:robot 34s linear infinite}
+html.deco-robot .robot-asp{display:block}
+.robot-led{animation:twk 1s steps(2) infinite}
+@keyframes robot{0%{left:30px}45%{left:calc(100% - 70px)}50%{left:calc(100% - 70px);transform:rotate(180deg)}95%{left:30px;transform:rotate(180deg)}100%{left:30px;transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cal-btn,.case.aujourdhui,.gros-cadeau,.robot-asp,html.deco-guirlandes .hangar > .wing::after{animation:none}}
+@media (max-width:440px){.top-actions{gap:4px}.top-actions .btn{padding-left:8px;padding-right:8px}}
