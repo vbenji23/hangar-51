@@ -21,9 +21,30 @@
     return { ok: true, mode: 'google' };
   }
 
+  // identifiant anonyme de ce navigateur (pour ne compter qu'une réaction par personne)
+  const client = () => { let c = localStorage.getItem('h51-client'); if (!c) { c = 'c-' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); try { localStorage.setItem('h51-client', c); } catch {} } return c; };
+  const REACTIONS = ['👍', '🔥', '😂', '❤️'], RLOC = 'h51-foyer-reactions';
+  const mesReactions = () => { try { return JSON.parse(localStorage.getItem(RLOC) || '{}'); } catch { return {}; } };
+  async function reagir(id, emoji) {
+    const m = mesReactions(), cle = id + emoji; if (m[cle]) return false; m[cle] = 1; try { localStorage.setItem(RLOC, JSON.stringify(m)); } catch {}
+    if (!url()) { const l = local(), x = l.find((y, i) => (y.id || i + 2) === id); if (x) { x.reactions ||= {}; x.reactions[emoji] = (x.reactions[emoji] || 0) + 1; try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch {} } return true; }
+    fetch(url(), { method: 'POST', body: JSON.stringify({ type: 'reaction', id, emoji, client: client() }) }).catch(() => {});
+    return true;
+  }
+  async function poster(data) {
+    if (!url()) return { ok: true, local: true };
+    const r = await fetch(url(), { method: 'POST', body: JSON.stringify({ ...data, client: client() }) });
+    return r.json().catch(() => ({ ok: false, erreur: 'Réponse illisible' }));
+  }
+  async function lireClassement() {
+    if (!url()) return { local: true, joueurs: [] };
+    const r = await fetch(url() + (url().includes('?') ? '&' : '?') + 'quoi=classement', { cache: 'no-store' });
+    const j = await r.json(); if (!j.joueurs) return { ancien: true, joueurs: [] }; return j;
+  }
+
   const VU = 'h51-foyer-vu';
   H.foyer = {
-    fetchMessages,
+    fetchMessages, reagir, poster, lireClassement, client,
     vu: () => +(localStorage.getItem(VU) || 0),
     marquer: n => { try { localStorage.setItem(VU, n); } catch {} },
   };
@@ -66,6 +87,9 @@
             n.innerHTML = '<div class="pi-h"><span class="pi-e"></span><b></b></div><p></p><span class="pi-d"></span>';
             H.$('.pi-e', n).textContent = x.humeur || '📌'; H.$('b', n).textContent = x.pseudo; H.$('p', n).textContent = x.message;
             const d = new Date(x.date); H.$('.pi-d', n).textContent = isNaN(d) ? '' : d.toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+            const id = x.id || (r.messages.length - i + 1), mine = mesReactions(), rx = document.createElement('div'); rx.className = 'pi-r';
+            if (r.mode === 'local' || x.reactions) REACTIONS.forEach(em => { const b = document.createElement('button'); const nb = (x.reactions || {})[em] || 0; b.className = mine[id + em] ? 'on' : ''; b.textContent = em + (nb ? ' ' + nb : ''); b.title = 'Réagir'; b.onclick = async () => { if (await reagir(id, em)) { b.classList.add('on', 'pop'); b.textContent = em + ' ' + (nb + 1); H.journal?.earn('fan'); } }; rx.appendChild(b); });
+            n.appendChild(rx);
             box.appendChild(n);
           });
         } catch (e) { box.innerHTML = `<p class="tag bad">Impossible de lire le mur (${H.esc(e.message)}).</p><p class="hint">Vérifie ta connexion. Dans l'aperçu Claude, les échanges avec Google sont bloqués : ouvre le hangar depuis GitHub Pages.</p>`; }

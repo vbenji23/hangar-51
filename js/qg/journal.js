@@ -57,6 +57,10 @@
     ['lampe-torche', '🔦', 'Dans le noir', 'Traverser le hall pendant une coupure de courant'],
     ['neo', '🟩', 'Neo', 'Trouver le code secret du hangar'],
     ['bonne-annee', '🥂', 'Bonne année !', 'Être dans le hangar à minuit le jour de l\'an'],
+    ['fan', '👍', 'Fan du Foyer', 'Réagir à un message du Foyer'],
+    ['celebre', '🏆', 'Au tableau d\'honneur', 'Publier son score au classement'],
+    ['jardinier', '🌱', 'Jardinier', 'Récolter une plante de la serre'],
+    ['main-verte', '🌻', 'Main verte', 'Faire 10 récoltes à la serre'],
     ['decodeur', '📜', 'Décodeur', 'Décoder une capsule du pneumatique'],
     ['polyglotte', '🔣', 'Polyglotte du code', 'Décoder les huit types de codes du pneumatique'],
     ['ramoneur', '🧑‍🔧', 'Ramoneur', 'Traverser les conduits d\'aération'],
@@ -151,7 +155,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱' };
 
   function markdown() {
     const d = J.data;

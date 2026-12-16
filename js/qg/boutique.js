@@ -20,6 +20,7 @@
       ['⚡ Bonnes réactions aux événements (15 €)', H.evenements?.bonus() || 0],
       ['📜 Capsules du pneumatique (10 €)', H.pneumatique?.bonus() || 0],
       ['🧑‍🔧 Traversées des conduits (15 €)', H.conduits?.gains() || 0],
+      ['🌱 Récoltes de la serre', H.serre?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     return { lignes: l, total: l.reduce((a, [, v]) => a + v, 0) };

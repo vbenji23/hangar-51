@@ -30,6 +30,8 @@
     ecole: s('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'),
     missions: s('<path d="M3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/><circle class="pulse" cx="17.8" cy="11" r="1.2" fill="currentColor"/>'),
     trophees: s('<path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4v1.5a3 3 0 0 0 3 3M17 5.5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8 21h8M9 17h6v4H9z"/>'),
+    classement: s('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'),
+    serre: s('<path d="M3 20h18M5 20V10l7-6 7 6v10"/><path d="M12 20v-6M12 14c-3 0-4-2-4-4 2 0 4 1 4 4zM12 15c3 0 4-2 4-4-2 0-4 1-4 4z"/>'),
     pneumatique: s('<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 9h8M8 15h8"/><circle cx="12" cy="12" r="1"/>'),
     conduits: s('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M6 9h12M6 12h12M6 15h12"/>'),
     calendrier: s('<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18v-3H3zM12 6v14"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0"/>'),

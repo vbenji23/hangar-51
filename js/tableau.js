@@ -14,6 +14,7 @@
     try { const r = JSON.parse(localStorage.getItem('h51-reparation') || '{}'); L.push(['🔧', 'ATELIER', `${H.reparation?.TICKETS.length || 0} TICKETS AU COMPTOIR`, `CAISSE ${r.caisse || 0}€`, 'vert', '#reparation']); } catch {}
     if (H.surprises) L.push(['🎁', H.surprises.avent() ? 'AVENT' : 'CADEAU', H.surprises.avent() ? `J-${Math.max(0, 25 - new Date().getDate())} AVANT NOEL` : 'CADEAU DU JOUR', H.surprises.dispo() ? 'A OUVRIR' : 'OUVERT', H.surprises.dispo() ? 'rouge' : 'vert', '#calendrier']);
     { const d = new Date(); if (d.getMonth() === 11 && d.getDate() >= 25) L.push(['🥂', 'NOUVEL AN', `J-${32 - d.getDate()} AVANT ${d.getFullYear() + 1}`, 'BIENTOT', 'jaune', '#']); }
+    if (H.serre) { const p = H.serre.pretes(), so = H.serre.soif(); L.push(['🌱', 'SERRE', p ? `${p} RECOLTE(S) PRETE(S)` : so ? `${so} PLANTE(S) ASSOIFFEE(S)` : 'TOUT POUSSE BIEN', p ? 'A RECOLTER' : so ? 'A ARROSER' : 'OK', p ? 'vert' : so ? 'jaune' : 'vert', '#serre']); }
     if (H.pneumatique) { const n = H.pneumatique.dispo(); L.push(['📜', 'TUBE', n ? `${n} CAPSULE(S) A DECODER` : 'TOUTES DECODEES', n ? 'NOUVEAU' : 'OK', n ? 'jaune' : 'vert', '#pneumatique']); }
     const n = H.nuit?.actif() ? 'VEILLE DE NUIT' : 'HANGAR OUVERT'; L.push(['🕐', 'HANGAR', n, H.ambiance?.periode ? H.ambiance.periode().nom : '', 'bleu', '#']);
     return L;

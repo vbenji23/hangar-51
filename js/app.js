@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'badge', 'securite', 'directeur', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -36,7 +36,7 @@
             <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
             <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
         <section class="wing annexes" style="--w:#56ccf2"><header><span class="stencil" style="color:#56ccf2">Annexes</span><span class="hint" style="margin:0">Le toit, le garage et la cafétéria</span></header>
-          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade'], ['atelier', 'L\'atelier', 'Impression 3D · Labo électronique · Montages'], ['reparation', 'Atelier réparation', 'Batteries · Démontage · Pâte thermique · SSD'], ['boutique', 'La boutique', 'Dépense tes gains en décorations'], ['pneumatique', 'Le pneumatique', 'Trois messages codés par jour'], ['conduits', 'Conduits d\'aération', 'Labyrinthe dans le noir']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div>${H.atelier.vitrine()}</section>
+          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade'], ['atelier', 'L\'atelier', 'Impression 3D · Labo électronique · Montages'], ['reparation', 'Atelier réparation', 'Batteries · Démontage · Pâte thermique · SSD'], ['boutique', 'La boutique', 'Dépense tes gains en décorations'], ['pneumatique', 'Le pneumatique', 'Trois messages codés par jour'], ['conduits', 'Conduits d\'aération', 'Labyrinthe dans le noir'], ['serre', 'La serre du toit', 'Sème, arrose, récolte']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div>${H.atelier.vitrine()}</section>
         <section class="wing soussol ${H.soussol?.active() ? 'en-panne' : ''}" style="--w:#bb6bd9"><header><span class="stencil" style="color:#bb6bd9">▼ Sous-sol · niveau -1</span><span class="hint" style="margin:0">${H.soussol?.active() ? `<b class="ss-flash">⚠ Panne : ${H.soussol.PANNES[H.soussol.active().lieu]}</b>` : 'Data center, énergie et archives'}</span></header>
           <div class="annexes-grid">${[['datacenter', 'Le data center', '24 baies · Climatisation · Carte thermique'], ['groupe', 'Le groupe électrogène', 'Onduleurs · Secours · Test mensuel'], ['archives', 'La salle des archives', 'Sauvegardes · Règle 3-2-1 · Mémoire du hangar']].map(([id, n, t]) => `<button class="qg-tile annexe-tile ss-tile ${H.soussol?.active()?.lieu === id ? 'alarme' : ''}" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
       </div>
@@ -89,6 +89,7 @@
     if (id === 'trophees') return `${Object.keys(d.badges).length}/${H.journal.BADGES.length} trophées`;
     if (id === 'regie') return 'Sauvegardes et ambiance';
     if (id === 'quetes') { const q = H.equipe.quetes(); return `${q.filter(x => x.ok).length}/3 cette semaine`; }
+    if (id === 'classement') return 'Top 10 des agents';
     if (id === 'calendrier') return H.surprises.dispo() ? (H.surprises.avent() ? '🎄 Une case t\'attend !' : '🎁 Un cadeau t\'attend !') : 'Reviens demain';
     if (id === 'securite') return H.securite.alerte() ? '🚨 ALERTE INTRUSION' : 'Caméras · Badges · Exercices';
     if (id === 'directeur') return H.directeur.ouvert() ? '🔓 Accès autorisé' : '🔒 Réservé au grade Expert';
@@ -134,6 +135,8 @@
     items.push({ id: 'calendrier', tab: null, label: 'Calendrier de l\'Avent · cadeau du jour', sub: 'Une astuce et une prime par jour', kw: 'cadeau noel avent calendrier surprise' });
     items.push({ id: 'pneumatique', tab: null, label: 'Le pneumatique', sub: 'Messages codés à déchiffrer chaque jour', kw: 'message code chiffre cesar base64 binaire morse decoder' });
     items.push({ id: 'conduits', tab: null, label: 'Conduits d\'aération', sub: 'Labyrinthe dans le noir jusqu\'à la salle des serveurs', kw: 'labyrinthe conduit ventilation jeu' });
+    items.push({ id: 'classement', tab: null, label: 'Classement des agents', sub: 'Top 10 partagé entre tous les visiteurs', kw: 'score classement top meilleurs record' });
+    items.push({ id: 'serre', tab: null, label: 'La serre du toit', sub: 'Plantes qui poussent en temps réel', kw: 'jardin plante serre arroser recolte potager' });
     items.push({ id: 'directeur', tab: null, label: 'Bureau du directeur', sub: 'Salle secrète réservée au grade Expert', kw: 'directeur coffre secret enigme' });
     items.push({ id: 'regie', tab: null, label: 'Régie', sub: 'Quartier général · sauvegarde, restauration, jour/nuit', kw: 'backup export import theme clair sombre jour nuit parametres reglages' });
     items.push({ id: 'atlas', tab: null, label: 'Parler à Atlas', sub: 'Assistant IA', kw: 'ia aide question ollama' });

@@ -192,6 +192,14 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **Transitions** : des portes coulissantes s'ouvrent quand on entre dans une salle, et un ascenseur avec son indicateur d'étage (0 → -1) mène au sous-sol.
 - **Nouvel An** : un compte à rebours sur le tableau d'affichage à partir du 25 décembre. Le 1er janvier à minuit, des feux d'artifice et des vœux au haut-parleur.
 
+## Classement, réactions et serre
+
+- **Classement des agents** (QG) : un top 10 partagé entre tous les visiteurs, par catégorie (expérience, colis, arcade, réparations, intrus, capsules). La publication est volontaire : seuls le pseudo et les compteurs sont envoyés.
+- **Réactions au Foyer** : 👍 🔥 😂 ❤️ sous chaque post-it, une seule fois par personne.
+- **La serre du toit** (annexes) : six bacs, six graines (du radis en 2 h au tournesol en 12 h). Une plante ne pousse que si sa terre est humide : un arrosage tient 4 heures, et elle continue de pousser site fermé. La vraie pluie arrose la serre toute seule, et les récoltes se vendent à la cafétéria.
+
+Le classement et les réactions passent par le même script Google que le Foyer (version 2). Pour l'activer, colle le nouveau `google-apps-script/Foyer.gs` à la place de l'ancien, enregistre, puis **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version → Déployer**. L'URL `/exec` ne change pas.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :
