@@ -33,12 +33,14 @@
     { id: 'foyer', titre: () => 'Laisser un message au Foyer', n: [1, 1, 1], val: () => compte('foyer') },
     { id: 'missions', titre: n => `Trouver ${n} indice(s) de mission`, n: [1, 2, 3], val: () => compte('mission', /indice/) },
     { id: 'repa', titre: n => `Réussir ${n} réparation(s) à l'atelier réparation`, n: [1, 2, 3], val: () => compte('reparation') },
+    { id: 'capsules', titre: n => `Décoder ${n} capsules du pneumatique`, n: [2, 4, 6], val: () => compte('pneumatique') },
     { id: 'atlas', titre: n => `Poser ${n} questions à Atlas`, n: [3, 5, 8], val: () => compte('atlas') },
   ];
   function quetes() {
     const w = semaine(), seed = [...w].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 17), pris = [], out = [];
-    for (let k = 0; out.length < 3; k++) {
-      const q = POOL[(seed + k * 7) % POOL.length]; if (pris.includes(q.id)) continue; pris.push(q.id);
+    while (out.length < 3) {
+      let i = (seed + out.length * 7) % POOL.length; while (pris.includes(POOL[i].id)) i = (i + 1) % POOL.length;
+      const q = POOL[i]; pris.push(q.id);
       const n = q.n[(seed >> (out.length * 2)) % 3], v = Math.min(n, q.val());
       out.push({ cle: w + ':' + q.id, titre: q.titre(n), n, v, ok: v >= n, xp: 40 });
     }

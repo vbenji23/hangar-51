@@ -56,6 +56,11 @@
     ['vigilance-totale', '🧠', 'Vigilance totale', 'Vivre tous les événements surprises du hangar'],
     ['lampe-torche', '🔦', 'Dans le noir', 'Traverser le hall pendant une coupure de courant'],
     ['neo', '🟩', 'Neo', 'Trouver le code secret du hangar'],
+    ['bonne-annee', '🥂', 'Bonne année !', 'Être dans le hangar à minuit le jour de l\'an'],
+    ['decodeur', '📜', 'Décodeur', 'Décoder une capsule du pneumatique'],
+    ['polyglotte', '🔣', 'Polyglotte du code', 'Décoder les huit types de codes du pneumatique'],
+    ['ramoneur', '🧑‍🔧', 'Ramoneur', 'Traverser les conduits d\'aération'],
+    ['furtif', '🥷', 'Furtif', 'Traverser les conduits en moins d\'une minute'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],
@@ -146,7 +151,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧' };
 
   function markdown() {
     const d = J.data;

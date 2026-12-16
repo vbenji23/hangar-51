@@ -185,6 +185,13 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **Coupure de courant** : quand le groupe électrogène du sous-sol tombe en panne, le hall plonge dans le noir. Seuls l'éclairage de secours, les panneaux de sortie et le sous-sol restent visibles, et on avance avec une lampe torche qui suit la souris (ou le doigt).
 - **Code secret** : il y en a un. Indice : c'est un très vieux code de jeu vidéo.
 
+## Pneumatique, conduits et transitions
+
+- **Le pneumatique** (annexes) : chaque jour, trois capsules arrivent avec un message codé. Huit types de codes sont possibles : César, ROT13, Base64, hexadécimal, binaire, morse, texte à l'envers et Atbash. Un indice renvoie vers le bon outil du hangar, et chaque message décodé rapporte 10 €.
+- **Les conduits d'aération** (annexes) : un labyrinthe généré au hasard, à parcourir dans le noir avec une lampe. Il faut ramasser trois badges perdus, éviter les ventilateurs et rejoindre la salle des serveurs, au clavier ou avec les flèches à l'écran.
+- **Transitions** : des portes coulissantes s'ouvrent quand on entre dans une salle, et un ascenseur avec son indicateur d'étage (0 → -1) mène au sous-sol.
+- **Nouvel An** : un compte à rebours sur le tableau d'affichage à partir du 25 décembre. Le 1er janvier à minuit, des feux d'artifice et des vœux au haut-parleur.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

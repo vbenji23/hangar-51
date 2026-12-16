@@ -127,5 +127,12 @@
     go(); c.onclick = () => { n = 520; };
   }
 
+  // le 1er janvier, de minuit à minuit vingt : feux d'artifice automatiques et vœux au haut-parleur
+  let dernierFeu = 0;
+  setInterval(() => {
+    const d = new Date(); if (d.getMonth() !== 0 || d.getDate() !== 1 || d.getHours() !== 0 || d.getMinutes() > 20 || H.current !== 'hall' || Date.now() - dernierFeu < 90e3) return;
+    if (!dernierFeu) H.ambiance?.announce?.(`Bonne année ${d.getFullYear()} à toute l'équipe du Hangar 51 ! Pensez à changer vos mots de passe… et à bien vous reposer.`);
+    dernierFeu = Date.now(); H.boutique?.feu(); H.journal?.earn('bonne-annee');
+  }, 10000);
   H.evenements = { lancer, bonus: () => load().bonus, matrix, EVS };
 })();

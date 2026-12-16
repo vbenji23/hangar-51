@@ -18,6 +18,8 @@
       ['🎄 Calendrier et cadeaux du jour', H.surprises?.bonus() || 0],
       ['🕹️ Records d\'arcade (1 € le point)', H.surprises?.arcade() || 0],
       ['⚡ Bonnes réactions aux événements (15 €)', H.evenements?.bonus() || 0],
+      ['📜 Capsules du pneumatique (10 €)', H.pneumatique?.bonus() || 0],
+      ['🧑‍🔧 Traversées des conduits (15 €)', H.conduits?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     return { lignes: l, total: l.reduce((a, [, v]) => a + v, 0) };
