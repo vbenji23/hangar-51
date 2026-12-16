@@ -36,6 +36,8 @@
       const h = maintenantVille(), l = heureVille(data.lever), c = heureVille(data.coucher);
       return h >= l - .5 && h < l + 1 ? 'aube' : h >= l + 1 && h < c - 1 ? 'jour' : h >= c - 1 && h < c + .7 ? 'crepuscule' : 'nuit';
     },
+    vent: () => (actif() && data && data.ville === ville().nom ? data.vent : null),
+    orage: () => (actif() && data && data.ville === ville().nom ? data.code >= 95 : null),
     infos: () => (actif() && data && data.ville === ville().nom ? { ...data, libelle: LIBELLE(data.code), lever: data.lever.slice(11, 16), coucher: data.coucher.slice(11, 16) } : null),
     activer(on) { set(KON, !!on); if (on) charger(true); if (H.current === 'hall') H.rerender?.(); },
     async chercher(nom) {

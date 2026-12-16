@@ -40,6 +40,10 @@
   }
   let forcedSeason = null;
   const season = () => forcedSeason ?? saison();
+  // vent (km/h) et orage : réels si la météo réelle est active, sinon tirés au sort pour la journée
+  const graineJour = () => { const d = new Date(); return d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(); };
+  const vent = () => H.meteoReelle?.vent() ?? (5 + (graineJour() * 37) % 31);
+  const orage = () => { const r = H.meteoReelle?.orage(); if (r !== null && r !== undefined) return r && !forced; return (forced === 'orage') || (!forced && meteo() === 'pluie' && graineJour() % 4 === 0); };
   const rnd = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
 
   H.facade = () => {
@@ -48,6 +52,7 @@
     const hour = new Date().getHours() + new Date().getMinutes() / 60;
     // trajectoire du soleil ou de la lune
     const t = night ? ((hour + 24 - 20) % 24) / 10.5 : (hour - 6.5) / 13.5, cx = 80 + Math.max(0, Math.min(1, t)) * 1040, cy = 150 - Math.sin(Math.max(0, Math.min(1, t)) * Math.PI) * 120;
+    const v = vent(), fv = Math.max(.35, Math.min(2.2, 18 / Math.max(4, v))), pente = Math.round(2 + v / 5), ora = orage();
     const clouds = w === 'degage' ? 1 : w === 'nuageux' ? 5 : w === 'pluie' || w === 'neige' ? 7 : 3;
     const cloudCol = w === 'pluie' ? '#7d8794' : ph === 'jour' ? '#ffffff' : '#9aa3b5';
     return `<svg class="facade exterieur" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Extérieur du Hangar 51 : ${LABEL[ph]}, ${METEO_LABEL[w]}. Piste, tour de contrôle, route et parking.">
@@ -66,7 +71,8 @@
     ${night ? Array.from({ length: 60 }, (_, i) => `<circle class="${i % 5 ? '' : 'twinkle'}" cx="${rnd(i + 1, 1200)}" cy="${rnd(i + 99, 150) + 4}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${.3 + rnd(i + 7, .6)}"/>`).join('') : ''}
     ${night ? `<g data-ext="lune" class="ex-click"><circle cx="${cx}" cy="${cy}" r="17" fill="#e8e6dd" opacity=".9"/><circle cx="${cx + 8}" cy="${cy - 5}" r="15" fill="${s0}"/></g>`
       : `<g data-ext="soleil" opacity="${['pluie', 'neige', 'brouillard'].includes(w) ? .25 : 1}"><circle cx="${cx}" cy="${cy}" r="58" fill="url(#ex-sun)"/><circle cx="${cx}" cy="${cy}" r="20" fill="${ph === 'jour' ? '#ffe08a' : '#f8b26a'}"/></g>`}
-    ${Array.from({ length: clouds }, (_, i) => `<g transform="translate(${rnd(i + 3, 1100) + 40} ${rnd(i + 11, 70) + 20}) scale(${.7 + rnd(i + 5, .7)})"><g class="cloudd" style="animation-duration:${40 + i * 9}s"><ellipse cx="0" cy="10" rx="46" ry="14" fill="${cloudCol}" opacity=".85"/><ellipse cx="-16" cy="2" rx="22" ry="16" fill="${cloudCol}" opacity=".85"/><ellipse cx="14" cy="0" rx="26" ry="18" fill="${cloudCol}" opacity=".85"/></g></g>`).join('')}
+    ${ora && !night ? '<rect width="1200" height="300" fill="#1d2430" opacity=".45"/>' : ''}
+    ${Array.from({ length: clouds }, (_, i) => `<g transform="translate(${rnd(i + 3, 1100) + 40} ${rnd(i + 11, 70) + 20}) scale(${.7 + rnd(i + 5, .7)})"><g class="cloudd" style="animation-duration:${Math.round((40 + i * 9) * fv)}s"><ellipse cx="0" cy="10" rx="46" ry="14" fill="${cloudCol}" opacity=".85"/><ellipse cx="-16" cy="2" rx="22" ry="16" fill="${cloudCol}" opacity=".85"/><ellipse cx="14" cy="0" rx="26" ry="18" fill="${cloudCol}" opacity=".85"/></g></g>`).join('')}
     ${ph === 'jour' && w !== 'pluie' ? `<g class="birds">${[0, 1, 2].map(i => `<path transform="translate(${i * 16} ${i % 2 * 8})" d="M0 0q4-4 8 0q4-4 8 0" stroke="#2b313b" stroke-width="1.4" fill="none"/>`).join('')}</g>` : ''}
     <path d="M0 196 L90 160 L170 186 L260 150 L360 182 L460 164 L560 190 L700 170 L820 188 L940 158 L1060 184 L1200 166 V210 H0z" fill="${ph === 'jour' ? '#a9b8c6' : '#1b2230'}" opacity="${ph === 'jour' ? .55 : .8}"/>
     ${night ? `<g class="searchlights" opacity=".8">${[[470, 0], [730, 1]].map(([x, i]) => `<g transform="translate(${x} 205)"><g class="beam-sweep" style="animation-delay:-${i * 4}s"><path d="M-3 0 L-46 -240 L46 -240 L3 0z" fill="url(#ex-beam)"/></g></g>`).join('')}</g>` : ''}
@@ -146,12 +152,21 @@
       ${lit ? '<circle class="blink b2" cx="0" cy="2" r="1.6" fill="#6fcf7f"/><circle cx="74" cy="2" r="1.4" fill="#ffe9a8"/>' : ''}
     </g></g>
     ${H.exteriorSeason ? H.exteriorSeason(season(), ph, lit) : ''}
-    ${w === 'pluie' ? `<g class="rain">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300) - 300}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g><g class="rain r2">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300)}l-6 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g>` : ''}
+    ${w === 'pluie' ? `<g class="rain">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300) - 300}l-${pente} 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g><g class="rain r2">${Array.from({ length: 140 }, (_, i) => `<path d="M${rnd(i + 1, 1260) - 30} ${rnd(i + 50, 300)}l-${pente} 14" stroke="#b9c7d6" stroke-opacity=".7" stroke-width="1.4"/>`).join('')}</g>` : ''}
     ${w === 'neige' ? `<g class="snow">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300) - 300}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g><g class="snow s2">${Array.from({ length: 80 }, (_, i) => `<circle cx="${rnd(i + 3, 1200)}" cy="${rnd(i + 70, 300)}" r="${1 + rnd(i, 1.6)}" fill="#fff" opacity=".85"/>`).join('')}</g>` : ''}
     ${w === 'brouillard' ? '<rect class="fog" x="-100" y="120" width="1400" height="180" fill="url(#ex-fog)"/>' : ''}
     ${dark && w === 'pluie' ? '<rect class="ex-dim" width="1200" height="300" fill="#0b1220" opacity=".18"/>' : ''}
 
-    <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${(() => { const i = H.meteoReelle?.infos(); return i && !forced ? `${H.esc(i.ville)} · ${i.temp} °C · ${i.libelle} · ${LABEL[ph]}` : `${LABEL[ph]} · ${METEO_LABEL[w]}`; })()}</text></g>
+    ${(() => {
+      // manche à air au bord de la piste : plus il y a de vent, plus elle se gonfle et se relève
+      const ang = Math.max(8, 80 - v * 2.4), gonf = Math.min(1, .35 + v / 40);
+      return `<g transform="translate(905 232) scale(1.5)" class="windsock-g"><path d="M0 34V0" stroke="#cfd6de" stroke-width="2"/><g transform="translate(0 2) rotate(${ang})"><g class="windsock" style="--fl:${Math.max(.25, 1.6 - v / 25)}s"><path d="M0 -3L${30 * gonf + 8} -${2 + 2 * gonf}L${30 * gonf + 8} ${2 + 2 * gonf}L0 3z" fill="#f2994a"/><path d="M${8 * gonf + 4} -2.6v5.2M${16 * gonf + 6} -2.3v4.6" stroke="#fff" stroke-width="2.4"/></g></g><text x="0" y="46" text-anchor="middle" font-size="7" fill="${ph === 'jour' ? '#3a4352' : '#9aa5b1'}" font-family="ui-monospace,monospace">${v} km/h</text></g>`;
+    })()}
+    ${w === 'pluie' || ora ? `<g class="flaques">${[[140, 286, 40], [540, 282, 60], [760, 290, 36], [1020, 284, 48]].map(([x, y, r], i) => `<ellipse class="flaque" style="animation-delay:-${i * .7}s" cx="${x}" cy="${y}" rx="${r}" ry="3" fill="${ph === 'jour' ? '#cfe3f2' : '#5d7a99'}" opacity=".45"/>`).join('')}</g>` : ''}
+    ${w === 'brouillard' ? `<g class="fog">${[0, 1, 2].map(i => `<rect class="fog-l" style="animation-duration:${30 + i * 14}s;animation-delay:-${i * 9}s" x="-300" y="${150 + i * 40}" width="1800" height="70" rx="35" fill="#dfe4e8" opacity="${.35 - i * .07}"/>`).join('')}</g>` : ''}
+    ${night && w === 'degage' ? `<g class="filantes">${[0, 1].map(i => `<path class="filante" style="animation-delay:${7 + i * 11}s" d="M${300 + i * 420} ${30 + i * 20}l-70 30" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`).join('')}</g>` : ''}
+    ${ora ? '<rect class="eclair" width="1200" height="300" fill="#fff" opacity="0"/><path class="eclair-trait" d="M760 40l-16 46h14l-22 54 40-64h-16l18-36z" fill="#fff8d6" opacity="0"/>' : ''}
+    <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${(() => { const i = H.meteoReelle?.infos(); return (i && !forced ? `${H.esc(i.ville)} · ${i.temp} °C · ${i.libelle} · ${LABEL[ph]}` : `${LABEL[ph]} · ${METEO_LABEL[w]}${ora ? ' · Orage' : ''}`) + ` · vent ${v} km/h`; })()}</text></g>
   </svg>`;
   };
 
@@ -180,5 +195,10 @@
   });
   let lastPhase = phase();
   setInterval(() => { const p = phase(); if (p !== lastPhase) { lastPhase = p; if (H.current === 'hall') H.rerender?.(); } }, 60000);
-  H.exterior = { season, setSeason(x) { forcedSeason = x; }, phase, meteo, setMeteo(m) { forced = m; }, METEOS };
+  // éclairs (et tonnerre si le son est activé) pendant un orage
+  setInterval(() => {
+    const f = document.querySelector('.facade'); if (!f || document.hidden || !f.querySelector('.eclair')) return;
+    if (Math.random() < .45) { f.classList.remove('flash'); void f.getBoundingClientRect(); f.classList.add('flash'); setTimeout(() => H.ambiance?.sound?.tonnerre?.(), 400 + Math.random() * 1600); }
+  }, 9000);
+  H.exterior = { vent, orage, season, setSeason(x) { forcedSeason = x; }, phase, meteo, setMeteo(m) { forced = m; }, METEOS };
 })();

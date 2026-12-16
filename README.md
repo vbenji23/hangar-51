@@ -140,7 +140,7 @@ Le démontage et le remontage suivent les règles d'atelier : arrêt complet, br
 
 ## Météo réelle, visite guidée et plan
 
-- **Météo réelle** : le ciel, la pluie, la neige, l'aube et le crépuscule suivent la vraie météo et les vrais horaires du soleil d'une ville. Ces données viennent d'[Open-Meteo](https://open-meteo.com), un service gratuit et sans clé. La ville par défaut est Paris, et on peut la changer dans la Régie. Sans connexion, le hangar reprend sa météo simulée.
+- **Météo réelle** : le vent (manche à air, vitesse des nuages, inclinaison de la pluie, sifflement sur la tôle), les orages (ciel sombre, éclairs et tonnerre), les flaques après la pluie, le brouillard qui dérive, les étoiles filantes les nuits claires et la lumière du hall qui change avec le moment de la journée. Le ciel, la pluie, la neige, l'aube et le crépuscule suivent la vraie météo et les vrais horaires du soleil d'une ville. Ces données viennent d'[Open-Meteo](https://open-meteo.com), un service gratuit et sans clé. La ville par défaut est Paris, et on peut la changer dans la Régie. Sans connexion, le hangar reprend sa météo simulée.
 - **Visite guidée** : huit étapes qui présentent le hangar, l'extérieur, le haut-parleur, les ailes, le QG, le quai, les annexes, le sous-sol et Atlas. Elle se lance seule à la première visite, puis avec le bouton « Visite guidée » du hall. Les flèches du clavier et Échap fonctionnent aussi.
 - **Plan du hall** : une mini-carte des zones, sur le côté de l'écran (ou en bas sur mobile), pour sauter d'une zone à l'autre. Elle affiche aussi le nombre de colis en attente et les pannes du sous-sol.
 

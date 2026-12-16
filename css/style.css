@@ -731,3 +731,24 @@ html.alerte-intrusion .hangar{box-shadow:0 0 0 3px #eb5757,0 0 40px #eb575766;an
 @media (max-width:700px){.sc-tab th:nth-child(3),.sc-tab td:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){.sc-sirene,html.alerte-intrusion .hangar,.rec{animation:none}}
 .sc-act input{width:auto!important;margin:3px 0 0;flex:none}
+
+/* v26 : environnement vivant (vent, orage, flaques, brouillard, étoiles filantes, lumière du jour) */
+.windsock{transform-origin:0 0;animation:sock var(--fl,1s) ease-in-out infinite alternate}
+@keyframes sock{from{transform:rotate(-4deg) scaleX(.94)}to{transform:rotate(4deg) scaleX(1.04)}}
+.flaque{animation:flaque 2.4s ease-in-out infinite}@keyframes flaque{50%{opacity:.2;transform:scaleX(.92)}}
+.flaque{transform-box:fill-box;transform-origin:center}
+.fog-l{animation:fog linear infinite}@keyframes fog{from{transform:translateX(-200px)}to{transform:translateX(200px)}}
+.fog-l{animation-direction:alternate}
+.filante{animation:filante 18s linear infinite}@keyframes filante{0%,96%{opacity:0;transform:none}97%{opacity:1}100%{opacity:0;transform:translate(-120px,52px)}}
+.facade.flash .eclair{animation:eclair .7s ease-out}.facade.flash .eclair-trait{animation:eclair-t .5s ease-out}
+@keyframes eclair{0%{opacity:0}8%{opacity:.75}16%{opacity:.1}24%{opacity:.55}100%{opacity:0}}
+@keyframes eclair-t{0%,100%{opacity:0}10%,30%{opacity:1}}
+/* lumière du hall selon le moment de la journée */
+.hangar{position:relative}
+.hangar::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;transition:background 4s;z-index:2;mix-blend-mode:multiply}
+html[data-periode=matin] .hangar::after{background:linear-gradient(115deg,#ffd9a020,transparent 60%)}
+html[data-periode=journee] .hangar::after{background:none}
+html[data-periode=apresmidi] .hangar::after{background:linear-gradient(250deg,#ffe2a018,transparent 60%)}
+html[data-periode=soir] .hangar::after{background:linear-gradient(180deg,#f07a5a22,#33285a26)}
+html[data-periode=nuit] .hangar::after{background:#1e2a4a38}
+@media (prefers-reduced-motion:reduce){.windsock,.flaque,.fog-l,.filante{animation:none}.facade.flash .eclair,.facade.flash .eclair-trait{animation:none}}

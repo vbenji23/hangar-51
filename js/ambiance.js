@@ -31,7 +31,8 @@
     S.master = S.ctx.createGain(); S.master.gain.value = +pref('h51-volume', .6); S.master.connect(S.ctx.destination);
     layer('brun', 'lowpass', 260, .5);                       // ventilation / bourdonnement
     const w = H.exterior?.meteo();
-    if (w === 'pluie') layer('blanc', 'bandpass', 1400, .22, .5);
+    if (w === 'pluie') layer('blanc', 'bandpass', 1400, H.exterior?.orage() ? .32 : .22, .5);
+    const v = H.exterior?.vent?.() || 0; if (v > 12) layer('brun', 'bandpass', 380, Math.min(.45, v / 90), .9); // vent qui siffle sur la tôle
     if (w === 'neige' || w === 'brouillard') layer('brun', 'bandpass', 500, .35, .3);
     S.on = true; scheduleBeep();
   }
@@ -45,6 +46,13 @@
     S.beepT = setTimeout(() => { if (!document.hidden) { const f = 1400 + Math.random() * 900; tone(f, 0, .07, .018, 'square'); if (Math.random() < .4) tone(f * 1.25, .1, .07, .015, 'square'); } scheduleBeep(); }, 3500 + Math.random() * 6000);
   }
   const chime = () => { if (!S.on) return; tone(659, 0, .9, .06); tone(523, .45, 1.2, .06); };
+  const tonnerre = () => {
+    if (!S.on || !S.ctx) return;
+    const src = noise(S.ctx, 'brun'), f = S.ctx.createBiquadFilter(), g = S.ctx.createGain(), t = S.ctx.currentTime;
+    f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(80, t + 2.5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1.6, t + .08); g.gain.exponentialRampToValueAtTime(.001, t + 3.2);
+    src.connect(f).connect(g).connect(S.master); src.start(t); src.stop(t + 3.3);
+  };
   const alarm = () => { if (!S.on) return; [0, .5, 1].forEach(t => { tone(880, t, .25, .035, 'sawtooth'); tone(660, t + .25, .25, .035, 'sawtooth'); }); };
   const soundWanted = () => pref('h51-son', 'off') === 'on';
   function setSound(onOff) {
@@ -139,6 +147,7 @@
     const tick = () => {
       const d = new Date(), p = periode(d), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
       clock.innerHTML = `<b>${hh}<i>:</i>${mm}</b><span>${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span><em>${p.ic} ${p.nom}</em>`;
+      document.documentElement.dataset.periode = p.id;
       const m = A.pa?.querySelector('.pa-moment'); if (m) { m.innerHTML = `<span>${p.ic}</span><b>${p.nom}</b><time>${hh}:${mm}</time>`; m.dataset.p = p.id; }
       // l'horloge pilote le haut-parleur : changement de moment, puis carillon à chaque heure pile
       if (p.id !== A.periode) { A.periode = p.id; A.heure = d.getHours(); announce(`Il est ${d.getHours()} heures. ${p.salut} : le hangar passe en mode ${p.nom.toLowerCase()}. ${pick(MOTS[p.id])}`); }
@@ -158,7 +167,7 @@
 
   H.ambiance = {
     hall, stop, announce, event, periode, PERIODES,
-    sound: { set: setSound, wanted: soundWanted, get on() { return S.on; }, volume(v) { setPref('h51-volume', v); if (S.master) S.master.gain.value = +v; }, chime, alarm },
+    sound: { set: setSound, wanted: soundWanted, get on() { return S.on; }, volume(v) { setPref('h51-volume', v); if (S.master) S.master.gain.value = +v; }, chime, alarm, tonnerre },
     annonces: { on: annoncesOn, set(v) { setPref('h51-annonces', v ? 'on' : 'off'); if (A.pa) A.pa.hidden = !v; } },
   };
 })();
