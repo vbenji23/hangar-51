@@ -167,6 +167,11 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **Trois décors** qui comblent les espaces libres : le local technique (baies qui clignotent, armoire de brassage), l'open space des développeurs (écrans où défile du code, fontaine à eau) et l'amphithéâtre de l'aile formation.
 - Chaque salle a un **liseré de lumière sous la porte** et affiche « ENTRER → » au survol.
 
+## Boutique et Hangar FM
+
+- **La boutique** (annexes) : chaque colis livré, colis piégé repéré, panne réparée, intrus arrêté, quête accomplie et réparation facturée remplit un porte-monnaie. On le dépense en décorations qui apparaissent dans le hangar : plantes, posters rétro, tapis rouge devant le QG, camion à flammes, enseigne néon « OPEN 24/7 », aquarium, chat du hangar qui se promène le jour, boule à facettes, et un feu d'artifice à tirer quand on veut. Chaque décoration peut être masquée ou réaffichée.
+- **Hangar FM** (bouton 📻) : trois stations (Lo-fi du quai, Synthwave de la piste, 8 bits du sous-sol). La musique est composée en direct par le navigateur avec Web Audio : accords, basse, batterie et mélodie générés au hasard. Elle ne se répète jamais et ne pose aucun problème de droits d'auteur.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

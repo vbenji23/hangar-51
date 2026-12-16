@@ -799,3 +799,38 @@ html[data-periode=nuit] .hangar > .wing::before{background:radial-gradient(ellip
 .deco-fenetres{position:absolute;left:6%;right:6%;top:30px;height:min(70px,22%);border:3px solid #3a4352;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ciel,#7fb9e655) 0 calc(20% - 3px),#3a4352 calc(20% - 3px) 20%);box-shadow:inset 0 -10px 18px #0003}
 html[data-periode=nuit] .deco-fenetres{--ciel:#1b2a4a}html[data-periode=soir] .deco-fenetres{--ciel:#8a4a5a88}html[data-periode=matin] .deco-fenetres{--ciel:#f2b27a66}
 .deco-formation .deco-fenetres{display:none}
+
+/* v28 : boutique et décorations */
+.bq-solde{font:800 40px var(--mono);color:#f2c230;margin:4px 0 10px}
+.bq-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.bq-art{display:flex;flex-direction:column;gap:4px}.bq-art h3{margin:0}.bq-art .hint{flex:1}
+.bq-e{font-size:34px}.bq-prix{font:800 18px var(--mono);color:#f2c230}
+.bq-art.achete{border-color:var(--ok)}
+.poster-deco,.aquarium-deco,.flammes-deco,.neon-deco,.plante-deco,.disco,.chat-jour,.tapis-rouge{display:none}
+html.deco-poster .poster-deco,html.deco-aquarium .aquarium-deco,html.deco-camion .flammes-deco,html.deco-neon .neon-deco{display:inline}
+html.deco-plantes .plante-deco,html.deco-disco .disco,html.deco-tapis .tapis-rouge{display:block}
+html.deco-chat .chat-jour{display:block}
+.neon-deco text{opacity:.55}.neon-deco.allume text{opacity:1;filter:drop-shadow(0 0 4px currentColor)}
+.neon-deco.allume text:first-of-type{animation:neonp 4s steps(1) infinite}@keyframes neonp{0%,100%{opacity:1}92%{opacity:.3}94%{opacity:1}96%{opacity:.4}}
+.poisson{animation:poisson 6s ease-in-out infinite alternate}@keyframes poisson{to{transform:translateX(18px)}}
+.bulle-aq{animation:bulle-aq 2.5s linear infinite}@keyframes bulle-aq{from{transform:translateY(0);opacity:.7}to{transform:translateY(-26px);opacity:0}}
+.plante-deco{position:absolute;z-index:3;pointer-events:none}.plante-deco.gauche{left:6px}.plante-deco.droite{right:6px}
+.tapis-rouge{position:absolute;height:34px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#c0392b,#e74c3c 20%,#e74c3c 80%,#c0392b);border-left:3px solid #f2c230;border-right:3px solid #f2c230;opacity:.85;margin-top:3px}
+.disco{position:absolute;top:2px;left:50%;z-index:4;pointer-events:none}
+.disco i{display:block;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:repeating-conic-gradient(#cfd6de 0 10deg,#8a96a3 10deg 20deg),#cfd6de;box-shadow:0 0 18px #fff8;animation:spin 6s linear infinite}
+.disco::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,#ff5fa233 0 2%,transparent 3%),radial-gradient(circle at 70% 60%,#56ccf233 0 2%,transparent 3%),radial-gradient(circle at 45% 80%,#f2c23033 0 2%,transparent 3%),radial-gradient(circle at 85% 20%,#6fcf7f33 0 2%,transparent 3%);animation:disco 5s linear infinite;mix-blend-mode:screen}
+@keyframes disco{50%{transform:translate(3%,-2%) rotate(3deg)}}
+.chat-jour{position:absolute;left:-60px;z-index:5;pointer-events:none;animation:chat-jour 26s linear infinite}
+.chat-jour .pattes{animation:pattes .3s steps(2) infinite}.chat-jour .queue{animation:queue 1s ease-in-out infinite;transform-origin:10px 24px}
+@keyframes chat-jour{0%{left:-60px;transform:scaleX(1)}48%{left:calc(100% + 10px);transform:scaleX(1)}50%{left:calc(100% + 10px);transform:scaleX(-1)}98%{left:-60px;transform:scaleX(-1)}100%{left:-60px;transform:scaleX(1)}}
+/* Hangar FM */
+#radio-btn.on{border-color:#bb6bd9;box-shadow:0 0 0 2px #bb6bd955;animation:twk 1.6s ease-in-out infinite}
+.radio-pop{position:fixed;top:70px;right:16px;z-index:150;width:min(360px,calc(100vw - 24px));background:var(--panel);border:2px solid var(--rc,#bb6bd9);border-radius:12px;padding:12px 14px;box-shadow:0 20px 40px #0007}
+.rd-tete{display:flex;align-items:center;gap:10px}.rd-tete b{font-family:var(--mono);letter-spacing:.1em;color:var(--rc)}
+.rd-x{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+.rd-titre{margin:8px 0;font-weight:700;min-height:1.4em}
+.rd-st{flex-wrap:wrap;margin-bottom:10px}.rd-vol{display:flex;gap:6px;align-items:center;margin-left:auto}.rd-vol input{width:110px}
+.rd-eq{display:flex;gap:2px;align-items:flex-end;height:14px}.rd-eq i{width:3px;height:3px;background:var(--rc)}
+.radio-pop.joue .rd-eq i{animation:eq .5s ease-in-out infinite alternate}.radio-pop.joue .rd-eq i:nth-child(2){animation-delay:-.2s}.radio-pop.joue .rd-eq i:nth-child(3){animation-delay:-.35s}.radio-pop.joue .rd-eq i:nth-child(4){animation-delay:-.1s}
+@keyframes eq{to{height:14px}}
+@media (prefers-reduced-motion:reduce){.chat-jour,.disco i,.disco::after,.poisson,.bulle-aq,#radio-btn.on,.radio-pop .rd-eq i{animation:none}}

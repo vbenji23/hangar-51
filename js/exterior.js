@@ -128,7 +128,7 @@
     <!-- route et camion -->
     <rect x="0" y="246" width="1200" height="18" fill="#2b2f36"/>
     <path d="M0 255h1200" stroke="#f2c230" stroke-opacity=".6" stroke-dasharray="20 16" stroke-width="2"/>
-    <g class="truck"><g transform="translate(0 232)"><rect x="0" y="0" width="70" height="26" rx="2" fill="#e8e3d6" stroke="#0004"/><text x="35" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#3a4352">H51 LOGISTIQUE</text>
+    <g class="truck"><g transform="translate(0 232)"><rect x="0" y="0" width="70" height="26" rx="2" fill="#e8e3d6" stroke="#0004"/><text x="35" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#3a4352">H51 LOGISTIQUE</text><g class="flammes-deco">${[0, 1, 2, 3, 4].map(i => `<path d="M${2 + i * 7} 26q-1-8 4-12q-1 5 3 7q0-5 3-8q2 7 -1 13z" fill="${i % 2 ? '#f2994a' : '#eb5757'}"/>`).join('')}</g>
       <path d="M70 6h16l8 10v10H70z" fill="#c0503a"/><rect x="74" y="9" width="10" height="7" fill="#7fd3e6" opacity=".7"/>
       <circle cx="14" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/><circle cx="56" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/><circle cx="84" cy="28" r="5" fill="#1a1d21" stroke="#5b6270" stroke-width="2"/>
       ${lit ? '<path d="M94 18l40 -6v16z" fill="#ffe9a8" opacity=".25"/><circle cx="93" cy="19" r="2" fill="#ffe9a8"/>' : ''}</g></g>
@@ -166,6 +166,7 @@
     ${w === 'brouillard' ? `<g class="fog">${[0, 1, 2].map(i => `<rect class="fog-l" style="animation-duration:${30 + i * 14}s;animation-delay:-${i * 9}s" x="-300" y="${150 + i * 40}" width="1800" height="70" rx="35" fill="#dfe4e8" opacity="${.35 - i * .07}"/>`).join('')}</g>` : ''}
     ${night && w === 'degage' ? `<g class="filantes">${[0, 1].map(i => `<path class="filante" style="animation-delay:${7 + i * 11}s" d="M${300 + i * 420} ${30 + i * 20}l-70 30" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`).join('')}</g>` : ''}
     ${ora ? '<rect class="eclair" width="1200" height="300" fill="#fff" opacity="0"/><path class="eclair-trait" d="M760 40l-16 46h14l-22 54 40-64h-16l18-36z" fill="#fff8d6" opacity="0"/>' : ''}
+    <g class="neon-deco ${lit ? 'allume' : ''}" transform="translate(812 118)"><rect x="-4" y="-16" width="86" height="40" rx="6" fill="#15181c" opacity=".85"/><text x="39" y="0" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="14" fill="#ff5fa2">OPEN</text><text x="39" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="12" fill="#56ccf2">24/7</text></g>
     <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${(() => { const i = H.meteoReelle?.infos(); return (i && !forced ? `${H.esc(i.ville)} · ${i.temp} °C · ${i.libelle} · ${LABEL[ph]}` : `${LABEL[ph]} · ${METEO_LABEL[w]}${ora ? ' · Orage' : ''}`) + ` · vent ${v} km/h`; })()}</text></g>
   </svg>`;
   };
