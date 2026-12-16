@@ -159,6 +159,14 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **Installable et hors ligne** : le hangar est une application web installable (manifeste et service worker). Le bouton « 📲 Installer » apparaît en haut quand le navigateur le permet (Chrome, Edge, Android). Une fois visité, il fonctionne même sans connexion. La météo réelle, le Foyer et Ollama restent en direct. Après chaque changement de version, `python3 scripts/maj-sw.py` met à jour la liste des fichiers en cache.
 - **Tableau d'affichage** : sous le haut-parleur, un tableau à palettes comme dans les gares affiche en direct la prochaine livraison, l'état du sous-sol, la météo, les quêtes et le grade, la caisse de l'atelier et le moment de la journée. Les lettres tournent quand une info change, et un clic sur une ligne mène à la zone.
 
+### Intérieur du hall
+
+- **Allées peintes au sol** entre les zones, avec leur nom (allée A vers les ailes, allée D vers le quai, escalier vers le sous-sol).
+- **Halos de lumière** au-dessus de chaque zone, dont la teinte suit le moment de la journée.
+- **Panneaux de sortie de secours** lumineux et **extincteurs** le long des murs.
+- **Trois décors** qui comblent les espaces libres : le local technique (baies qui clignotent, armoire de brassage), l'open space des développeurs (écrans où défile du code, fontaine à eau) et l'amphithéâtre de l'aile formation.
+- Chaque salle a un **liseré de lumière sous la porte** et affiche « ENTRER → » au survol.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

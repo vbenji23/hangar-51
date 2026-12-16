@@ -752,3 +752,50 @@ html[data-periode=apresmidi] .hangar::after{background:linear-gradient(250deg,#f
 html[data-periode=soir] .hangar::after{background:linear-gradient(180deg,#f07a5a22,#33285a26)}
 html[data-periode=nuit] .hangar::after{background:#1e2a4a38}
 @media (prefers-reduced-motion:reduce){.windsock,.flaque,.fog-l,.filante{animation:none}.facade.flash .eclair,.facade.flash .eclair-trait{animation:none}}
+
+/* v27 : intérieur du hall */
+.hangar{row-gap:40px}
+.hangar > .wing{position:relative}
+/* éclairage : une suspension au-dessus de chaque zone et son halo de lumière */
+.hangar > .wing::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 55% 70% at 50% -6%,#fff3c833,transparent 70%);z-index:0}
+
+html[data-periode=nuit] .hangar > .wing::before{background:radial-gradient(ellipse 55% 70% at 50% -6%,#9fc4ff22,transparent 70%)}
+.hangar > .wing > *{position:relative;z-index:1}
+/* les salles ressemblent à des pièces : liseré de lumière sous la porte et invitation à entrer */
+.wing .room-tile{overflow:hidden}
+.wing .room-tile::before{content:"";position:absolute;left:14%;right:14%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--w,#f2c230);opacity:.35;box-shadow:0 0 12px 2px var(--w,#f2c230);transition:opacity .25s,left .25s,right .25s}
+.wing .room-tile:hover::before,.wing .room-tile:focus-visible::before{opacity:.9;left:4%;right:4%}
+.wing .room-tile::after{content:"ENTRER →";position:absolute;left:14px;bottom:10px;font:700 10px var(--mono);letter-spacing:.14em;color:var(--w,#f2c230);opacity:0;transform:translateX(-6px);transition:.25s}
+.wing .room-tile:hover::after,.wing .room-tile:focus-visible::after{opacity:1;transform:none}
+.wing .room-tile:hover .desc{opacity:.25}
+.room-tile .desc{transition:opacity .25s}
+/* décors des espaces libres */
+.wing-ouest,.wing-est{display:flex;flex-direction:column}
+.deco-zone{flex:1;min-height:150px;position:relative;border-radius:6px;overflow:hidden;border:1px solid color-mix(in srgb,var(--w,#888) 30%,transparent)}
+.deco-zone svg{position:absolute;inset:0;width:100%;height:100%}
+.deco-nom{position:absolute;left:8px;top:6px;font:700 10px var(--mono);letter-spacing:.14em;color:#e8e3d6;background:#0008;padding:2px 6px;border-radius:3px}
+.wing-formation{display:grid!important;grid-template-columns:minmax(220px,340px) minmax(0,1fr);align-items:stretch}
+.wing-formation > header{grid-column:1/-1}
+.wing-formation .wing-rooms{grid-template-columns:1fr!important}
+.led-dc{animation:twk 1.1s steps(2) infinite}
+.code-l{animation:code 3s ease-in-out infinite;transform-box:fill-box;transform-origin:left}@keyframes code{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+/* allées peintes au sol */
+.allee{position:absolute;left:16px;right:16px;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;border-top:3px dashed #f2c23088;border-bottom:3px dashed #f2c23088;margin:6px 0;box-sizing:border-box;height:auto}
+.allee span{font:800 11px var(--mono);letter-spacing:.32em;color:#f2c230;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:96%}
+.allee::before,.allee::after{content:"▸ ▸ ▸";position:absolute;font:700 11px var(--mono);color:#f2c23066;letter-spacing:.4em}.allee::before{left:12px}.allee::after{right:12px}
+/* signalétique de sécurité */
+.sortie{position:absolute;z-index:3;pointer-events:none;background:#1f8a4c;color:#fff;font:800 10px var(--mono);letter-spacing:.12em;padding:3px 7px;border-radius:3px;box-shadow:0 0 12px #1f8a4c99;animation:sortie 3s ease-in-out infinite}
+.sortie.gauche{left:-6px}.sortie.droite{right:-6px}.sortie b{font-size:12px}
+@keyframes sortie{50%{box-shadow:0 0 20px #2ecc71cc}}
+.extincteur{position:absolute;z-index:3;width:10px;height:24px;border-radius:5px 5px 3px 3px;background:#d63c3c;pointer-events:none;box-shadow:0 0 0 2px #15181c55}
+.extincteur::before{content:"";position:absolute;top:-5px;left:2px;width:6px;height:5px;background:#15181c;border-radius:2px}
+.extincteur.gauche{left:4px}.extincteur.droite{right:4px}
+@media (max-width:1100px){.allee span{letter-spacing:.18em;font-size:10px}}
+@media (max-width:900px){.hangar{row-gap:26px}.allee::before,.allee::after{display:none}.sortie,.extincteur{display:none}.wing-formation{grid-template-columns:1fr}.deco-zone{min-height:120px}.hangar > .wing::after{display:none}}
+@media (prefers-reduced-motion:reduce){.led-dc,.code-l,.sortie{animation:none}}
+
+.deco-zone{--t1:#232a32;--t2:#1c2128;background:repeating-linear-gradient(90deg,var(--t1) 0 9px,var(--t2) 9px 18px)}
+.deco-formation{--t1:#2a2433;--t2:#231e2b}
+.deco-fenetres{position:absolute;left:6%;right:6%;top:30px;height:min(70px,22%);border:3px solid #3a4352;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ciel,#7fb9e655) 0 calc(20% - 3px),#3a4352 calc(20% - 3px) 20%);box-shadow:inset 0 -10px 18px #0003}
+html[data-periode=nuit] .deco-fenetres{--ciel:#1b2a4a}html[data-periode=soir] .deco-fenetres{--ciel:#8a4a5a88}html[data-periode=matin] .deco-fenetres{--ciel:#f2b27a66}
+.deco-formation .deco-fenetres{display:none}
