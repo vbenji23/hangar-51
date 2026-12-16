@@ -48,7 +48,7 @@
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
-    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); H.visite?.hall(H.$('.hangar', v)); });
+    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); H.visite?.hall(H.$('.hangar', v)); H.tableau?.hall(H.$('.hangar', v)); });
     if (H.foyer && H.config?.foyerUrl) H.foyer.fetchMessages().then(r => {
       const el = H.$('#hall-foyer', v); if (!el || !el.isConnected) return;
       const nouv = Math.max(0, r.messages.length - H.foyer.vu()), der = r.messages[r.messages.length - 1];
@@ -63,7 +63,7 @@
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
     const [id, tab] = raw.split(/-(.+)/);
-    H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop(); H.visite?.stop();
+    H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop(); H.visite?.stop(); H.tableau?.stop(); document.querySelector('.tableau')?.remove();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';
@@ -195,4 +195,13 @@
   window.addEventListener('hashchange', render);
   document.addEventListener('click', e => { if (e.target.closest('[data-go="hall"]')) { e.preventDefault(); go('hall'); } });
   render();
+})();
+
+// le hangar s'installe comme une application et fonctionne hors ligne
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+(() => {
+  let invite = null; const b = document.getElementById('install-btn');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; if (b) b.hidden = false; });
+  if (b) b.onclick = async () => { if (!invite) return; invite.prompt(); const r = await invite.userChoice; invite = null; b.hidden = true; if (r.outcome === 'accepted') { H.journal?.earn('installe'); H.toast?.('📲 Hangar 51 installé comme une application !'); } };
+  addEventListener('appinstalled', () => { if (b) b.hidden = true; H.journal?.earn('installe'); });
 })();

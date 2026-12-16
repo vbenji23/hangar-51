@@ -41,6 +41,7 @@
     ['reparateur', '🔧', 'Réparateur', 'Réussir une réparation à l\'atelier réparation'],
     ['maitre-reparateur', '🏅', 'Maître réparateur', 'Réussir toutes les réparations sans aucune erreur'],
     ['atelier-rentable', '💶', 'Atelier rentable', 'Encaisser 500 € à l\'atelier réparation'],
+    ['installe', '📲', 'Toujours sur moi', 'Installer le hangar comme une application'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],

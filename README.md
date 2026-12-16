@@ -144,6 +144,11 @@ Le démontage et le remontage suivent les règles d'atelier : arrêt complet, br
 - **Visite guidée** : huit étapes qui présentent le hangar, l'extérieur, le haut-parleur, les ailes, le QG, le quai, les annexes, le sous-sol et Atlas. Elle se lance seule à la première visite, puis avec le bouton « Visite guidée » du hall. Les flèches du clavier et Échap fonctionnent aussi.
 - **Plan du hall** : une mini-carte des zones, sur le côté de l'écran (ou en bas sur mobile), pour sauter d'une zone à l'autre. Elle affiche aussi le nombre de colis en attente et les pannes du sous-sol.
 
+## Application installable et tableau d'affichage
+
+- **Installable et hors ligne** : le hangar est une application web installable (manifeste et service worker). Le bouton « 📲 Installer » apparaît en haut quand le navigateur le permet (Chrome, Edge, Android). Une fois visité, il fonctionne même sans connexion. La météo réelle, le Foyer et Ollama restent en direct. Après chaque changement de version, `python3 scripts/maj-sw.py` met à jour la liste des fichiers en cache.
+- **Tableau d'affichage** : sous le haut-parleur, un tableau à palettes comme dans les gares affiche en direct la prochaine livraison, l'état du sous-sol, la météo, les quêtes et le grade, la caisse de l'atelier et le moment de la journée. Les lettres tournent quand une info change, et un clic sur une ligne mène à la zone.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :
