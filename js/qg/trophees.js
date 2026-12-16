@@ -45,7 +45,11 @@
           <div class="card"><h3>Sons et haut-parleur</h3><p>Sons d'ambiance générés dans le navigateur (ventilation, bips des serveurs, pluie, alarme), et annonces du haut-parleur dans le hall.</p>
             <div class="row"><span class="hint" style="margin:0">Sons</span><div class="seg" id="rg-son"><button data-v="on" class="${H.ambiance.sound.wanted() ? 'on' : ''}">🔊 Activés</button><button data-v="off" class="${H.ambiance.sound.wanted() ? '' : 'on'}">🔈 Coupés</button></div></div>
             <div class="row"><label style="flex:1">Volume <input id="rg-vol" type="range" min="0" max="1" step="0.05" value="${(() => { try { return localStorage.getItem('h51-volume') || .6; } catch { return .6; } })()}"></label><button class="btn" id="rg-test">Tester</button></div>
-            <div class="row"><span class="hint" style="margin:0">Annonces</span><div class="seg" id="rg-pa"><button data-v="on" class="${H.ambiance.annonces.on() ? 'on' : ''}">📢 Activées</button><button data-v="off" class="${H.ambiance.annonces.on() ? '' : 'on'}">Silence</button></div></div></div></div>`;
+            <div class="row"><span class="hint" style="margin:0">Annonces</span><div class="seg" id="rg-pa"><button data-v="on" class="${H.ambiance.annonces.on() ? 'on' : ''}">📢 Activées</button><button data-v="off" class="${H.ambiance.annonces.on() ? '' : 'on'}">Silence</button></div></div></div></div>
+        <div class="card" style="margin-top:14px"><h3>🌦️ Météo réelle</h3><p>Le ciel, la pluie, la neige, l'aube et le crépuscule du hangar suivent la vraie météo et les vrais horaires du soleil d'une ville (données Open-Meteo). Sans connexion, le hangar reprend sa météo simulée.</p>
+          <div class="row"><div class="seg" id="rg-mr"><button data-v="on" class="${H.meteoReelle.actif() ? 'on' : ''}">Météo réelle</button><button data-v="off" class="${H.meteoReelle.actif() ? '' : 'on'}">Météo simulée</button></div><span class="tag" id="rg-mr-ville">📍 ${H.esc(H.meteoReelle.ville().nom)}</span></div>
+          <p id="rg-mr-info" class="hint"></p>
+          <div class="row"><input id="rg-mr-q" placeholder="Chercher une ville (ex. Lyon, Marseille, Bruxelles)" style="flex:1;min-width:180px"><button class="btn" id="rg-mr-go">Chercher</button></div><div id="rg-mr-res" class="mr-res"></div></div>`;
       const json = () => JSON.stringify(exportAll(), null, 2);
       H.$('#rg-dl', v).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' })); a.download = `hangar51-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); H.journal.log('régie', 'Sauvegarde téléchargée'); };
       H.$('#rg-copy', v).onclick = e => { H.copy(json()); e.target.textContent = '✓ Copié'; };
@@ -56,6 +60,19 @@
       };
       H.$('#rg-f', v).onchange = async e => { const f = e.target.files[0]; if (f) restore(await f.text()); };
       H.$('#rg-go', v).onclick = () => restore(H.$('#rg-in', v).value);
+      const mrInfo = () => { const i = H.meteoReelle.infos(); H.$('#rg-mr-info', v).textContent = !H.meteoReelle.actif() ? 'Météo simulée : elle change chaque jour au hasard.' : i ? `${i.libelle}, ${i.temp} °C, vent ${i.vent} km/h · lever du soleil ${i.lever}, coucher ${i.coucher}` : 'Chargement de la météo…'; };
+      mrInfo(); H.meteoReelle.charger().then(mrInfo);
+      H.$('#rg-mr', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.meteoReelle.activer(t.dataset.v === 'on'); H.$$('#rg-mr button', v).forEach(x => x.classList.toggle('on', x === t)); mrInfo(); H.meteoReelle.charger(true).then(mrInfo); };
+      const mrGo = async () => {
+        const q = H.$('#rg-mr-q', v).value.trim(), box = H.$('#rg-mr-res', v); if (!q) return;
+        box.textContent = 'Recherche…';
+        try {
+          const l = await H.meteoReelle.chercher(q); box.innerHTML = '';
+          if (!l.length) { box.textContent = 'Aucune ville trouvée.'; return; }
+          l.forEach(x => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = `${x.nom}${x.region ? ', ' + x.region : ''} (${x.pays})`; b.onclick = () => { H.meteoReelle.choisir(x); H.$('#rg-mr-ville', v).textContent = '📍 ' + x.nom; box.innerHTML = ''; H.$('#rg-mr-info', v).textContent = 'Chargement de la météo…'; setTimeout(() => H.meteoReelle.charger().then(mrInfo), 400); H.journal?.log('régie', 'Météo réelle : ' + x.nom); }; box.appendChild(b); });
+        } catch { box.textContent = 'Recherche impossible (pas de connexion ?).'; }
+      };
+      H.$('#rg-mr-go', v).onclick = mrGo; H.$('#rg-mr-q', v).onkeydown = e => { if (e.key === 'Enter') mrGo(); };
       H.$('#rg-theme', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.theme.set(t.dataset.t); H.$$('#rg-theme button', v).forEach(x => x.classList.toggle('on', x === t)); };
       H.$('#rg-vie', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.life.set(t.dataset.v === 'on'); H.$$('#rg-vie button', v).forEach(x => x.classList.toggle('on', x === t)); };
       const seg = (id, fn) => H.$(id, v).onclick = e => { const t = e.target.closest('button'); if (!t) return; fn(t.dataset.v === 'on'); H.$$(id + ' button', v).forEach(x => x.classList.toggle('on', x === t)); };

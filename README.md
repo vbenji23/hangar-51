@@ -123,6 +123,12 @@ Toutes les deux heures, une panne se déclare dans l'un des trois lieux. Le haut
 
 Le haut-parleur est relié à l'horloge du hangar et affiche en permanence le moment de la journée et l'heure : Matin (6h-11h), Pleine journée (11h-14h), Après-midi (14h-18h), Soir (18h-22h) ou Nuit (22h-6h). À chaque changement de moment, il fait une annonce (« Il est 14 heures. Bon après-midi : le hangar passe en mode après-midi… »), puis il sonne à chaque heure pile. Ses messages changent selon le moment de la journée.
 
+## Météo réelle, visite guidée et plan
+
+- **Météo réelle** : le ciel, la pluie, la neige, l'aube et le crépuscule suivent la vraie météo et les vrais horaires du soleil d'une ville. Ces données viennent d'[Open-Meteo](https://open-meteo.com), un service gratuit et sans clé. La ville par défaut est Paris, et on peut la changer dans la Régie. Sans connexion, le hangar reprend sa météo simulée.
+- **Visite guidée** : huit étapes qui présentent le hangar, l'extérieur, le haut-parleur, les ailes, le QG, le quai, les annexes, le sous-sol et Atlas. Elle se lance seule à la première visite, puis avec le bouton « Visite guidée » du hall. Les flèches du clavier et Échap fonctionnent aussi.
+- **Plan du hall** : une mini-carte des zones, sur le côté de l'écran (ou en bas sur mobile), pour sauter d'une zone à l'autre. Elle affiche aussi le nombre de colis en attente et les pannes du sous-sol.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

@@ -19,7 +19,7 @@
     const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
       <p>${LAYOUT.length} salles réparties en cinq ailes, chacune un atelier d'outils de cybersécurité qui tournent dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
-      <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button></div></div>
+      <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button><button class="btn" id="hall-visite">🧭 Visite guidée</button></div></div>
       ${H.facade()}
       <div class="hangar">
         <div class="ceiling" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
@@ -44,10 +44,11 @@
     H.$$('[data-room]', v).forEach(t => t.onclick = () => go(t.dataset.room));
     H.$$('[data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
     H.$$('.quai-zone [data-view], .annexes [data-view], .soussol [data-view]', v).forEach(t => t.onclick = () => go(t.dataset.view));
+    H.$('#hall-visite', v).onclick = () => H.visite.demarrer();
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
-    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); });
+    requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); H.visite?.hall(H.$('.hangar', v)); });
     if (H.foyer && H.config?.foyerUrl) H.foyer.fetchMessages().then(r => {
       const el = H.$('#hall-foyer', v); if (!el || !el.isConnected) return;
       const nouv = Math.max(0, r.messages.length - H.foyer.vu()), der = r.messages[r.messages.length - 1];
@@ -62,7 +63,7 @@
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
     const [id, tab] = raw.split(/-(.+)/);
-    H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop();
+    H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop(); H.visite?.stop();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
     H.current = room || view ? id : 'hall'; H.lastResult = '';

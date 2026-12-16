@@ -37,6 +37,7 @@
     ['vigilant', '🛡️', 'Vigilant', 'Repérer 3 colis piégés'],
     ['logisticien', '🚚', 'Logisticien', 'Distribuer des colis lors de 5 livraisons différentes'],
     ['sociable', '💬', 'Sociable', 'Laisser un message au Foyer'],
+    ['guide', '🧭', 'Nouvelle recrue', 'Suivre la visite guidée du hangar jusqu\'au bout'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],

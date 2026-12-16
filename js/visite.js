@@ -1,0 +1,78 @@
+// Visite guidée du hall et mini-carte des zones
+(() => {
+  const KEY = 'h51-visite';
+  const ETAPES = [
+    ['.facade', '🛬 Bienvenue au Hangar 51', 'Voici l\'extérieur : la piste, la tour de contrôle et le parking. Le ciel suit l\'heure et la météo. Clique sur la tour, la porte, le garde ou la station météo pour voir ce qui se passe.'],
+    ['.pa', '📢 Le haut-parleur', 'Il est relié à l\'horloge : il annonce les heures, les livraisons, les pannes et les alertes. À droite, il affiche le moment de la journée.'],
+    ['.wing-nord', '🧪 Les ailes du hangar', 'Le hangar compte 24 salles, réparties en ailes. Chacune est une vraie boîte à outils : crypto, forensic, réseau, web, OSINT, SOC… Clique sur une salle pour l\'ouvrir.'],
+    ['.qg', '🎖️ Le Quartier général', 'Ton journal de bord, les missions, les quêtes de la semaine, tes trophées, ton badge d\'employé et la Régie pour les réglages. Le bureau du directeur s\'ouvre au grade Expert.'],
+    ['.quai-zone', '📦 Le quai de chargement', 'Toutes les 30 minutes, un camion livre un colis par salle. Ouvre-les et livre-les, mais signale au SOC les colis piégés ! Le Foyer, juste à côté, est le mur de messages de tous les visiteurs.'],
+    ['.annexes', '☕ Les annexes', 'Le toit et son héliport, le garage des véhicules, la cafétéria et sa borne d\'arcade, et l\'atelier où tu assembles des montages électroniques.'],
+    ['.soussol', '⚡ Le sous-sol', 'Data center, groupe électrogène et archives. Toutes les deux heures, une panne s\'y déclare : à toi de la réparer.'],
+    ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
+  ];
+  let i = 0, ov = null;
+  function fermer(fini) {
+    ov?.remove(); ov = null; removeEventListener('resize', placer); removeEventListener('scroll', placer, true); document.removeEventListener('keydown', clavier);
+    try { localStorage.setItem(KEY, fini ? 'finie' : 'vue'); } catch {}
+    if (fini) { H.journal?.earn('guide'); H.journal?.log('visite', 'Visite guidée du hangar terminée'); }
+  }
+  function clavier(e) { if (e.key === 'Escape') fermer(false); if (e.key === 'ArrowRight') suivant(1); if (e.key === 'ArrowLeft') suivant(-1); }
+  function cible() { return document.querySelector(ETAPES[i][0]); }
+  function placer() {
+    if (!ov) return; const el = cible(); if (!el) return;
+    const r = el.getBoundingClientRect(), pad = 8, spot = ov.querySelector('.vg-spot'), bulle = ov.querySelector('.vg-bulle');
+    Object.assign(spot.style, { top: r.top - pad + 'px', left: r.left - pad + 'px', width: r.width + pad * 2 + 'px', height: Math.min(r.height, innerHeight * .7) + pad * 2 + 'px' });
+    const bw = Math.min(380, innerWidth - 24), bas = r.top + Math.min(r.height, innerHeight * .7) + pad * 2 + 12;
+    let top = bas + 190 < innerHeight ? bas : Math.max(12, r.top - 200);
+    if (top < 12 || top + 180 > innerHeight) top = innerHeight - 200;
+    Object.assign(bulle.style, { width: bw + 'px', left: Math.max(12, Math.min(innerWidth - bw - 12, r.left)) + 'px', top: top + 'px' });
+  }
+  function montrer() {
+    const [, titre, texte] = ETAPES[i], el = cible();
+    if (!el) return suivant(1);
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    const b = ov.querySelector('.vg-bulle');
+    b.querySelector('.vg-n').textContent = `${i + 1} / ${ETAPES.length}`; b.querySelector('h3').textContent = titre; b.querySelector('p').textContent = texte;
+    b.querySelector('[data-vg="prec"]').disabled = i === 0; b.querySelector('[data-vg="suiv"]').textContent = i === ETAPES.length - 1 ? 'Terminer ✓' : 'Suivant →';
+    placer(); setTimeout(placer, 450); setTimeout(placer, 900);
+    b.querySelector('[data-vg="suiv"]').focus({ preventScroll: true });
+  }
+  function suivant(d) { i += d; if (i >= ETAPES.length) return fermer(true); if (i < 0) i = 0; montrer(); }
+  function demarrer() {
+    if (H.current !== 'hall') { location.hash = ''; setTimeout(demarrer, 600); return; }
+    if (ov) return; i = 0;
+    ov = document.createElement('div'); ov.className = 'vg'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Visite guidée du hangar');
+    ov.innerHTML = '<div class="vg-spot"></div><div class="vg-bulle"><span class="vg-n"></span><h3></h3><p></p><div class="row"><button class="btn" data-vg="fin">Passer</button><span style="flex:1"></span><button class="btn" data-vg="prec">← Précédent</button><button class="btn primary" data-vg="suiv">Suivant →</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-vg="fin"]').onclick = () => fermer(false);
+    ov.querySelector('[data-vg="prec"]').onclick = () => suivant(-1);
+    ov.querySelector('[data-vg="suiv"]').onclick = () => suivant(1);
+    addEventListener('resize', placer); addEventListener('scroll', placer, true); document.addEventListener('keydown', clavier);
+    montrer();
+  }
+
+  /* ---------- mini-carte des zones du hall ---------- */
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol']];
+  let obs = null;
+  function carte(host) {
+    document.querySelector('.minicarte')?.remove(); obs?.disconnect();
+    if (!host) return;
+    const nav = document.createElement('nav'); nav.className = 'minicarte'; nav.setAttribute('aria-label', 'Plan du hall');
+    nav.innerHTML = ZONES.map(([sel, ic, nom]) => { const extra = sel === '.quai-zone' && H.quai?.waiting() ? `<i>${H.quai.waiting()}</i>` : sel === '.soussol' && H.soussol?.active() ? '<i class="alerte">!</i>' : ''; return `<button data-z="${sel}" title="${nom}"><span>${ic}</span><small>${nom}</small>${extra}</button>`; }).join('') + '<button data-z="visite" title="Visite guidée"><span>🧭</span><small>Visite</small></button>';
+    document.body.appendChild(nav);
+    nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.z === 'visite') return demarrer(); document.querySelector(b.dataset.z)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const sel = ZONES.find(([s]) => en.target.matches(s))?.[0]; nav.querySelectorAll('button').forEach(b => b.classList.toggle('ici', b.dataset.z === sel)); } }), { rootMargin: '-45% 0px -50% 0px' });
+    ZONES.forEach(([s]) => { const el = document.querySelector(s); if (el) obs.observe(el); });
+  }
+
+  // la visite ne s'arrête que si l'on quitte le hall (un simple rafraîchissement du hall la laisse ouverte)
+  addEventListener('hashchange', () => { if (ov && location.hash.replace('#', '')) fermer(false); });
+
+  H.visite = {
+    demarrer, carte,
+    // appelé à chaque affichage du hall : mini-carte, et visite automatique la toute première fois
+    hall(host) { carte(host); let vu = null; try { vu = localStorage.getItem(KEY); } catch {} if (!vu && !navigator.webdriver) setTimeout(() => H.current === 'hall' && demarrer(), 2500); },
+    stop() { carte(null); },
+  };
+})();

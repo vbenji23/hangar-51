@@ -6,6 +6,7 @@
     const pref = H.theme?.pref() || 'auto';
     if (pref === 'jour') return 'jour';
     if (pref === 'nuit') return 'nuit';
+    const reel = H.meteoReelle?.phase(); if (reel) return reel;
     const h = new Date().getHours() + new Date().getMinutes() / 60;
     return h >= 6.5 && h < 8.5 ? 'aube' : h >= 8.5 && h < 17.5 ? 'jour' : h >= 17.5 && h < 20 ? 'crepuscule' : 'nuit';
   }
@@ -23,6 +24,7 @@
   let forced = null;
   function meteo() {
     if (forced) return forced;
+    const reel = H.meteoReelle?.ambiance(); if (reel) return reel;
     const d = new Date(), seed = [...d.toISOString().slice(0, 10)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     const winter = [11, 0, 1].includes(d.getMonth());
     const pool = winter ? ['degage', 'nuageux', 'nuageux', 'pluie', 'brouillard', 'neige', 'neige'] : ['degage', 'degage', 'degage', 'nuageux', 'nuageux', 'pluie', 'brouillard'];
@@ -149,7 +151,7 @@
     ${w === 'brouillard' ? '<rect class="fog" x="-100" y="120" width="1400" height="180" fill="url(#ex-fog)"/>' : ''}
     ${dark && w === 'pluie' ? '<rect class="ex-dim" width="1200" height="300" fill="#0b1220" opacity=".18"/>' : ''}
 
-    <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${LABEL[ph]} · ${METEO_LABEL[w]}</text></g>
+    <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${(() => { const i = H.meteoReelle?.infos(); return i && !forced ? `${H.esc(i.ville)} · ${i.temp} °C · ${i.libelle} · ${LABEL[ph]}` : `${LABEL[ph]} · ${METEO_LABEL[w]}`; })()}</text></g>
   </svg>`;
   };
 
