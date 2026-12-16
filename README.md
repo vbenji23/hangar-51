@@ -179,6 +179,12 @@ Il faut trouver le badge cloné, la position de l'intrus et la bonne première r
 - **Carte postale** : le bouton « 📸 Carte postale » du hall enregistre une image du hangar tel qu'il est à cet instant (heure, météo, décorations), avec la date.
 - **Nouvelles décorations** : guirlandes lumineuses et robot aspirateur.
 
+## Événements, coupure de courant et code secret
+
+- **Événements surprises** : de temps en temps, une situation tirée de la vie réelle s'affiche dans le hall, et il faut choisir la bonne réaction. Il y a 12 situations : talonnage à une porte badgée, faux support Microsoft, arnaque au président, faux QR code, poste resté ouvert, mot de passe sur un post-it, pièce jointe `.pdf.exe`, faux Wi-Fi, collègue qui demande ton mot de passe, fatigue MFA, fausse mise à jour, clé USB « Salaires ». Chaque bonne réaction rapporte 15 € et chaque choix est expliqué.
+- **Coupure de courant** : quand le groupe électrogène du sous-sol tombe en panne, le hall plonge dans le noir. Seuls l'éclairage de secours, les panneaux de sortie et le sous-sol restent visibles, et on avance avec une lampe torche qui suit la souris (ou le doigt).
+- **Code secret** : il y en a un. Indice : c'est un très vieux code de jeu vidéo.
+
 ## Atlas, l'assistant IA
 
 Trois moteurs, à choisir avec le bouton ⚙ du panneau Atlas :

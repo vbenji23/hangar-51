@@ -17,6 +17,7 @@
       ['🎯 Quêtes accomplies (15 €)', Object.keys(q.faites || {}).length * 15],
       ['🎄 Calendrier et cadeaux du jour', H.surprises?.bonus() || 0],
       ['🕹️ Records d\'arcade (1 € le point)', H.surprises?.arcade() || 0],
+      ['⚡ Bonnes réactions aux événements (15 €)', H.evenements?.bonus() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     return { lignes: l, total: l.reduce((a, [, v]) => a + v, 0) };

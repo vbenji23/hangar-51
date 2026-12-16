@@ -52,6 +52,10 @@
     ['avent-complet', '🎄', 'Avent complet', 'Ouvrir les 24 cases du calendrier de l\'Avent'],
     ['firewall', '🧱', 'Mur de feu', 'Marquer 20 points à la borne Pare-feu'],
     ['photographe', '📸', 'Photographe', 'Envoyer une carte postale du hangar'],
+    ['reflexe', '⚡', 'Bons réflexes', 'Bien réagir à un événement surprise du hangar'],
+    ['vigilance-totale', '🧠', 'Vigilance totale', 'Vivre tous les événements surprises du hangar'],
+    ['lampe-torche', '🔦', 'Dans le noir', 'Traverser le hall pendant une coupure de courant'],
+    ['neo', '🟩', 'Neo', 'Trouver le code secret du hangar'],
     ['bricoleur', '🪛', 'Bricoleur', 'Réussir un montage à l\'atelier'],
     ['maker', '🖨️', 'Maker', 'Réussir les trois montages de l\'atelier'],
     ['vip', '🚪', 'Accès direction', 'Entrer dans le bureau du directeur'],
@@ -142,7 +146,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡' };
 
   function markdown() {
     const d = J.data;

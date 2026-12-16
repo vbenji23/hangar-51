@@ -864,3 +864,18 @@ html.deco-robot .robot-asp{display:block}
 @keyframes robot{0%{left:30px}45%{left:calc(100% - 70px)}50%{left:calc(100% - 70px);transform:rotate(180deg)}95%{left:30px;transform:rotate(180deg)}100%{left:30px;transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.cal-btn,.case.aujourdhui,.gros-cadeau,.robot-asp,html.deco-guirlandes .hangar > .wing::after{animation:none}}
 @media (max-width:440px){.top-actions{gap:4px}.top-actions .btn{padding-left:8px;padding-right:8px}}
+
+/* v30 : événements, coupure de courant, code secret */
+.ev-voile{position:fixed;inset:0;z-index:250;background:#000a;display:grid;place-items:center;padding:16px;animation:rpbulle .25s ease}
+.ev-carte{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:2px solid #f2c230;border-radius:12px;padding:18px 20px;box-shadow:0 30px 60px #000a}
+.ev-tag{font:700 11px var(--mono);letter-spacing:.16em;color:#f2c230}
+.ev-e{font-size:44px;margin:6px 0}.ev-carte h2{margin:0 0 6px}.ev-sit{margin:0 0 12px}
+.ev-choix{display:grid;gap:8px}.rp-c.bon{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--panel2))}
+.ev-res{margin:10px 0}
+.coupure-voile{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 210px at var(--mx,50%) var(--my,300px),transparent 0,transparent 30%,#000000d9 75%,#000000f0 100%)}
+.coupure-msg{position:sticky;top:70px;margin:8px auto 0;width:max-content;max-width:92%;background:#15181c;border:1px solid #eb5757;color:#ff8f8f;font:700 11px var(--mono);letter-spacing:.08em;padding:6px 10px;border-radius:4px;text-align:center;animation:twk 1.6s steps(2) infinite}
+html.coupure .sortie{z-index:7;box-shadow:0 0 24px #2ecc71}
+html.coupure .soussol{z-index:7}
+html.coupure .tableau{filter:brightness(.35)}
+.matrix{position:fixed;inset:0;z-index:300;cursor:pointer;transition:opacity .8s}.matrix.fin{opacity:0}
+@media (prefers-reduced-motion:reduce){.coupure-msg{animation:none}}
