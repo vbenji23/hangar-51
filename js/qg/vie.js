@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v47', 'Progression avancée', 'Défis quotidiens et hebdomadaires, passe de saison, arbre technologique, certifications, collection de logiciels, Hall of Fame, records, grades secrets et mode expert.'],
     ['v46', 'Vie quotidienne', 'Agenda, messagerie interne, journal météo, tableau des annonces, salle de détente, photomaton, atelier de personnalisation, livre d\'or, centre de courrier et chronique du hangar.'],
     ['v45', 'Installations spéciales et Atlas Intelligence', 'Commandement naval, station satellite, coffre-fort, robotique, renseignement, secours ; Atlas Radar, Predict, Translator, Voice Control, Memory Core, Laboratory, Agents et Autopilot.'],
     ['v44', 'Saisons, H51 OS et réseau', 'Le hangar suit les saisons, possède son système d\'exploitation et son propre réseau avec VLAN et pare-feu.'],

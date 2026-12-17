@@ -187,6 +187,18 @@
     ['livre-or', '📖', 'Signataire', 'Signer le livre d\'or'],
     ['facteur-h51', '📬', 'Bon destinataire', 'Recevoir une récompense au centre de courrier'],
     ['lecteur-gazette', '📰', 'Lecteur de la gazette', 'Lire la chronique du hangar'],
+    ['defi-du-jour', '🎯', 'Défi relevé', 'Réussir un défi quotidien'],
+    ['operation-hebdo', '🗓️', 'Opération accomplie', 'Terminer une opération hebdomadaire'],
+    ['passe-10', '🎟️', 'Abonné', 'Atteindre le palier 10 du passe de saison'],
+    ['passe-complet', '🎫', 'Passe complet', 'Atteindre le palier 30 du passe de saison'],
+    ['chercheur', '🔬', 'Chercheur', 'Débloquer une technologie'],
+    ['certifie', '🎓', 'Certifié', 'Obtenir une certification de compétence'],
+    ['grand-certifie', '👨‍🎓', 'Grand certifié', 'Obtenir les 9 certifications'],
+    ['collection-vue', '💾', 'Collectionneur en herbe', 'Ouvrir la collection de logiciels'],
+    ['hall-of-fame', '🏛️', 'Au panthéon', 'Visiter le Hall of Fame'],
+    ['recordman', '📈', 'Recordman', 'Battre un de ses records'],
+    ['grade-secret', '🗝️', 'Initié', 'Obtenir un grade secret'],
+    ['expert', '🎯', 'Expert', 'Réussir un scénario du mode expert sans faute'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -305,7 +317,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
