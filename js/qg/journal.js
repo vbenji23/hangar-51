@@ -206,6 +206,17 @@
     ['voyageur', '🌀', 'Voyageur', 'Franchir un portail du multivers'],
     ['univers-stabilise', '🪐', 'Univers stabilisé', 'Traiter tous les incidents d\'un univers avec une santé d\'au moins 70'],
     ['gardien-multivers', '♾️', 'Gardien du multivers', 'Traiter tous les incidents des six univers'],
+    ['consignateur', '🔒', 'Consignateur', 'Consigner un transformateur dans les règles'],
+    ['bascule', '🔀', 'Aiguilleur', 'Basculer la sous-station sur l\'arrivée de secours après un défaut'],
+    ['maitre-des-eaux', '💧', 'Maître des eaux', 'Valider une ronde avec une eau dans toutes les plages'],
+    ['automate-protege', '🔐', 'Automate protégé', 'Fermer l\'accès distant permanent de l\'automate de dosage'],
+    ['air-pur', '🌬️', 'Air pur', 'Garder toutes les zones sous 1 000 ppm de CO₂'],
+    ['essai-groupe', '⚙️', 'Essai en charge', 'Réussir l\'essai mensuel du groupe électrogène'],
+    ['recuperateur', '♻️', 'Récupérateur', 'Démonter un appareil proprement au centre de récupération'],
+    ['ronde-tunnel', '🔦', 'Rondier', 'Trouver les quatre anomalies du tunnel technique'],
+    ['pompier', '🧯', 'Pompier du hangar', 'Tester la détection incendie des cinq zones'],
+    ['classes-feu', '🔥', 'Bon extincteur', 'Associer chaque classe de feu au bon moyen d\'extinction'],
+    ['ascensoriste', '🛗', 'Ascensoriste', 'Dégager une personne bloquée selon la procédure'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -324,7 +335,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
