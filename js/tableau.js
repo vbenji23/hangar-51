@@ -16,6 +16,7 @@
     { const d = new Date(); if (d.getMonth() === 11 && d.getDate() >= 25) L.push(['🥂', 'NOUVEL AN', `J-${32 - d.getDate()} AVANT ${d.getFullYear() + 1}`, 'BIENTOT', 'jaune', '#']); }
     if (H.serre) { const p = H.serre.pretes(), so = H.serre.soif(); L.push(['🌱', 'SERRE', p ? `${p} RECOLTE(S) PRETE(S)` : so ? `${so} PLANTE(S) ASSOIFFEE(S)` : 'TOUT POUSSE BIEN', p ? 'A RECOLTER' : so ? 'A ARROSER' : 'OK', p ? 'vert' : so ? 'jaune' : 'vert', '#serre']); }
     if (H.pneumatique) { const n = H.pneumatique.dispo(); L.push(['📜', 'TUBE', n ? `${n} CAPSULE(S) A DECODER` : 'TOUTES DECODEES', n ? 'NOUVEAU' : 'OK', n ? 'jaune' : 'vert', '#pneumatique']); }
+    if (H.quiz) { const r = H.quiz.restantes(); L.push(['🧠', 'QUIZ', r ? `${r} QUESTION(S) DU JOUR` : 'TERMINE POUR AUJOURD HUI', `SERIE ${H.quiz.serie()} J`, r ? 'jaune' : 'vert', '#quiz']); }
     if (H.boutique) { const p = H.boutique.promo(), sans = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); L.push(['🛍️', 'BOUTIQUE', `PROMO -30% : ${sans(p[2])}`, `SOLDE ${H.boutique.solde()}€`, 'jaune', '#boutique']); }
     const n = H.nuit?.actif() ? 'VEILLE DE NUIT' : 'HANGAR OUVERT'; L.push(['🕐', 'HANGAR', n, H.ambiance?.periode ? H.ambiance.periode().nom : '', 'bleu', '#']);
     return L;

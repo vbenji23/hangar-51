@@ -57,6 +57,12 @@
     ['lampe-torche', '🔦', 'Dans le noir', 'Traverser le hall pendant une coupure de courant'],
     ['neo', '🟩', 'Neo', 'Trouver le code secret du hangar'],
     ['bonne-annee', '🥂', 'Bonne année !', 'Être dans le hangar à minuit le jour de l\'an'],
+    ['quiz', '🧠', 'Candidat', 'Répondre à une question de la borne quiz'],
+    ['quiz-parfait', '🏆', 'Sans faute', 'Faire 5/5 à la borne quiz en une journée'],
+    ['assidu', '🔥', 'Assidu', 'Finir le quiz trois jours d\'affilée'],
+    ['cableur', '🔌', 'Câbleur', 'Câbler un niveau de la baie de brassage'],
+    ['vlan-master', '🧩', 'Maître des VLAN', 'Câbler les quatre niveaux de la baie de brassage'],
+    ['attrape-drone', '🚁', 'Attrape-drone', 'Attraper un drone livreur au-dessus du hangar'],
     ['mystere', '🎲', 'Curieux', 'Ouvrir une caisse mystère à la boutique'],
     ['chanceux', '🛸', 'Main en or', 'Trouver une figurine légendaire dans une caisse mystère'],
     ['vitrine-pleine', '🏆', 'Vitrine pleine', 'Réunir les 12 figurines des caisses mystère'],
@@ -160,7 +166,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁' };
 
   function markdown() {
     const d = J.data;

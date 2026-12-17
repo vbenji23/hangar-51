@@ -71,6 +71,9 @@
       ['📜 Capsules du pneumatique (10 €)', H.pneumatique?.bonus() || 0],
       ['🧑‍🔧 Traversées des conduits (15 €)', H.conduits?.gains() || 0],
       ['🌱 Récoltes de la serre', H.serre?.gains() || 0],
+      ['🧠 Borne quiz (10 € la bonne réponse)', H.quiz?.gains() || 0],
+      ['🔌 Baie de brassage', H.brassage?.gains() || 0],
+      ['🚁 Drones attrapés (5 €)', H.drone?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });

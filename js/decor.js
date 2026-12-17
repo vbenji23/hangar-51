@@ -32,6 +32,8 @@
     trophees: s('<path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4v1.5a3 3 0 0 0 3 3M17 5.5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8 21h8M9 17h6v4H9z"/>'),
     classement: s('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'),
     serre: s('<path d="M3 20h18M5 20V10l7-6 7 6v10"/><path d="M12 20v-6M12 14c-3 0-4-2-4-4 2 0 4 1 4 4zM12 15c3 0 4-2 4-4-2 0-4 1-4 4z"/>'),
+    quiz: s('<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M9.5 8a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V13"/><circle cx="12" cy="15" r=".6" fill="currentColor"/><path d="M8 21h8M12 17v4"/>'),
+    brassage: s('<rect x="2.5" y="4" width="19" height="5" rx="1"/><rect x="2.5" y="15" width="19" height="5" rx="1"/><path d="M6 9c0 3 6 3 6 6M12 9c0 3-6 3-6 6M18 9v6"/>'),
     pneumatique: s('<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 9h8M8 15h8"/><circle cx="12" cy="12" r="1"/>'),
     conduits: s('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M6 9h12M6 12h12M6 15h12"/>'),
     calendrier: s('<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18v-3H3zM12 6v14"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0"/>'),

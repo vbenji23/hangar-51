@@ -257,3 +257,10 @@ Benjamin Vincenti — Guardia Cyber School
 - **Améliorations** qui rapportent : chariot élévateur, caisse enregistreuse pro, outillage, radar, tirelire à intérêts quotidiens.
 - **Caisses mystère** (25 €) : 12 figurines à collectionner (communes, rares, légendaires), doublons rachetés 10 €.
 - Historique des achats, filtre « ce que je peux m'offrir », ligne Boutique sur le tableau des départs, 5 nouveaux succès.
+
+### Nouveautés v34
+- **🧠 La borne quiz** (annexes) : 5 questions de cybersécurité par jour, les mêmes pour tous, 10 € par bonne réponse, série de jours d'affilée.
+- **🔌 La baie de brassage** (sous-sol) : relier le panneau de brassage au switch en respectant les VLAN. 4 niveaux, dont un sans plan et un avec un équipement non inventorié à ne pas brancher.
+- **🚁 Le drone livreur** : il traverse le ciel au-dessus du hangar ; clique dessus pour l'attraper (+5 €, 5 fois par jour).
+- 6 nouveaux succès, 2 nouvelles quêtes, lignes Quiz et Boutique sur le tableau des départs.
+

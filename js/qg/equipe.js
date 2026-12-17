@@ -34,6 +34,8 @@
     { id: 'missions', titre: n => `Trouver ${n} indice(s) de mission`, n: [1, 2, 3], val: () => compte('mission', /indice/) },
     { id: 'repa', titre: n => `Réussir ${n} réparation(s) à l'atelier réparation`, n: [1, 2, 3], val: () => compte('reparation') },
     { id: 'capsules', titre: n => `Décoder ${n} capsules du pneumatique`, n: [2, 4, 6], val: () => compte('pneumatique') },
+    { id: 'quiz', titre: n => `Répondre à ${n} questions de la borne quiz`, n: [3, 5, 10], val: () => compte('quiz') },
+    { id: 'brassage', titre: n => `Câbler ${n} niveau(x) de la baie de brassage`, n: [1, 2, 3], val: () => compte('brassage') },
     { id: 'atlas', titre: n => `Poser ${n} questions à Atlas`, n: [3, 5, 8], val: () => compte('atlas') },
   ];
   function quetes() {

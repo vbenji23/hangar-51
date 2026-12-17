@@ -985,3 +985,47 @@ html.deco-horloge .horloge-deco,html.deco-distributeur .distrib-deco{display:blo
 @media (prefers-reduced-motion:reduce){.bq-caisse,.bq-rayons,.bq-fig,.drapeau-tissu,.projo,.flocon{animation:none}}
 .bq-revele{color:var(--text,#1d1f22)}.bq-revele h2{text-shadow:0 1px 0 var(--panel)}
 .bq-filtre{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;white-space:nowrap}.bq-filtre input{width:auto!important;margin:0}
+
+/* v34 : borne quiz, baie de brassage, drone livreur */
+.qz-liste{display:grid;gap:12px;margin-top:14px}
+.qz-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.qz h3{margin:4px 0 10px}
+.qz-choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.qz-choix{grid-template-columns:1fr}}
+.qz-c{text-align:left;font:inherit;color:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg,transparent);cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform .12s,border-color .12s}
+.qz-c b{font-family:var(--mono);color:#56ccf2}
+.qz-c:hover:not(:disabled){border-color:#56ccf2;transform:translateY(-1px)}
+.qz-c:disabled{cursor:default;opacity:.6}
+.qz-c.bonne{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.qz-c.mauvaise{opacity:1;border-color:#eb5757;background:#eb575722}
+.qz.ok{border-color:var(--ok)}.qz.ko{border-color:#eb575788}
+.qz .rp-bulle{margin-top:10px}
+.qz-fin{margin-top:12px;border-color:#f2c230;text-align:center}
+.bb-niveaux{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.bb-haut{margin-bottom:12px}
+.bb-legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.bb-legende i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bb-baie{padding:8px;overflow-x:auto}
+.bb-svg{display:block;width:100%;min-width:640px;height:auto}
+.bb-prise,.bb-port{cursor:pointer}.bb-prise:focus,.bb-port:focus{outline:none}
+.bb-prise:hover rect:first-child,.bb-prise:focus rect:first-child{stroke:#f2c230}
+.bb-port:hover rect:first-child,.bb-port:focus rect:first-child{stroke-width:3.5}
+.bb-prise.sel rect:first-child{animation:bbsel .8s ease-in-out infinite alternate}@keyframes bbsel{to{stroke:#fff}}
+.bb-cable{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer;filter:drop-shadow(0 2px 2px #0008);transition:stroke-width .1s}
+.bb-cable:hover{stroke-width:8}
+.bb-cable.faux{stroke-dasharray:10 6;animation:bbfaux .5s linear infinite}@keyframes bbfaux{to{stroke-dashoffset:-16}}
+.bb-cable.juste{filter:drop-shadow(0 0 5px currentColor)}
+.bb-led{animation:twk .7s steps(2) infinite}
+.bb-prise.faux rect:first-child{stroke:#eb5757}
+.rp-bulle ul{margin:6px 0 0;padding-left:18px}
+.drone-vol{animation-duration:var(--dur);animation-timing-function:linear;animation-fill-mode:forwards}
+.drone-vol.attrapable{cursor:pointer}
+.drone-corps{animation:drone-b 1.6s ease-in-out infinite alternate}
+.helice{animation:helice .12s linear infinite;transform-box:fill-box;transform-origin:center}
+.drone-led{animation:twk .6s steps(2) infinite}
+.drone-vol.attrape .drone-corps{animation:drone-up .7s ease-in forwards}
+@keyframes drone-d{from{transform:translate(-60px,var(--y))}to{transform:translate(1260px,var(--y))}}
+@keyframes drone-g{from{transform:translate(1260px,var(--y)) scaleX(-1)}to{transform:translate(-60px,var(--y)) scaleX(-1)}}
+@keyframes drone-b{to{transform:translateY(7px)}}
+@keyframes helice{to{transform:scaleX(.25)}}
+@keyframes drone-up{to{transform:translateY(-120px) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.drone-corps,.helice,.bb-cable.faux,.bb-led,.bb-prise.sel rect:first-child{animation:none}}
