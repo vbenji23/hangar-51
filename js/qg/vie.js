@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v50', 'Sciences et sécurité', 'Dix installations scientifiques (quantique, calcul, nano, microscopie, climat, robotique médicale, matériaux, ADN, énergie, observatoire) et dix installations de sécurité.'],
     ['v49', 'Bâtiments techniques', 'Sous-station, traitement des eaux, ventilation, centrale de secours, centre de récupération, tunnel technique, anti-incendie et station des ascenseurs.'],
     ['v48', 'Le hangar vivant', 'Le monde connecté, l\'écosystème autonome et le multivers cyber : six univers de simulation.'],
     ['v47', 'Progression avancée', 'Défis quotidiens et hebdomadaires, passe de saison, arbre technologique, certifications, collection de logiciels, Hall of Fame, records, grades secrets et mode expert.'],

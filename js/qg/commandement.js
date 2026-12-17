@@ -17,6 +17,8 @@
     ['progression', '🏆 Progression', 'Surface', '#9b6bff', ['defis', 'passe-saison', 'arbre-techno', 'certifications', 'collection-logiciels', 'hall-of-fame', 'records', 'grades-secrets', 'mode-expert']],
     ['vivant', '🌐 Hangar vivant', 'Surface', '#00d4c8', ['monde-connecte', 'ecosysteme', 'multivers']],
     ['techniques', '🏭 Bâtiments techniques', 'Surface', '#e8a33d', ['sous-station', 'traitement-eaux', 'ventilation', 'centrale-secours', 'recup-composants', 'tunnel', 'anti-incendie', 'machinerie-ascenseurs']],
+    ['sciences', '🔬 Installations scientifiques', 'Surface', '#9b7bf0', ['quantique', 'calcul-scientifique', 'nanotech', 'microscopie', 'climat', 'robotique-medicale', 'materiaux', 'biotech', 'energie-labo', 'observatoire']],
+    ['secu', '🛡️ Installations de sécurité', 'Surface', '#e0565b', ['biometrie', 'badges-centre', 'perimetre', 'nac', 'poste-visiteurs', 'centrale-alarmes', 'incidents-physiques', 'confinement', 'verif-equipements', 'protection-donnees']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

@@ -217,6 +217,31 @@
     ['pompier', '🧯', 'Pompier du hangar', 'Tester la détection incendie des cinq zones'],
     ['classes-feu', '🔥', 'Bon extincteur', 'Associer chaque classe de feu au bon moyen d\'extinction'],
     ['ascensoriste', '🛗', 'Ascensoriste', 'Dégager une personne bloquée selon la procédure'],
+    ['qubit', '⚛️', 'Qubitologue', 'Réussir les quatre défis du simulateur de qubit'],
+    ['bb84', '🔑', 'Gardien quantique', 'Détecter trois fois correctement un espion dans le protocole BB84'],
+    ['ordonnanceur', '🗂️', 'Ordonnanceur', 'Répartir les tâches du supercalculateur en 10 h'],
+    ['lithographe', '💡', 'Lithographe', 'Graver le motif du jour sans défaut'],
+    ['implant', '🔬', 'Chasseur d’implants', 'Repérer un implant matériel au microscope'],
+    ['pue', '🌍', 'Data center sobre', 'Faire passer le PUE sous 1,25'],
+    ['bras-precis', '🦾', 'Main sûre', 'Suivre la trajectoire avec précision malgré au moins 100 ms de latence'],
+    ['canal-signe', '🛡️', 'Canal signé', 'Rejeter toutes les commandes malveillantes du bras'],
+    ['metallurgiste', '🧱', 'Métallurgiste', 'Identifier les six échantillons du jour'],
+    ['adn', '🧬', 'Lecteur d’ADN', 'Décoder un message stocké dans l’ADN'],
+    ['micro-reseau', '🔋', 'Micro-réseau', '60 % d’autonomie énergétique dans le budget'],
+    ['astronome', '🔭', 'Astronome', 'Reconnaître les quatre constellations'],
+    ['eer', '🖐️', 'Réglage biométrique', 'Trouver le point d’égal taux d’erreur'],
+    ['vie-privee-bio', '🔏', 'Biométrie responsable', 'Répondre juste aux quatre questions sur la biométrie'],
+    ['parc-badges', '🪪', 'Auditeur de badges', 'Révoquer les cinq badges à risque'],
+    ['vigie-perimetre', '🚧', 'Vigie', 'Traiter une nuit d’alarmes périmétriques sans erreur'],
+    ['portier-nac', '🔌', 'Portier réseau', 'Affecter les sept appareils au bon VLAN'],
+    ['accueil-securite', '🛂', 'Accueil vigilant', 'Bien gérer les six visiteurs'],
+    ['operateur-alarmes', '🚨', 'Opérateur d’alarmes', 'Traiter un service d’alarmes sans erreur'],
+    ['main-courante', '📒', 'Main courante', 'Appliquer les quatre procédures d’incident physique'],
+    ['confinement', '🧪', 'Confinement', 'Appliquer la procédure de saisie d’une machine suspecte'],
+    ['integrite', '#️⃣', 'Intégrité', 'Repérer une copie altérée grâce à son hash'],
+    ['controle-materiel', '🔎', 'Contrôle du matériel', 'Prendre six bonnes décisions sur le matériel entrant'],
+    ['classificateur', '🏷️', 'Classificateur', 'Classer correctement huit documents'],
+    ['sauvegarde-3211', '💾', '3-2-1-1', 'Mettre en place une sauvegarde 3-2-1 avec copie hors ligne'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -335,7 +360,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
