@@ -62,7 +62,7 @@
       s.recus[k.room] = s.recus[k.room].slice(0, 5);
       if (!s.stats.creneaux.includes(s.slot)) s.stats.creneaux.push(s.slot);
       H.journal.log('quai', `Colis livré en salle ${room.num} — ${room.name} : ${k.item}`);
-      if (s.colis.filter(x => !x.suspect).every(x => x.status === 'livre')) { H.journal.earn('facteur'); H.toast('📦 Tous les colis de ce créneau sont distribués !'); }
+      if (s.colis.filter(x => !x.suspect).every(x => x.status === 'livre')) { H.journal.earn('livreur-quai'); H.toast('📦 Tous les colis de ce créneau sont distribués !'); }
       if (s.stats.creneaux.length >= 5) H.journal.earn('logisticien');
     }
     save(s);
