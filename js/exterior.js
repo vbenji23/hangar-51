@@ -56,7 +56,7 @@
     const clouds = w === 'degage' ? 1 : w === 'nuageux' ? 5 : w === 'pluie' || w === 'neige' ? 7 : 3;
     const cloudCol = w === 'pluie' ? '#7d8794' : ph === 'jour' ? '#ffffff' : '#9aa3b5';
     return `<svg class="facade exterieur" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Extérieur du Hangar 51 : ${LABEL[ph]}, ${METEO_LABEL[w]}. Piste, tour de contrôle, route et parking.">
-    <defs>
+    <defs><linearGradient id="ex-projo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
       <linearGradient id="ex-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset="1" stop-color="${s1}"/></linearGradient>
       <linearGradient id="ex-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity="${lit ? .6 : .3}"/><stop offset="1" stop-color="#f2c230" stop-opacity=".06"/></linearGradient>
       <radialGradient id="ex-lamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
@@ -166,6 +166,9 @@
     ${w === 'brouillard' ? `<g class="fog">${[0, 1, 2].map(i => `<rect class="fog-l" style="animation-duration:${30 + i * 14}s;animation-delay:-${i * 9}s" x="-300" y="${150 + i * 40}" width="1800" height="70" rx="35" fill="#dfe4e8" opacity="${.35 - i * .07}"/>`).join('')}</g>` : ''}
     ${night && w === 'degage' ? `<g class="filantes">${[0, 1].map(i => `<path class="filante" style="animation-delay:${7 + i * 11}s" d="M${300 + i * 420} ${30 + i * 20}l-70 30" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`).join('')}</g>` : ''}
     ${ora ? '<rect class="eclair" width="1200" height="300" fill="#fff" opacity="0"/><path class="eclair-trait" d="M760 40l-16 46h14l-22 54 40-64h-16l18-36z" fill="#fff8d6" opacity="0"/>' : ''}
+    <g class="drapeau-deco" transform="translate(600 69)"><path d="M0 0V-44" stroke="#cfd6de" stroke-width="2.2"/><circle cx="0" cy="-45" r="2.2" fill="#f2c230"/><g class="drapeau-tissu"><path d="M1 -43h30l-6 9 6 9H1z" fill="#c0392b"/><text x="13" y="-30" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="9" fill="#fff">51</text></g></g>
+    ${lit ? '<g class="projo-deco"><path class="projo p1" d="M0 0L-40 -260L40 -260z" fill="url(#ex-projo)" transform="translate(360 210)"/><path class="projo p2" d="M0 0L-40 -260L40 -260z" fill="url(#ex-projo)" transform="translate(840 210)"/></g>' : ''}
+    <g class="neige-deco">${Array.from({ length: 46 }, (_, i) => `<circle class="flocon" style="animation-duration:${(5 + (i * 37) % 60 / 10).toFixed(1)}s;animation-delay:-${(i * 53) % 90 / 10}s" cx="${(i * 263) % 1200}" cy="-6" r="${1.2 + (i % 3) * .7}" fill="#fff" opacity=".85"/>`).join('')}</g>
     <g class="neon-deco ${lit ? 'allume' : ''}" transform="translate(812 118)"><rect x="-4" y="-16" width="86" height="40" rx="6" fill="#15181c" opacity=".85"/><text x="39" y="0" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="14" fill="#ff5fa2">OPEN</text><text x="39" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="12" fill="#56ccf2">24/7</text></g>
     <g class="ex-hud" transform="translate(1188 18)"><text text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="${ph === 'jour' ? '#1d1f22' : '#e6e3da'}">${(() => { const i = H.meteoReelle?.infos(); return (i && !forced ? `${H.esc(i.ville)} · ${i.temp} °C · ${i.libelle} · ${LABEL[ph]}` : `${LABEL[ph]} · ${METEO_LABEL[w]}${ora ? ' · Orage' : ''}`) + ` · vent ${v} km/h`; })()}</text></g>
   </svg>`;

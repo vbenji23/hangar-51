@@ -250,3 +250,10 @@ Ces outils servent à apprendre et à auditer ce qui t'appartient, un labo, une 
 
 ---
 Benjamin Vincenti — Guardia Cyber School
+
+### Boutique v2 (Gégé)
+- Gégé, le vendeur, commente ton porte-monnaie et annonce la **promo du jour** (−30 % sur une décoration, la même pour tout le monde).
+- Rayons **Intérieur / Extérieur** : 16 décorations, dont 5 nouvelles (grande horloge, distributeur de boissons cliquable, drapeau H51 sur le toit, projecteurs de nuit, canon à neige). Revente à moitié prix.
+- **Améliorations** qui rapportent : chariot élévateur, caisse enregistreuse pro, outillage, radar, tirelire à intérêts quotidiens.
+- **Caisses mystère** (25 €) : 12 figurines à collectionner (communes, rares, légendaires), doublons rachetés 10 €.
+- Historique des achats, filtre « ce que je peux m'offrir », ligne Boutique sur le tableau des départs, 5 nouveaux succès.
