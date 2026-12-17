@@ -63,6 +63,13 @@
     ['cableur', '🔌', 'Câbleur', 'Câbler un niveau de la baie de brassage'],
     ['vlan-master', '🧩', 'Maître des VLAN', 'Câbler les quatre niveaux de la baie de brassage'],
     ['attrape-drone', '🚁', 'Attrape-drone', 'Attraper un drone livreur au-dessus du hangar'],
+    ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
+    ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
+    ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
+    ['trieur', '♻️', 'Trieur', 'Trier une palette au point de collecte DEEE'],
+    ['zero-fuite', '🔒', 'Zéro fuite', 'Trier une palette entière sans aucune erreur'],
+    ['lettre-ouverte', '✉️', 'Courrier reçu', 'Ouvrir une lettre de la boîte aux lettres'],
+    ['correspondant', '🗂️', 'Correspondant', 'Lire 7 lettres de la boîte aux lettres'],
     ['mystere', '🎲', 'Curieux', 'Ouvrir une caisse mystère à la boutique'],
     ['chanceux', '🛸', 'Main en or', 'Trouver une figurine légendaire dans une caisse mystère'],
     ['vitrine-pleine', '🏆', 'Vitrine pleine', 'Réunir les 12 figurines des caisses mystère'],
@@ -166,7 +173,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️' };
 
   function markdown() {
     const d = J.data;

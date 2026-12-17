@@ -36,6 +36,8 @@
     { id: 'capsules', titre: n => `Décoder ${n} capsules du pneumatique`, n: [2, 4, 6], val: () => compte('pneumatique') },
     { id: 'quiz', titre: n => `Répondre à ${n} questions de la borne quiz`, n: [3, 5, 10], val: () => compte('quiz') },
     { id: 'brassage', titre: n => `Câbler ${n} niveau(x) de la baie de brassage`, n: [1, 2, 3], val: () => compte('brassage') },
+    { id: 'mots', titre: n => `Trouver ${n} mot(s) du jour`, n: [1, 2, 3], val: () => compte('motdujour', /trouvé/) },
+    { id: 'tri', titre: n => `Trier ${n} palette(s) au point de collecte DEEE`, n: [1, 2, 3], val: () => compte('recyclage') },
     { id: 'atlas', titre: n => `Poser ${n} questions à Atlas`, n: [3, 5, 8], val: () => compte('atlas') },
   ];
   function quetes() {

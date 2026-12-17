@@ -264,3 +264,9 @@ Benjamin Vincenti — Guardia Cyber School
 - **🚁 Le drone livreur** : il traverse le ciel au-dessus du hangar ; clique dessus pour l'attraper (+5 €, 5 fois par jour).
 - 6 nouveaux succès, 2 nouvelles quêtes, lignes Quiz et Boutique sur le tableau des départs.
 
+### Nouveautés v35
+- **🔤 Le mot du jour** : un mot cyber de 5 lettres à deviner en 6 essais (façon Wordle), +20 € s'il est trouvé, avec sa définition.
+- **♻️ Point de collecte DEEE** : trier 10 objets dans 4 bacs (destruction sécurisée, déchets dangereux, réemploi, recyclage). Tout ce qui garde des données part à la destruction sécurisée.
+- **✉️ La boîte aux lettres** : une lettre par jour d'un habitant du hangar (directeur, Gégé, le chat…), +5 €, et un classeur des lettres lues.
+- 7 nouveaux succès, 2 nouvelles quêtes, lignes Courrier et Mot du jour sur le tableau des départs.
+

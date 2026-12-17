@@ -74,6 +74,9 @@
       ['🧠 Borne quiz (10 € la bonne réponse)', H.quiz?.gains() || 0],
       ['🔌 Baie de brassage', H.brassage?.gains() || 0],
       ['🚁 Drones attrapés (5 €)', H.drone?.gains() || 0],
+      ['🔤 Mots du jour trouvés (20 €)', H.motdujour?.gains() || 0],
+      ['♻️ Tri DEEE (2 € par bon tri)', H.recyclage?.gains() || 0],
+      ['✉️ Lettres ouvertes (5 €)', H.courrier?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });
