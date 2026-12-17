@@ -199,6 +199,13 @@
     ['recordman', '📈', 'Recordman', 'Battre un de ses records'],
     ['grade-secret', '🗝️', 'Initié', 'Obtenir un grade secret'],
     ['expert', '🎯', 'Expert', 'Réussir un scénario du mode expert sans faute'],
+    ['effet-papillon', '🦋', 'Effet papillon', 'Déclencher une cascade dans le monde connecté'],
+    ['monde-vu', '🌐', 'Cartographe du monde', 'Ouvrir la carte du monde connecté'],
+    ['ecosysteme', '🧬', 'Naturaliste', 'Observer l\'écosystème autonome'],
+    ['lacher-prise', '🤖', 'Lâcher-prise', 'Passer l\'écosystème en mode autonome'],
+    ['voyageur', '🌀', 'Voyageur', 'Franchir un portail du multivers'],
+    ['univers-stabilise', '🪐', 'Univers stabilisé', 'Traiter tous les incidents d\'un univers avec une santé d\'au moins 70'],
+    ['gardien-multivers', '♾️', 'Gardien du multivers', 'Traiter tous les incidents des six univers'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -317,7 +324,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

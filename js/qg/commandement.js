@@ -15,6 +15,7 @@
     ['atlasint', '◉ Atlas Intelligence', 'Surface', '#f2c230', ['atlas-radar', 'atlas-predict', 'atlas-translator', 'atlas-voice', 'atlas-memory', 'atlas-lab', 'atlas-agents', 'atlas-autopilot']],
     ['vie', '🏡 Vie quotidienne', 'Surface', '#e0925a', ['agenda', 'messagerie', 'annonces', 'centre-courrier', 'journal-meteo', 'detente', 'photomaton', 'personnalisation', 'livre-or', 'chronique']],
     ['progression', '🏆 Progression', 'Surface', '#9b6bff', ['defis', 'passe-saison', 'arbre-techno', 'certifications', 'collection-logiciels', 'hall-of-fame', 'records', 'grades-secrets', 'mode-expert']],
+    ['vivant', '🌐 Hangar vivant', 'Surface', '#00d4c8', ['monde-connecte', 'ecosysteme', 'multivers']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
