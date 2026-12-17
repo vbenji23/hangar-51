@@ -31,7 +31,7 @@
     if (s.liste.length > 150) s.liste.length = 150;
     if (chg) save(s); return s;
   }
-  const ouverts = () => load().liste.filter(i => i.statut === 'Nouveau' || i.statut === 'En cours');
+  const ouverts = () => synchroniser().liste.filter(i => i.statut === 'Nouveau' || i.statut === 'En cours');
   H.incidents = { synchroniser, ouverts, load };
   setTimeout(synchroniser, 3000); setInterval(synchroniser, 30000);
 

@@ -60,7 +60,7 @@
       };
       H.$('#rg-f', v).onchange = async e => { const f = e.target.files[0]; if (f) restore(await f.text()); };
       H.$('#rg-go', v).onclick = () => restore(H.$('#rg-in', v).value);
-      const mrInfo = () => { const i = H.meteoReelle.infos(); H.$('#rg-mr-info', v).textContent = !H.meteoReelle.actif() ? 'Météo simulée : elle change chaque jour au hasard.' : i ? `${i.libelle}, ${i.temp} °C, vent ${i.vent} km/h · lever du soleil ${i.lever}, coucher ${i.coucher}` : 'Chargement de la météo…'; };
+      const mrInfo = () => { const i = H.meteoReelle.infos(), el = H.$('#rg-mr-info', v); if (!el) return; el.textContent = !H.meteoReelle.actif() ? 'Météo simulée : elle change chaque jour au hasard.' : i ? `${i.libelle}, ${i.temp} °C, vent ${i.vent} km/h · lever du soleil ${i.lever}, coucher ${i.coucher}` : 'Chargement de la météo…'; };
       mrInfo(); H.meteoReelle.charger().then(mrInfo);
       H.$('#rg-mr', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; H.meteoReelle.activer(t.dataset.v === 'on'); H.$$('#rg-mr button', v).forEach(x => x.classList.toggle('on', x === t)); mrInfo(); H.meteoReelle.charger(true).then(mrInfo); };
       const mrGo = async () => {
