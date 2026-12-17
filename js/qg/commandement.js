@@ -9,6 +9,7 @@
     ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'meteo', 'histoire', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
     ['labos', '🧬 Laboratoires avancés', 'Surface', '#eb5757', ['threatintel', 'malware', 'pcaplab', 'dfir', 'cloudlab', 'adlab']],
     ['restreinte', '🚧 Zone restreinte', 'Surface', '#f2994a', ['commandement', 'cameras', 'interphone', 'ascenseur', 'terminal', 'maintenance']],
+    ['gestion', '🏗️ Infrastructure et gestion', 'Surface', '#4f7fe0', ['supervision', 'serveurs-gestion', 'refroidissement', 'centrale', 'entrepot', 'acces-centre', 'briefing', 'incidents', 'planification', 'personnel', 'projets', 'finances']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
@@ -32,6 +33,10 @@
         case 'secret': return H.secret?.ouvert() ? ['', 'ouvert'] : ['verrou', 'verrouillé'];
         case 'bunker': return H.bunker?.ouvert() ? ['', 'ouvert'] : ['verrou', 'code requis'];
         case 'directeur': return ['', 'bureau'];
+        case 'incidents': { const n = H.incidents?.ouverts().length; return n ? ['alerte', `${n} incident(s) ouvert(s)`] : ['', 'aucun']; }
+        case 'briefing': return H.briefing?.lu() ? ['', 'lu'] : ['afaire', 'briefing du jour'];
+        case 'entrepot': { const n = H.entrepot?.bas().length; return n ? ['afaire', `${n} stock(s) bas`] : ['', 'stocks OK']; }
+        case 'refroidissement': case 'serveurs-gestion': { const a = H.infra?.alertes() || []; return a.some(x => x.etat === 'critique') ? ['alerte', 'surchauffe'] : a.length ? ['afaire', `${a.length} serveur(s) chaud(s)`] : ['', 'OK']; }
         case 'maintenance': { const n = H.maintenance?.pannes().length; return n ? ['alerte', `${n} machine(s) en panne`] : ['', 'tout tourne']; }
         case 'electricite': { const d = H.electricite?.disjonctes() || []; return d.length ? ['alerte', 'disjoncteur déclenché'] : ['', 'sous tension']; }
         case 'cameras': return H.maintenance?.enPanne('cameras') ? ['alerte', 'pas de signal'] : ['', 'en ligne'];

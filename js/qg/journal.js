@@ -115,6 +115,17 @@
     ['diplome-atlas', '📜', 'Diplômé', 'Réussir un examen personnalisé d\'Atlas (6/8 ou plus)'],
     ['lecteur-archives', '📚', 'Rat de bibliothèque', 'Lire un dossier des archives historiques'],
     ['historien-cyber', '🏛️', 'Historien de la cyber', 'Lire tous les dossiers des archives historiques'],
+    ['admin-serveurs', '🖥️', 'Admin serveurs', 'Agir sur un serveur du data center'],
+    ['frigoriste', '❄️', 'Frigoriste', 'Régler la consigne du centre de refroidissement'],
+    ['investisseur-hangar', '🏗️', 'Bâtisseur', 'Réaliser un investissement pour le hangar'],
+    ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
+    ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
+    ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
+    ['rh', '👔', 'Ressources humaines', 'Modifier l\'organisation du personnel'],
+    ['planificateur', '📋', 'Planificateur', 'Planifier une opération'],
+    ['chef-projet', '📈', 'Chef de projet', 'Terminer une tâche de projet'],
+    ['gestionnaire-incidents', '🎫', 'Gestionnaire d\'incidents', 'Clore un incident'],
+    ['briefing', '📢', 'Au rapport', 'Prendre connaissance du briefing du jour'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -225,7 +236,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

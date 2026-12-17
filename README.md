@@ -316,3 +316,14 @@ Benjamin Vincenti — Guardia Cyber School
 - **Les archives historiques** : 11 grandes cyberattaques réelles (Morris, ILOVEYOU, Slammer, Stuxnet, Target, WannaCry, NotPetya, Equifax, SolarWinds, Colonial Pipeline, Log4Shell).
 - Correction : les pages dont le nom contient un tiret s'ouvrent correctement.
 
+### Nouveautés v41 : infrastructure et gestion
+- **Supervision technique** : mur de tuiles vert/orange/rouge rafraîchi toutes les 10 s (serveurs, refroidissement, énergie, incidents, maintenance, entrepôt, accès, budget, quai, sous-sol).
+- **Gestion des serveurs** : 12 serveurs avec charge, température, état et historique ; redémarrer, migrer la charge, maintenance, arrêt.
+- **Centre de refroidissement** : 3 unités de clim, consigne, ventilation, carte thermique des baies, PUE.
+- **Centrale énergétique** : consommation sur 24 h (informatique, froid, autres), coût et PUE.
+- **Entrepôt logistique** : 12 références de pièces ; chaque réparation consomme une pièce, commandes livrées en 3 min et payées sur le budget.
+- **Centre des accès** : matrice des autorisations à auditer (moindre privilège), badges visiteurs, journal des lecteurs de badge.
+- **Salle de briefing** : bulletin quotidien d'Atlas, lu à voix haute.
+- **Centre des incidents** : incidents numérotés (INC-AAAA-NNNN), priorité P1–P4, responsable, statut, historique ; ouverts et résolus automatiquement par la supervision.
+- **Salle de planification**, **gestion du personnel** (rôles, équipes, horaires, couverture du SOC), **bureau des projets** (kanban) et **direction financière** (budget mensuel fictif, investissements qui améliorent le hangar).
+

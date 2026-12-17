@@ -14,7 +14,7 @@
     ['agnes', 'Agnès Leroy', 'Directrice du hangar', 'Exigeante mais juste', 'Gouvernance et gestion de crise', '#c9a227', ['directeur', 'commandement', 'crise', 'bureau-atlas'], [8, 19], ['Une crise, ça se prépare quand tout va bien.', 'Je ne veux pas des héros. Je veux des procédures qui marchent.', 'Atlas me fait un rapport tous les matins. Il est plus ponctuel que moi.']],
   ];
   const nomLieu = id => H.rooms?.[id]?.name || H.views?.[id]?.title || id;
-  function present(e, d = new Date()) { const h = d.getHours(), [a, b] = e[7]; return a < b ? h >= a && h < b : h >= a || h < b; }
+  function present(e, d = new Date()) { const h = d.getHours(), [a, b] = H.personnel?.horaires(e[0]) || e[7]; if (a === b) return false; return a < b ? h >= a && h < b : h >= a || h < b; }
   function lieu(e, d = new Date()) { if (!present(e, d)) return null; const L = e[6].filter(id => H.rooms?.[id] || H.views?.[id]); const k = Math.floor(d.getTime() / (45 * 60e3)) + e[0].length; return L[k % L.length] || L[0]; }
   const ici = id => EMP.filter(e => lieu(e) === id);
   const avatar = (e, t = 46) => `<svg viewBox="0 0 40 40" width="${t}" height="${t}" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${e[5]}33" stroke="${e[5]}" stroke-width="2"/><circle cx="20" cy="16" r="7" fill="#e8c4a0"/><path d="M8 34c2-7 7-10 12-10s10 3 12 10" fill="${e[5]}"/><path d="M13 14c1-6 13-6 14 0-4-3-10-3-14 0z" fill="#3b2a1f"/></svg>`;
@@ -31,7 +31,7 @@
     return { m: pire, u, txt: u >= 100 ? `🔴 ${pire[2]} en panne ! Intervention humaine requise : procédure trop délicate pour moi.` : u >= 75 ? `🟠 ${pire[2]} usé à ${u} %. Je recommande une maintenance préventive.` : `🟢 Ronde terminée. Machine la plus usée : ${pire[2]} (${u} %). Rien d'urgent.` };
   }
   function envoyerRobot() {
-    const s = rload(); if (Date.now() - s.dern < 2 * 3600e3) return `R-51 recharge ses batteries. Prochaine ronde dans ${Math.ceil((2 * 3600e3 - (Date.now() - s.dern)) / 60e3)} min.`;
+    const s = rload(), cd = (H.finances?.invest('robot') ? 1 : 2) * 3600e3; if (Date.now() - s.dern < cd) return `R-51 recharge ses batteries. Prochaine ronde dans ${Math.ceil((cd - (Date.now() - s.dern)) / 60e3)} min.`;
     const i = inspection(); if (!i) return 'R-51 ne trouve aucune machine.';
     let txt = i.txt;
     if (i.u >= 50 && i.u < 100) { try { const m = JSON.parse(localStorage.getItem('h51-maintenance')); m.dern[i.m[0]] = Date.now() - i.m[4] * 3600e3 * .1; localStorage.setItem('h51-maintenance', JSON.stringify(m)); } catch {} txt = `🤖 R-51 a fait l'entretien préventif de : ${i.m[2]} (était à ${i.u} %, maintenant 10 %).`; }

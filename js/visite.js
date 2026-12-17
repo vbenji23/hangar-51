@@ -11,6 +11,7 @@
     ['.soussol', '⚡ Le sous-sol', 'Data center, groupe électrogène et archives. Toutes les deux heures, une panne s\'y déclare : à toi de la réparer.'],
     ['.labos', '🧬 Les laboratoires avancés', 'Threat Intelligence, analyse de malware et enquêtes réseau sur des captures PCAP : les outils des analystes.'],
     ['.restreinte', '🚧 La zone restreinte', 'Le centre de commandement et sa carte de tout le hangar, les caméras, l\'interphone, l\'ascenseur, le terminal central, la maintenance, le cœur informatique, un laboratoire abandonné depuis 1989 et un bunker fermé par un code secret.'],
+    ['.gestion', '🏗️ Infrastructure et gestion', 'Supervision, serveurs, refroidissement, énergie, entrepôt, accès, briefing, incidents, planification, personnel, projets et budget : tout ce qu\'il faut pour piloter le hangar.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -55,7 +56,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();

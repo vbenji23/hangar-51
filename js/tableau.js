@@ -17,6 +17,7 @@
     if (H.serre) { const p = H.serre.pretes(), so = H.serre.soif(); L.push(['🌱', 'SERRE', p ? `${p} RECOLTE(S) PRETE(S)` : so ? `${so} PLANTE(S) ASSOIFFEE(S)` : 'TOUT POUSSE BIEN', p ? 'A RECOLTER' : so ? 'A ARROSER' : 'OK', p ? 'vert' : so ? 'jaune' : 'vert', '#serre']); }
     if (H.pneumatique) { const n = H.pneumatique.dispo(); L.push(['📜', 'TUBE', n ? `${n} CAPSULE(S) A DECODER` : 'TOUTES DECODEES', n ? 'NOUVEAU' : 'OK', n ? 'jaune' : 'vert', '#pneumatique']); }
     if (H.quiz) { const r = H.quiz.restantes(); L.push(['🧠', 'QUIZ', r ? `${r} QUESTION(S) DU JOUR` : 'TERMINE POUR AUJOURD HUI', `SERIE ${H.quiz.serie()} J`, r ? 'jaune' : 'vert', '#quiz']); }
+    if (H.incidents) { const n = H.incidents.ouverts().length; L.push(['🚨', 'INCIDENTS', n ? `${n} INCIDENT(S) OUVERT(S)` : 'AUCUN INCIDENT', n ? 'EN COURS' : 'RAS', n ? 'rouge' : 'vert', '#incidents']); }
     if (H.reco) { const vol = H.reco.enVol(), r = H.reco.sortiesRestantes(); L.push(['🛸', 'DRONE RECO', vol ? 'EN VOL' : r > 0 ? `${r} SORTIE(S) DISPONIBLE(S)` : 'BATTERIE A PLAT', vol ? 'EN VOL' : r > 0 ? 'PRET' : 'DEMAIN', vol ? 'bleu' : r > 0 ? 'vert' : 'jaune', '#reconnaissance']); }
     if (H.courrier) { const n = H.courrier.nouvelle(); L.push(['✉️', 'COURRIER', n ? '1 NOUVELLE LETTRE' : 'BOITE VIDE', n ? 'A LIRE' : 'LU', n ? 'jaune' : 'vert', '#boiteauxlettres']); }
     if (H.motdujour) { const f = H.motdujour.fait(); L.push(['🔤', 'MOT DU JOUR', f ? 'PARTIE TERMINEE' : '5 LETTRES A DEVINER', f ? 'OK' : '6 ESSAIS', f ? 'vert' : 'jaune', '#motdujour']); }
