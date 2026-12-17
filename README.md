@@ -270,3 +270,13 @@ Benjamin Vincenti — Guardia Cyber School
 - **✉️ La boîte aux lettres** : une lettre par jour d'un habitant du hangar (directeur, Gégé, le chat…), +5 €, et un classeur des lettres lues.
 - 7 nouveaux succès, 2 nouvelles quêtes, lignes Courrier et Mot du jour sur le tableau des départs.
 
+### Nouveautés v36
+- **🧬 Laboratoires avancés** (nouvelle zone du hall) :
+  - **Cellule Threat Intelligence** : extraction d'IOC (même défangés), analyse d'IP (plages privées, documentation, PTR…), analyse de domaines (typosquatting, punycode, entropie/DGA, extensions à risque), flux de menaces et fiches de groupes APT **fictifs** reliés à de vraies techniques MITRE ATT&CK.
+  - **Laboratoire malware** : analyse statique (MD5/SHA-1/SHA-256, chaînes ASCII/UTF-16, en-tête PE et sections, entropie par bloc, mini-YARA). 4 échantillons **inertes** fabriqués octet par octet + dépôt de son propre fichier (jamais exécuté ni envoyé).
+  - **Laboratoire réseau PCAP** : 3 captures d'entraînement façon Wireshark (tunnel DNS, beacon C2, scan de ports) avec filtres d'affichage, détail des couches, statistiques et enquête.
+- **🛸 Drone de reconnaissance** : explore une salle en 20 s et rapporte matériaux, indice et parfois un fragment du plan secret.
+- **🔨 Atelier de fabrication** : batterie et caméra thermique pour le drone, passe-partout du sous-sol, et objets pour personnaliser son poste de travail.
+- **🕶️ Sous-sol secret (niveau -2)** : s'ouvre après 2 missions ou avec le passe-partout ; 4 défis avancés (encodages en couches, XOR, journal SSH, MD5 d'un PIN).
+- 12 nouveaux succès, 2 nouvelles quêtes.
+

@@ -9,6 +9,7 @@
     ['.quai-zone', '📦 Le quai de chargement', 'Toutes les 30 minutes, un camion livre un colis par salle. Ouvre-les et livre-les, mais signale au SOC les colis piégés ! Le Foyer, juste à côté, est le mur de messages de tous les visiteurs.'],
     ['.annexes', '☕ Les annexes', 'Le toit et son héliport, le garage des véhicules, la cafétéria et sa borne d\'arcade, et l\'atelier où tu assembles des montages électroniques.'],
     ['.soussol', '⚡ Le sous-sol', 'Data center, groupe électrogène et archives. Toutes les deux heures, une panne s\'y déclare : à toi de la réparer.'],
+    ['.labos', '🧬 Les laboratoires avancés', 'Threat Intelligence, analyse de malware et enquêtes réseau sur des captures PCAP : les outils des analystes.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -53,7 +54,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();

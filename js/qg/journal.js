@@ -63,6 +63,18 @@
     ['cableur', '🔌', 'Câbleur', 'Câbler un niveau de la baie de brassage'],
     ['vlan-master', '🧩', 'Maître des VLAN', 'Câbler les quatre niveaux de la baie de brassage'],
     ['attrape-drone', '🚁', 'Attrape-drone', 'Attraper un drone livreur au-dessus du hangar'],
+    ['pilote', '🛸', 'Pilote de drone', 'Envoyer le drone de reconnaissance en exploration'],
+    ['cartographe', '🗺️', 'Cartographe', 'Réunir les 3 fragments du plan du sous-sol secret'],
+    ['explorateur', '🧭', 'Explorateur', 'Explorer toutes les salles avec le drone de reconnaissance'],
+    ['fabricant', '🔨', 'Fabricant', 'Fabriquer un objet à l\'atelier de fabrication'],
+    ['poste-complet', '🖥️', 'Poste de rêve', 'Fabriquer tous les objets du poste de travail'],
+    ['cave-secrete', '🔓', 'Niveau -2', 'Entrer dans le sous-sol secret'],
+    ['expert-secret', '🕶️', 'Agent de l\'ombre', 'Résoudre les quatre défis du sous-sol secret'],
+    ['analyste-ti', '📡', 'Analyste CTI', 'Trouver un indicateur connu dans le flux de menaces'],
+    ['chasseur-typo', '🏷️', 'Chasseur de faux domaines', 'Démasquer un domaine qui usurpe une marque'],
+    ['malware-analyste', '🦠', 'Analyste malware', 'Analyser les quatre échantillons du laboratoire malware'],
+    ['yara-maitre', '🎯', 'Maître YARA', 'Écrire une règle YARA sans faux positif ni faux négatif'],
+    ['pcap-detective', '🦈', 'Détective réseau', 'Résoudre les trois enquêtes du laboratoire PCAP'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -173,7 +185,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈' };
 
   function markdown() {
     const d = J.data;
