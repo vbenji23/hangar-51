@@ -98,5 +98,5 @@
       });
     },
   });
-  H.quiz = { questions, gains: () => load().gains, restantes: () => 5 - Object.keys(load().rep[jour()] || {}).length, serie: () => serie() };
+  H.quiz = { Q, questions, gains: () => load().gains, restantes: () => 5 - Object.keys(load().rep[jour()] || {}).length, serie: () => serie() };
 })();

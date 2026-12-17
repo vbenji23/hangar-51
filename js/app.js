@@ -8,7 +8,7 @@
     { id: 'sud', color: '#6fcf7f', name: 'Aile Sud', theme: 'Renseignement et défense', rooms: ['osint', 'courrier', 'vieprivee', 'soc', 'detection', 'crise'] },
     { id: 'formation', color: '#c9a2f2', name: 'Aile Formation', theme: 'Apprendre et s\'entraîner', rooms: ['ecole'] },
   ];
-  const QG = ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'regie'];
+  const QG = ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'bureau-atlas', 'equipe-hangar', 'inconnu', 'regie'];
   const LAYOUT = WINGS.flatMap(w => w.rooms);
 
   /* ---------- hall ---------- */
@@ -27,7 +27,7 @@
         ${wing(WINGS[0])}${wing(WINGS[1])}
         <section class="wing qg"><header><span class="stencil">Quartier général</span><span class="hint" style="margin:0">Centre de commandement</span></header>
           <div class="qg-grid">${QG.map(id => { const vw = H.views[id]; return `<button class="qg-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${vw.title}</b><span class="hint" style="margin:0">${qgSub(id)}</span></button>`; }).join('')}
-          <button class="qg-tile" data-qg="atlas"><span class="qg-ic">${H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">L'assistant IA du hangar</span></button></div>
+          <button class="qg-tile qg-atlas" data-qg="atlas"><span class="qg-holo">${H.atlasCerveau ? H.atlasCerveau.tete(H.atlasCerveau.humeur(), 54) : H.icon('atlas')}</span><b>Poste d'Atlas</b><span class="hint" style="margin:0">${H.atlasCerveau ? 'Humeur : ' + H.atlasCerveau.HUMEURS[H.atlasCerveau.humeur()][1].toLowerCase() : 'L\'assistant IA du hangar'}</span></button></div>
           <div class="qg-stats"><div><b>${visited.length}/${LAYOUT.length}</b><span>salles visitées</span></div><div><b>${badges}/${H.journal.BADGES.length}</b><span>trophées</span></div><div><b>${H.equipe.grade().nom}</b><span>ton grade</span></div></div>
         </section>
         ${wing(WINGS[2])}${wing(WINGS[3])}${wing(WINGS[4])}
@@ -36,7 +36,7 @@
             <button class="qg-tile quai-tile" data-view="quai"><span class="qg-ic">${H.icon('quai')}</span><b>Quai de chargement</b><span class="hint" style="margin:0"><span id="hall-quai-n">${H.quai.waiting()}</span> colis à traiter · prochaine livraison dans <span id="hall-quai-left">${H.quai.left()}</span></span></button>
             <button class="qg-tile foyer-tile" data-view="foyer"><span class="qg-ic">${H.icon('foyer')}</span><b>Le Foyer</b><span class="hint" style="margin:0" id="hall-foyer">Salle commune · laisse un message</span></button></div></section>
         <section class="wing annexes" style="--w:#56ccf2"><header><span class="stencil" style="color:#56ccf2">Annexes</span><span class="hint" style="margin:0">Le toit, le garage et la cafétéria</span></header>
-          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade'], ['atelier', 'L\'atelier', 'Impression 3D · Labo électronique · Montages'], ['reparation', 'Atelier réparation', 'Batteries · Démontage · Pâte thermique · SSD'], ['boutique', 'La boutique', 'Dépense tes gains en décorations'], ['pneumatique', 'Le pneumatique', 'Trois messages codés par jour'], ['conduits', 'Conduits d\'aération', 'Labyrinthe dans le noir'], ['serre', 'La serre du toit', 'Sème, arrose, récolte'], ['meteo', 'La station météo', 'Réelle, automatique ou manuelle'], ['quiz', 'La borne quiz', '5 questions cyber par jour · 10 € la bonne réponse'], ['motdujour', 'Le mot du jour', 'Un mot cyber en 6 essais · 20 €'], ['recyclage', 'Point de collecte DEEE', 'Trier le vieux matériel sans fuite de données'], ['boiteauxlettres', 'La boîte aux lettres', 'Une lettre par jour · 5 €'], ['reconnaissance', 'Drone de reconnaissance', 'Explore les salles · matériaux · indices'], ['fabrication', 'Atelier de fabrication', 'Équipement · ton poste de travail']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div>${H.atelier.vitrine()}</section>
+          <div class="annexes-grid">${[['toit', 'Le toit', 'Héliport · Panneaux solaires · Télescope'], ['garage', 'Le garage', 'Camion · Chariot · Patrouille · Drone'], ['cafeteria', 'La cafétéria', 'Café · Menu du jour · Borne d\'arcade'], ['atelier', 'L\'atelier', 'Impression 3D · Labo électronique · Montages'], ['reparation', 'Atelier réparation', 'Batteries · Démontage · Pâte thermique · SSD'], ['boutique', 'La boutique', 'Dépense tes gains en décorations'], ['pneumatique', 'Le pneumatique', 'Trois messages codés par jour'], ['conduits', 'Conduits d\'aération', 'Labyrinthe dans le noir'], ['serre', 'La serre du toit', 'Sème, arrose, récolte'], ['meteo', 'La station météo', 'Réelle, automatique ou manuelle'], ['histoire', 'Les archives historiques', 'Les grandes cyberattaques de 1988 à nos jours'], ['quiz', 'La borne quiz', '5 questions cyber par jour · 10 € la bonne réponse'], ['motdujour', 'Le mot du jour', 'Un mot cyber en 6 essais · 20 €'], ['recyclage', 'Point de collecte DEEE', 'Trier le vieux matériel sans fuite de données'], ['boiteauxlettres', 'La boîte aux lettres', 'Une lettre par jour · 5 €'], ['reconnaissance', 'Drone de reconnaissance', 'Explore les salles · matériaux · indices'], ['fabrication', 'Atelier de fabrication', 'Équipement · ton poste de travail']].map(([id, n, t]) => `<button class="qg-tile annexe-tile" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div>${H.atelier.vitrine()}</section>
         <section class="wing soussol ${H.soussol?.active() ? 'en-panne' : ''}" style="--w:#bb6bd9"><header><span class="stencil" style="color:#bb6bd9">▼ Sous-sol · niveau -1</span><span class="hint" style="margin:0">${H.soussol?.active() ? `<b class="ss-flash">⚠ Panne : ${H.soussol.PANNES[H.soussol.active().lieu]}</b>` : 'Data center, énergie et archives'}</span></header>
           <div class="annexes-grid">${[['datacenter', 'Le data center', '24 baies · Climatisation · Carte thermique'], ['groupe', 'Le groupe électrogène', 'Onduleurs · Secours · Test mensuel'], ['archives', 'La salle des archives', 'Sauvegardes · Règle 3-2-1 · Mémoire du hangar'], ['brassage', 'La baie de brassage', 'Câbles · VLAN · Switch'], ['electricite', 'Le tableau électrique', H.electricite?.disjonctes().length ? '💥 Disjoncteur déclenché !' : 'Circuits · délestage · groupe électrogène'], ['secret', H.secret?.ouvert() ? '🔓 Le sous-sol secret' : '🔒 Porte blindée « -2 »', H.secret?.ouvert() ? 'Niveau -2 · défis avancés' : 'Fermée · termine 2 missions ou fabrique le passe']].map(([id, n, t]) => `<button class="qg-tile annexe-tile ss-tile ${H.soussol?.active()?.lieu === id ? 'alarme' : ''}" data-view="${id}"><span class="qg-ic">${H.icon(id)}</span><b>${n}</b><span class="hint" style="margin:0">${t}</span></button>`).join('')}</div></section>
         <section class="wing labos" style="--w:#eb5757"><header><span class="stencil" style="color:#eb5757">🧬 Laboratoires avancés</span><span class="hint" style="margin:0">Threat Intel, malware, réseau, DFIR, cloud et Active Directory</span></header>
@@ -67,7 +67,7 @@
   function render() {
     let raw = location.hash.slice(1) || 'hall';
     if (raw === 'carnet') { history.replaceState(null, '', '#journal'); raw = 'journal'; }
-    const [id, tab] = raw.split(/-(.+)/);
+    const [id, tab] = H.views[raw] || H.rooms[raw] ? [raw, null] : raw.split(/-(.+)/);
     H.life?.stop(); H.ambiance?.stop(); H.nuit?.stop(); H.visite?.stop(); H.tableau?.stop(); document.querySelector('.tableau')?.remove(); H.interieur?.stop();
     const v = H.$('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
     const room = H.rooms[id], view = H.views[id];
@@ -98,6 +98,9 @@
     if (id === 'securite') return H.securite.alerte() ? '🚨 ALERTE INTRUSION' : 'Caméras · Badges · Exercices';
     if (id === 'directeur') return H.directeur.ouvert() ? '🔓 Accès autorisé' : '🔒 Réservé au grade Expert';
     if (id === 'badge') { const g = H.equipe.grade(); return `${g.nom} · ${g.xp} points`; }
+    if (id === 'bureau-atlas') return 'Rapports · cours · examens';
+    if (id === 'equipe-hangar') { const n = (H.employes?.EMP || []).filter(e => H.employes.lieu(e)).length; return `${n} employé(s) présent(s) · robot R-51`; }
+    if (id === 'inconnu') { const s = H.inconnu?.load(); return s?.resolu ? '◐ démasqué' : `${Object.keys(s?.trouves || {}).length}/${H.inconnu?.INDICES.length || 7} messages de ◐`; }
     return '';
   }
   H.rerender = () => render();
@@ -160,6 +163,10 @@
     items.push({ id: 'maintenance', tab: null, label: 'Maintenance', sub: 'Machines en panne', kw: 'maintenance panne reparer machine usure' });
     items.push({ id: 'electricite', tab: null, label: 'Tableau électrique', sub: 'Circuits et générateurs', kw: 'electricite courant disjoncteur groupe electrogene onduleur' });
     items.push({ id: 'meteo', tab: null, label: 'Station météo', sub: 'Choisir le temps', kw: 'meteo temps pluie soleil neige orage' });
+    items.push({ id: 'bureau-atlas', tab: null, label: 'Le bureau d\'Atlas', sub: 'Rapports, cours, examens, PDF', kw: 'atlas rapport cours examen pdf competences recommandation' });
+    items.push({ id: 'equipe-hangar', tab: null, label: 'L\'équipe du hangar', sub: 'Employés et robot R-51', kw: 'employe equipe personnage robot r51' });
+    items.push({ id: 'inconnu', tab: null, label: 'Le dossier ◐', sub: 'Le personnage mystérieux', kw: 'mystere inconnu message indice enigme' });
+    items.push({ id: 'histoire', tab: null, label: 'Les archives historiques', sub: 'Grandes cyberattaques', kw: 'histoire attaque wannacry notpetya stuxnet morris solarwinds log4shell' });
     items.push({ id: 'motdujour', tab: null, label: 'Le mot du jour', sub: 'Deviner un mot cyber en 6 essais', kw: 'wordle mot lettre deviner jeu' });
     items.push({ id: 'recyclage', tab: null, label: 'Point de collecte DEEE', sub: 'Trier le vieux matériel', kw: 'recyclage tri deee dechet disque destruction donnees' });
     items.push({ id: 'boiteauxlettres', tab: null, label: 'La boîte aux lettres', sub: 'Une lettre par jour', kw: 'lettre courrier facteur boite message' });

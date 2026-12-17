@@ -304,3 +304,15 @@ Benjamin Vincenti — Guardia Cyber School
 - **🔧 Maintenance** : 7 machines qui s'usent en temps réel et tombent en panne (ascenseur, caméras, clim, convoyeur, imprimante 3D, distributeur, onduleur), avec procédures d'intervention à choisir.
 - 11 nouveaux succès.
 
+### Nouveautés v40 : Atlas devient le cerveau du hangar
+- **Avatar d'Atlas** : un hologramme flottant présent sur toutes les pages et au QG, avec des **émotions simulées** (calme, enthousiaste, inquiet, sérieux, en alerte) selon l'état du hangar.
+- **Surveillance** : Atlas détecte les pannes, intrusions, disjoncteurs, colis en attente et plantes assoiffées, prévient et propose d'aller sur place ; il « apparaît » dans les salles avec une remarque adaptée et ses souvenirs.
+- **Missions urgentes surprises** (10 minutes, +20 €).
+- **Personnalités** : instructeur, analyste SOC, enquêteur, technicien, directeur. **Mode vocal** : micro (reconnaissance vocale) et lecture des réponses.
+- **Le bureau d'Atlas** : analyse du journal (compétences par domaine, points forts, lacunes), mémoire (missions, erreurs), cours adaptés au niveau, examens personnalisés, répartition des tâches dans l'équipe, labo expérimental, recommandations de directeur, rapport d'activité en PDF.
+- **L'équipe du hangar** : 9 employés fictifs avec métier, personnalité, spécialité et horaires, qui se déplacent dans les installations.
+- **Robot R-51** : se promène dans le hall, inspecte les machines et fait de la maintenance préventive.
+- **Le personnage mystérieux ◐** : 7 messages cachés dans le hangar, et une identité à découvrir.
+- **Les archives historiques** : 11 grandes cyberattaques réelles (Morris, ILOVEYOU, Slammer, Stuxnet, Target, WannaCry, NotPetya, Equifax, SolarWinds, Colonial Pipeline, Log4Shell).
+- Correction : les pages dont le nom contient un tiret s'ouvrent correctement.
+

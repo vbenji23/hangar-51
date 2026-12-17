@@ -4,9 +4,9 @@
   // groupes de la carte : [clé, nom, niveau, couleur, ids]
   const GROUPES = () => [
     ['salles', '🏭 Les 24 salles d\'outils', 'Surface', '#4f7fe0', Object.keys(H.rooms || {})],
-    ['qg', '🎖️ Quartier général', 'Surface', '#f2c230', ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'regie']],
+    ['qg', '🎖️ Quartier général', 'Surface', '#f2c230', ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'bureau-atlas', 'equipe-hangar', 'inconnu', 'regie']],
     ['quai', '📦 Quai et accueil', 'Surface', '#f2994a', ['quai', 'foyer', 'boiteauxlettres']],
-    ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'meteo', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
+    ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'meteo', 'histoire', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
     ['labos', '🧬 Laboratoires avancés', 'Surface', '#eb5757', ['threatintel', 'malware', 'pcaplab', 'dfir', 'cloudlab', 'adlab']],
     ['restreinte', '🚧 Zone restreinte', 'Surface', '#f2994a', ['commandement', 'cameras', 'interphone', 'ascenseur', 'terminal', 'maintenance']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],

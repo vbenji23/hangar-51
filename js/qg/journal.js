@@ -102,6 +102,19 @@
     ['meteorologue', '🌦️', 'Météorologue', 'Changer le mode de la station météo'],
     ['console', '⌨️', 'Console', 'Taper une commande au terminal central'],
     ['sysadmin', '🧑‍💻', 'Administrateur système', 'Utiliser toutes les commandes du terminal central'],
+    ['voix-atlas', '🎤', 'À voix haute', 'Parler à Atlas avec le micro'],
+    ['multi-atlas', '🎭', 'Les visages d\'Atlas', 'Changer la personnalité d\'Atlas'],
+    ['robot-r51', '🤖', 'Ami des robots', 'Demander son rapport au robot R-51'],
+    ['collegue', '💬', 'Bon collègue', 'Discuter avec un employé du hangar'],
+    ['premier-indice', '📩', 'Message plié', 'Trouver un message du personnage mystérieux ◐'],
+    ['demasque', '◐', 'Démasqué !', 'Découvrir l\'identité du personnage mystérieux'],
+    ['veille-atlas', '📡', 'Sous surveillance', 'Recevoir une alerte de surveillance d\'Atlas'],
+    ['urgentiste', '🚨', 'Urgentiste', 'Réussir une mission urgente lancée par Atlas'],
+    ['rapport-atlas', '🖨️', 'Rapport officiel', 'Générer le rapport PDF d\'Atlas'],
+    ['eleve-atlas', '🎓', 'Élève d\'Atlas', 'Suivre un cours d\'Atlas'],
+    ['diplome-atlas', '📜', 'Diplômé', 'Réussir un examen personnalisé d\'Atlas (6/8 ou plus)'],
+    ['lecteur-archives', '📚', 'Rat de bibliothèque', 'Lire un dossier des archives historiques'],
+    ['historien-cyber', '🏛️', 'Historien de la cyber', 'Lire tous les dossiers des archives historiques'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -212,7 +225,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

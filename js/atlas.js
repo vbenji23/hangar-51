@@ -2,6 +2,15 @@
 const Atlas = (() => {
   const cfg = Object.assign({ engine: 'offline', url: '', model: '', key: '' }, (() => { try { return JSON.parse(localStorage.getItem('h51-atlas') || '{}'); } catch { return {}; } })());
   const history = []; let room = 'hall';
+  // personnalités d'Atlas : [nom, emoji, ton pour le modèle, phrase d'introduction hors ligne]
+  const PERSONAS = {
+    instructeur: ['Instructeur', '🎓', 'Tu es un professeur patient : tu expliques pas à pas, avec des analogies simples, et tu termines par une petite question pour vérifier la compréhension.', 'Reprenons calmement, étape par étape.'],
+    soc: ['Analyste SOC', '🛡️', 'Tu es un analyste SOC : tu raisonnes en alertes, journaux, indicateurs de compromission et priorités de traitement.', 'Analyse SOC : voici ce que je regarderais en premier.'],
+    enqueteur: ['Enquêteur', '🕵️', 'Tu es un enquêteur DFIR : tu poses des hypothèses, tu cherches les preuves et tu reconstitues la chronologie.', 'Mon hypothèse de travail, et les preuves à chercher :'],
+    technicien: ['Technicien', '🔧', 'Tu es un technicien de terrain : réponses très concrètes, commandes exactes, procédures courtes.', 'Concrètement, voilà comment faire.'],
+    directeur: ['Directeur', '🗝️', 'Tu es le directeur du hangar : tu donnes une vue d\'ensemble, les risques, les priorités et les décisions à prendre.', 'Vue d\'ensemble et priorités :'],
+  };
+  if (!PERSONAS[cfg.persona]) cfg.persona = 'instructeur';
   const $ = id => document.getElementById(id);
 
   const GENERAL = [
@@ -87,7 +96,7 @@ const Atlas = (() => {
     }));
     scored.sort((a, b) => b[0] - a[0]);
     const picks = [...new Set(scored.slice(0, withResult ? 3 : 2).map(x => x[1]))];
-    let out = '';
+    let out = PERSONAS[cfg.persona][3] + '\n\n';
     if (withResult && H.lastResult) {
       const first = H.lastResult.split('\n')[0];
       out += `J'ai regardé ton résultat (« ${first} »).\n\n`;
@@ -99,7 +108,7 @@ const Atlas = (() => {
 
   function systemPrompt() {
     const r = H.rooms[room];
-    return `Tu es Atlas, l'assistant IA du « Hangar 51 », une boîte à outils de cybersécurité organisée en salles. Tu réponds en français, de façon claire et pédagogique, à un étudiant en cybersécurité. Sois concret et concis : commandes, exemples, étapes. Rappelle le cadre légal si une demande vise un système sans autorisation, et refuse d'aider à attaquer des cibles réelles non autorisées.
+    return PERSONAS[cfg.persona][2] + ' ' + `Tu es Atlas, l'assistant IA du « Hangar 51 », une boîte à outils de cybersécurité organisée en salles. Tu réponds en français, de façon claire et pédagogique, à un étudiant en cybersécurité. Sois concret et concis : commandes, exemples, étapes. Rappelle le cadre légal si une demande vise un système sans autorisation, et refuse d'aider à attaquer des cibles réelles non autorisées.
 Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.lastResult ? `\nDernier résultat affiché dans la salle :\n${H.lastResult}` : '');
   }
 
@@ -152,6 +161,7 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
       catch (e) { live.remove(); answer = `Je n'arrive pas à joindre le modèle (${e.message}). Vérifie qu'il tourne et qu'il accepte les requêtes du navigateur (pour Ollama : OLLAMA_ORIGINS=*). En attendant, voici ma réponse hors ligne :\n\n` + offline(q, withResult); say('bot', answer); }
     }
     history.push({ role: 'user', content: q }, { role: 'assistant', content: answer });
+    if (voix) parler(answer);
     return answer;
   }
 
@@ -167,6 +177,18 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
     suggestions();
   }
 
+  // mode vocal : reconnaissance de la parole (micro) et lecture des réponses
+  let voix = (() => { try { return localStorage.getItem('h51-atlas-voix') === 'on'; } catch { return false; } })();
+  function parler(t) { if (!('speechSynthesis' in window)) return; try { const u = new SpeechSynthesisUtterance(t.replace(/[`*#>]/g, '').slice(0, 600)); u.lang = 'fr-FR'; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
+  function majVoix() { const b = $('atlas-voix'); if (b) { b.textContent = voix ? '🔊' : '🔇'; b.title = voix ? 'Atlas lit ses réponses à voix haute' : 'Lecture à voix haute désactivée'; } }
+  function ecouter() {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) { say('bot', 'Ton navigateur ne permet pas la reconnaissance vocale. Essaie avec Chrome ou Edge.'); return; }
+    const r = new R(); r.lang = 'fr-FR'; r.interimResults = false; const b = $('atlas-micro'); b.classList.add('ecoute');
+    r.onresult = e => { const t = e.results[0][0].transcript; if (!voix) { voix = true; majVoix(); } ask(t); H.journal?.earn('voix-atlas'); };
+    r.onend = () => b.classList.remove('ecoute'); r.onerror = () => { b.classList.remove('ecoute'); say('bot', 'Je n\'ai pas bien entendu (micro refusé ou silence).'); };
+    r.start();
+  }
   // branchement de l'interface
   $('atlas-toggle').onclick = () => $('atlas').classList.contains('open') ? close() : open();
   $('atlas-close').onclick = close;
@@ -180,7 +202,10 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
   };
   $('atlas-form').onsubmit = e => { e.preventDefault(); const q = $('atlas-input').value; $('atlas-input').value = ''; ask(q); };
   $('atlas-input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('atlas-form').requestSubmit(); } };
-  showMode();
+  showMode(); majVoix();
+  $('atlas-voix')?.addEventListener('click', () => { voix = !voix; try { localStorage.setItem('h51-atlas-voix', voix ? 'on' : 'off'); } catch {} majVoix(); if (!voix) speechSynthesis?.cancel(); });
+  $('atlas-micro')?.addEventListener('click', ecouter);
+  const sel = $('atlas-persona'); if (sel) { sel.innerHTML = Object.entries(PERSONAS).map(([k, [n, e]]) => `<option value="${k}">${e} ${n}</option>`).join(''); sel.value = cfg.persona; sel.onchange = () => { cfg.persona = sel.value; try { localStorage.setItem('h51-atlas', JSON.stringify(cfg)); } catch {} say('bot', `${PERSONAS[cfg.persona][1]} Mode « ${PERSONAS[cfg.persona][0]} » activé. ${PERSONAS[cfg.persona][3]}`); H.journal?.earn('multi-atlas'); }; }
 
-  return { ask, open, close, setRoom, offline };
+  return { ask, open, close, setRoom, offline, say, parler, PERSONAS, persona: () => cfg.persona };
 })();

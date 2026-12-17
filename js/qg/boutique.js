@@ -87,6 +87,7 @@
       ['🕸️ Laboratoire abandonné', H.abandonne?.gains() || 0],
       ['🔧 Primes de maintenance', H.maintenance?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
+      ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });
