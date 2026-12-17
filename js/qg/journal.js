@@ -142,6 +142,26 @@
     ['coffre-fort', '🔐', 'Coffre-fort', 'Créer le coffre de mots de passe de démonstration'],
     ['hygiene-mdp', '🧼', 'Hygiène', 'Un coffre sans mot de passe faible ni réutilisé'],
     ['derive-config', '🔀', 'Dérive détectée', 'Repérer au moins 3 problèmes de configuration'],
+    ['saison-hiver', '❄️', 'Hiver accompli', 'Réussir toutes les missions de l\'hiver'],
+    ['saison-printemps', '🌸', 'Printemps accompli', 'Réussir toutes les missions du printemps'],
+    ['saison-ete', '☀️', 'Été accompli', 'Réussir toutes les missions de l\'été'],
+    ['saison-automne', '🍂', 'Automne accompli', 'Réussir toutes les missions de l\'automne'],
+    ['evenement-saison', '📅', 'Fêtard', 'Réussir une mission d\'événement'],
+    ['anniversaire-hangar', '🎂', 'Joyeux anniversaire', 'Fêter l\'anniversaire de ton arrivée au hangar'],
+    ['os-demarre', '🖥️', 'Premier démarrage', 'Démarrer H51 OS'],
+    ['os-valdorne', '🧾', 'Poste nettoyé', 'Réussir la mission du poste de la comptabilité dans H51 OS'],
+    ['os-echo', '🌑', 'Projet ECHO', 'Réussir la mission des archives de 1989 dans H51 OS'],
+    ['os-ombre', '🕳️', 'Page fantôme', 'Trouver la page cachée de l\'intranet'],
+    ['os-logiciel-cache', '📦', 'Dénicheur', 'Installer un logiciel caché dans H51 OS'],
+    ['os-scan', '🛰️', 'Cartographe', 'Scanner un VLAN depuis le terminal de H51 OS'],
+    ['os-messagerie', '💬', 'Correspondant', 'Écrire à Atlas depuis la messagerie de H51 OS'],
+    ['os-demineur', '💣', 'Démineur', 'Gagner une partie de démineur dans H51 OS'],
+    ['endiguement', '🚧', 'Endiguement', 'Stopper la propagation d\'un ver sur le réseau'],
+    ['portier-reseau', '🔦', 'Portier', 'Couper un scan venu du Wi-Fi invités'],
+    ['chasseur-intrus', '❓', 'Chasseur d\'intrus', 'Isoler un appareil inconnu'],
+    ['anti-ddos', '🌊', 'Brise-lames', 'Contenir un déni de service'],
+    ['reseau-segmente', '🧩', 'Bien segmenté', 'Un pare-feu sans alerte d\'audit'],
+    ['testeur-flux', '🚦', 'Testeur de flux', 'Tester un flux à travers le pare-feu'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -260,7 +280,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { pro: '💼', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

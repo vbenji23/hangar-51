@@ -16,6 +16,7 @@
       (H.maintenance?.pannes() || []).forEach(m => L.push(['maint-' + m[0], `Panne matérielle : ${m[2]}`, m[0] === 'clim' || m[0] === 'onduleur' ? 'P2' : 'P3', 'Maintenance', 'karim', 'maintenance']));
       (H.electricite?.disjonctes() || []).forEach(c => L.push(['dj-' + c, `Disjoncteur déclenché : ${c}`, 'P2', 'Énergie', 'karim', 'electricite']));
       (H.infra?.alertes() || []).forEach(x => L.push(['chaud-' + x.id, `${x.etat === 'critique' ? 'Surchauffe critique' : 'Température élevée'} : ${x.S[1]} (${x.temp} °C)`, x.etat === 'critique' ? 'P1' : 'P3', 'Refroidissement', 'lea', 'refroidissement']));
+      (H.reseau?.anomalies?.() || []).forEach(a => L.push(a));
       if ((H.quai?.waiting() || 0) >= 15) L.push(['quai', `Quai saturé : ${H.quai.waiting()} colis en attente`, 'P4', 'Logistique', 'tom', 'quai']);
     } catch {}
     return L;
