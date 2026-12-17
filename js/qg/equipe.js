@@ -40,6 +40,7 @@
     { id: 'tri', titre: n => `Trier ${n} palette(s) au point de collecte DEEE`, n: [1, 2, 3], val: () => compte('recyclage') },
     { id: 'reco', titre: n => `Envoyer ${n} fois le drone de reconnaissance`, n: [2, 4, 6], val: () => compte('reco') },
     { id: 'malware', titre: n => `Analyser ${n} fichier(s) au labo malware`, n: [1, 2, 4], val: () => compte('malware') },
+    { id: 'labos', titre: n => `Valider ${n} étape(s) dans les labos DFIR, cloud ou AD`, n: [2, 4, 6], val: () => evs().filter(e => ['dfir', 'cloud', 'ad'].includes(e.type)).length },
     { id: 'atlas', titre: n => `Poser ${n} questions à Atlas`, n: [3, 5, 8], val: () => compte('atlas') },
   ];
   function quetes() {

@@ -280,3 +280,9 @@ Benjamin Vincenti — Guardia Cyber School
 - **🕶️ Sous-sol secret (niveau -2)** : s'ouvre après 2 missions ou avec le passe-partout ; 4 défis avancés (encodages en couches, XOR, journal SSH, MD5 d'un PIN).
 - 12 nouveaux succès, 2 nouvelles quêtes.
 
+### Nouveautés v37
+- **🔬 Laboratoire DFIR** : enquête sur un incident fictif (Valdorne) avec journaux Windows (4624, 4688, 4698, 1102, Sysmon), artefacts (Prefetch, $MFT, Amcache, historique), traces Linux (auth.log, .bash_history, crontab), chronologie à épingler et rapport final téléchargeable en Markdown.
+- **☁️ Cloud Attack & Defense** : compte cloud simulé façon AWS (IAM, buckets S3, groupes de sécurité, CloudTrail) à auditer avec pièges, corrections proposées, puis reconstitution d'une attaque à partir des événements CloudTrail.
+- **🏛️ Laboratoire Active Directory** : domaine H51.LOCAL simulé (annuaire, groupes imbriqués et chemin vers les Admins du domaine, Kerberos étape par étape, audit : Kerberoasting, AS-REP roasting, krbtgt, délégation non contrainte, mot de passe en description, GPO faible).
+- 9 nouveaux succès, 1 nouvelle quête.
+

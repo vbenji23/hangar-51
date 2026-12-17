@@ -79,6 +79,9 @@
       ['✉️ Lettres ouvertes (5 €)', H.courrier?.gains() || 0],
       ['🕶️ Défis du sous-sol secret (50 €)', H.secret?.gains() || 0],
       ['🦈 Enquêtes du labo PCAP (10 €)', H.pcaplab?.gains() || 0],
+      ['🔬 Labo DFIR (15 € la conclusion)', H.dfir?.gains() || 0],
+      ['☁️ Cloud Attack & Defense', H.cloudlab?.gains() || 0],
+      ['🏛️ Labo Active Directory', H.adlab?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });

@@ -75,6 +75,15 @@
     ['malware-analyste', '🦠', 'Analyste malware', 'Analyser les quatre échantillons du laboratoire malware'],
     ['yara-maitre', '🎯', 'Maître YARA', 'Écrire une règle YARA sans faux positif ni faux négatif'],
     ['pcap-detective', '🦈', 'Détective réseau', 'Résoudre les trois enquêtes du laboratoire PCAP'],
+    ['chronologiste', '🕒', 'Chronologiste', 'Construire une chronologie DFIR parfaite'],
+    ['enqueteur-dfir', '🔬', 'Enquêteur DFIR', 'Trouver les six conclusions de l\'enquête DFIR'],
+    ['rapport-dfir', '📝', 'Rapport rendu', 'Télécharger le rapport d\'incident du labo DFIR'],
+    ['cloud-audit', '☁️', 'Auditeur cloud', 'Valider l\'audit du compte cloud Nimbus'],
+    ['cloud-parfait', '🌤️', 'Ciel dégagé', 'Audit cloud parfait : tous les problèmes, aucun faux positif'],
+    ['cloud-detect', '🔭', 'Œil sur CloudTrail', 'Reconstituer l\'attaque du compte cloud'],
+    ['kerberos', '🎟️', 'Kerberos maîtrisé', 'Suivre les cinq étapes de Kerberos'],
+    ['ad-audit', '🏛️', 'Auditeur AD', 'Valider l\'audit du domaine Active Directory'],
+    ['ad-parfait', '👑', 'Gardien du domaine', 'Audit Active Directory parfait'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -185,7 +194,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️' };
 
   function markdown() {
     const d = J.data;
