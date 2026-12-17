@@ -13,6 +13,8 @@
     ['.restreinte', '🚧 La zone restreinte', 'Le centre de commandement et sa carte de tout le hangar, les caméras, l\'interphone, l\'ascenseur, le terminal central, la maintenance, le cœur informatique, un laboratoire abandonné depuis 1989 et un bunker fermé par un code secret.'],
     ['.gestion', '🏗️ Infrastructure et gestion', 'Supervision, serveurs, refroidissement, énergie, entrepôt, accès, briefing, incidents, planification, personnel, projets et budget : tout ce qu\'il faut pour piloter le hangar.'],
     ['.cabinet', '💼 Le cabinet pro', 'Les outils du métier : CV, rapport de pentest, CVE et CVSS, règles YARA et Sigma, MITRE ATT&CK, logs, preuves, PCA/PRA, conformité, diagrammes réseau, coffre de mots de passe, comparateur de configurations, procédures et portfolio.'],
+    ['.speciales', '🛰️ Les installations spéciales', 'Commandement naval, station satellite, coffre-fort numérique, laboratoire robotique, centre de renseignement et centre de secours.'],
+    ['.atlasint', '◉ Atlas Intelligence', 'Les systèmes intelligents d\'Atlas : radar des événements, prédictions, traduction, commande vocale, mémoire, laboratoire de modèles IA, agents spécialisés et pilote automatique.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -57,7 +59,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();

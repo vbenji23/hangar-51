@@ -111,6 +111,10 @@
     flux: (a, b, p) => flux(lire(), a, b, p),
     incident: () => { const s = lire(); return s.incident ? { ...s.incident, nom: SCEN[s.incident.type][0] } : null; },
     gains: () => Object.values(lire().resolus).reduce((a, x) => a + x, 0) * 25,
+    audit: () => audit(lire()), regles: () => lire().regles, SCEN,
+    simuler: type => { const s = lire(); if (!SCEN[type] || !demarrer(s, type, false)) return false; ecrire(s); return true; },
+    isoler: ip => { const s = lire(), h = hote(s, ip); if (!h) return false; s.hotes[h[0]] = { ...etat(s, h[0]), isole: 1 }; ev(s, `🚧 ${h[1]} isolé (validé depuis Atlas Autopilot)`); ecrire(s); tick(); return true; },
+    majRegle: (i, action) => { const s = lire(); if (!s.regles[i]) return false; s.regles[i][3] = action; ev(s, `🧱 Règle ${i + 1} passée en « ${action} » (validé depuis Atlas Autopilot)`); ecrire(s); tick(); return true; },
   };
 
   H.view('reseau-hangar', {

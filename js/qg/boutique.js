@@ -90,6 +90,7 @@
       ['🍂 Missions de saison', H.saisons?.gains() || 0],
       ['📶 Incidents réseau maîtrisés', H.reseau?.gains() || 0],
       ['🖥️ Missions H51 OS', H.h51os?.gains?.() || 0],
+      ['🛰️ Installations spéciales', H.installations?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

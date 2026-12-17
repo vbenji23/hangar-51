@@ -162,6 +162,21 @@
     ['anti-ddos', '🌊', 'Brise-lames', 'Contenir un déni de service'],
     ['reseau-segmente', '🧩', 'Bien segmenté', 'Un pare-feu sans alerte d\'audit'],
     ['testeur-flux', '🚦', 'Testeur de flux', 'Tester un flux à travers le pare-feu'],
+    ['amiral', '⚓', 'Amiral', 'Prendre toutes les bonnes décisions au commandement naval'],
+    ['controleur-spatial', '🛰️', 'Contrôleur spatial', 'Gérer tous les incidents de la station satellite'],
+    ['gardien-coffre', '🗄️', 'Gardien du coffre', 'Créer le coffre-fort numérique'],
+    ['roboticien', '🤖', 'Roboticien', 'Réussir les 5 épreuves du laboratoire robotique'],
+    ['analyste-rens', '🕵️', 'Analyste du renseignement', 'Relier une note à une entité déjà connue'],
+    ['materiel-secours', '🧯', 'Tout est prêt', 'Vérifier tout le matériel de secours'],
+    ['secouriste', '🚑', 'Secouriste', 'Réussir tous les exercices d\'urgence'],
+    ['radar-atlas', '📡', 'Vigie', 'Ouvrir Atlas Radar'],
+    ['oracle', '🔮', 'Oracle', 'Consulter les prédictions d\'Atlas Predict'],
+    ['traducteur-atlas', '🌍', 'Traducteur', 'Traduire avec Atlas Translator'],
+    ['commande-vocale', '🎙️', 'À la voix', 'Donner une commande à Atlas Voice Control'],
+    ['memoire-atlas', '🧠', 'Mémorable', 'Confier un souvenir au Memory Core'],
+    ['labo-ia', '🧪', 'Laborantin IA', 'Comparer un modèle Ollama dans Atlas Laboratory'],
+    ['chef-agents', '🤝', 'Chef d\'équipe', 'Faire travailler les Atlas Agents ensemble'],
+    ['autopilote', '🧭', 'Copilote', 'Valider une action ou un rapport d\'Atlas Autopilot'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -280,7 +295,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
