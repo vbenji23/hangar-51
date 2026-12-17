@@ -10,7 +10,7 @@
     ['.annexes', '☕ Les annexes', 'Le toit et son héliport, le garage des véhicules, la cafétéria et sa borne d\'arcade, et l\'atelier où tu assembles des montages électroniques.'],
     ['.soussol', '⚡ Le sous-sol', 'Data center, groupe électrogène et archives. Toutes les deux heures, une panne s\'y déclare : à toi de la réparer.'],
     ['.labos', '🧬 Les laboratoires avancés', 'Threat Intelligence, analyse de malware et enquêtes réseau sur des captures PCAP : les outils des analystes.'],
-    ['.restreinte', '🚧 La zone restreinte', 'Le centre de commandement et sa carte de tout le hangar, le cœur informatique, un laboratoire abandonné depuis 1989 et un bunker fermé par un code secret.'],
+    ['.restreinte', '🚧 La zone restreinte', 'Le centre de commandement et sa carte de tout le hangar, les caméras, l\'interphone, l\'ascenseur, le terminal central, la maintenance, le cœur informatique, un laboratoire abandonné depuis 1989 et un bunker fermé par un code secret.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;

@@ -6,9 +6,10 @@
     ['salles', '🏭 Les 24 salles d\'outils', 'Surface', '#4f7fe0', Object.keys(H.rooms || {})],
     ['qg', '🎖️ Quartier général', 'Surface', '#f2c230', ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'regie']],
     ['quai', '📦 Quai et accueil', 'Surface', '#f2994a', ['quai', 'foyer', 'boiteauxlettres']],
-    ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
+    ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'meteo', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
     ['labos', '🧬 Laboratoires avancés', 'Surface', '#eb5757', ['threatintel', 'malware', 'pcaplab', 'dfir', 'cloudlab', 'adlab']],
-    ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'coeur', 'abandonne']],
+    ['restreinte', '🚧 Zone restreinte', 'Surface', '#f2994a', ['commandement', 'cameras', 'interphone', 'ascenseur', 'terminal', 'maintenance']],
+    ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
   ];
@@ -31,6 +32,10 @@
         case 'secret': return H.secret?.ouvert() ? ['', 'ouvert'] : ['verrou', 'verrouillé'];
         case 'bunker': return H.bunker?.ouvert() ? ['', 'ouvert'] : ['verrou', 'code requis'];
         case 'directeur': return ['', 'bureau'];
+        case 'maintenance': { const n = H.maintenance?.pannes().length; return n ? ['alerte', `${n} machine(s) en panne`] : ['', 'tout tourne']; }
+        case 'electricite': { const d = H.electricite?.disjonctes() || []; return d.length ? ['alerte', 'disjoncteur déclenché'] : ['', 'sous tension']; }
+        case 'cameras': return H.maintenance?.enPanne('cameras') ? ['alerte', 'pas de signal'] : ['', 'en ligne'];
+        case 'ascenseur': return H.maintenance?.enPanne('ascenseur') ? ['alerte', 'hors service'] : ['', 'en service'];
         default: if (p && p.lieu === id) return ['alerte', 'panne !']; return ['', ''];
       }
     } catch { return ['', '']; }

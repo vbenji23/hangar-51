@@ -293,3 +293,14 @@ Benjamin Vincenti — Guardia Cyber School
 - **🛰️ Le centre de commandement** : carte interactive de toutes les installations par niveau, avec alertes, choses à faire, lieux verrouillés, salles visitées et fil d'activité.
 - 7 nouveaux succès. Correction de deux succès en double (« explorateur », « archéologue »).
 
+### Nouveautés v39 : systèmes interactifs
+- **📹 Mur de caméras** : toutes les salles en direct (couleur, noir et blanc, vision nocturne, thermique), agrandissement, mouvement détecté pendant une intrusion, « pas de signal » si les caméras sont en panne.
+- **📢 Interphone général** : annonce affichée en bandeau dans toutes les pages, avec carillon et lecture à voix haute (synthèse vocale du navigateur).
+- **🛗 Ascenseur** : du toit (+1) au bunker (-3), avec lecteur de badge et cabine animée ; hors service s'il tombe en panne.
+- **🔑 Badge personnel** : autorisations d'accès (surface, toit, -1, direction, -2, -3) affichées sur le badge et vérifiées par l'ascenseur.
+- **⚡ Tableau électrique** : 6 circuits à 32 A, pics de charge toutes les 15 min, délestage et réarmement, groupe électrogène (préchauffage, démarrage, bascule, carburant) et onduleur quand le réseau tombe.
+- **🌦️ Station météo** : météo réelle, automatique (évolue toutes les 20 min avec prévisions) ou manuelle (orage compris), et ambiance jour/nuit.
+- **⌨️ Terminal central** : console qui pilote le hangar (status, goto, annonce, meteo, lumiere, radio, badge, pannes, courant…), historique et complétion ; touche ² pour l'ouvrir de n'importe où.
+- **🔧 Maintenance** : 7 machines qui s'usent en temps réel et tombent en panne (ascenseur, caméras, clim, convoyeur, imprimante 3D, distributeur, onduleur), avec procédures d'intervention à choisir.
+- 11 nouveaux succès.
+

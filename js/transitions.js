@@ -1,6 +1,6 @@
 // Transitions entre les lieux : portes coulissantes pour entrer dans une salle, ascenseur pour descendre au sous-sol
 (() => {
-  const SOUS_SOL = ['datacenter', 'groupe', 'archives', 'brassage', 'secret', 'coeur', 'abandonne', 'bunker'];
+  const SOUS_SOL = ['datacenter', 'groupe', 'archives', 'brassage', 'secret', 'coeur', 'abandonne', 'bunker', 'electricite'];
   let avant = location.hash.replace('#', '').split('-')[0];
   addEventListener('hashchange', () => {
     const id = location.hash.replace('#', '').split('-')[0], prec = avant; avant = id;

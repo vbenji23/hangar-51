@@ -91,6 +91,17 @@
     ['fouilleur', '🔦', 'Fouilleur', 'Examiner tous les objets du laboratoire abandonné'],
     ['echo-dechiffre', '🏺', 'Archéologue numérique', 'Déchiffrer echo.dat dans le laboratoire abandonné'],
     ['commandant', '🛰️', 'Au centre de tout', 'Entrer dans le centre de commandement'],
+    ['technicien-maintenance', '🔧', 'Technicien de maintenance', 'Réussir une intervention de maintenance'],
+    ['maintenance-pro', '🛠️', 'Pro de la maintenance', 'Réussir 10 interventions de maintenance'],
+    ['speaker', '📢', 'Speaker', 'Diffuser une annonce à l\'interphone général'],
+    ['oeil', '📹', 'Œil de lynx', 'Agrandir une caméra du mur de surveillance'],
+    ['ascenseur', '🛗', 'Ascensoriste', 'Prendre l\'ascenseur du hangar'],
+    ['grand-plongeon', '⏬', 'Grand plongeon', 'Descendre en ascenseur au niveau -2 ou -3'],
+    ['electricien', '🛢️', 'Électricien', 'Démarrer et coupler le groupe électrogène'],
+    ['disjoncteur', '💥', 'Plus de peur que de mal', 'Réarmer un disjoncteur après un délestage'],
+    ['meteorologue', '🌦️', 'Météorologue', 'Changer le mode de la station météo'],
+    ['console', '⌨️', 'Console', 'Taper une commande au terminal central'],
+    ['sysadmin', '🧑‍💻', 'Administrateur système', 'Utiliser toutes les commandes du terminal central'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -201,7 +212,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

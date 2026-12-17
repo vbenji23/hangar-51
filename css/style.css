@@ -1269,3 +1269,75 @@ html.deco-horloge .horloge-deco,html.deco-distributeur .distrib-deco{display:blo
 .cm-fil{list-style:none;padding:0;margin:0;font-size:13px}.cm-fil li{padding:5px 0;border-bottom:1px solid var(--line)}.cm-fil li span{margin-right:6px}.cm-fil small{color:var(--muted);margin-right:6px;font-family:var(--mono)}
 @media (prefers-reduced-motion:reduce){.co-noyau,.co-anneau,.co-faisceau,.co-led,.ab-texte,.ab-rayon,.ab-poussiere,.bk-led,.cm-l.alerte::after{animation:none}.bk-battant{transition:none}}
 .co-e b,.co-e small{grid-column:2}.co-e i{grid-column:3}
+
+/* v39 : systèmes interactifs */
+.bd-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.bd-a{padding:8px 10px;border-radius:8px;border:1px dashed var(--line);opacity:.7}.bd-a.ok{border-style:solid;border-color:var(--ok);opacity:1}.bd-a small{display:block;color:var(--muted)}
+.mt-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
+.mt-m{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--ok)}.mt-m.usee{border-left-color:#f2994a}.mt-m.panne{border-left-color:#eb5757;background:#eb57570d}
+.mt-tete{display:flex;gap:10px;align-items:center}.mt-tete div{flex:1}.mt-tete small{display:block;color:var(--muted)}.mt-e{font-size:28px}
+.mt-symp{margin:4px 0;font-weight:600;color:#eb5757}
+.mt-procs{display:grid;gap:6px;margin-top:6px}.mt-procs .btn{text-align:left;white-space:normal;height:auto;padding:8px 10px}
+.ip-bandeau{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:300;display:flex;gap:12px;align-items:center;max-width:min(720px,calc(100vw - 24px));padding:12px 18px;border-radius:12px;background:#1d1f22;color:#f4f1e6;border:2px solid #f2994a;box-shadow:0 18px 40px #000a;animation:ipin .4s ease}
+.ip-bandeau small{display:block;font:700 10px var(--mono);letter-spacing:.15em;color:#f2994a}.ip-bandeau b{font-size:15px}.ip-ic{font-size:28px;animation:twk .8s steps(2) infinite}
+.ip-bandeau.out{opacity:0;transform:translate(-50%,-20px);transition:.5s}
+@keyframes ipin{from{opacity:0;transform:translate(-50%,-30px)}}
+#ip-t{width:100%;margin-top:8px}.ip-modeles{display:grid;gap:6px}.ip-m{text-align:left;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg,transparent);color:inherit;font:inherit;font-size:13px;cursor:pointer}.ip-m:hover{border-color:#f2994a}
+/* caméras */
+.cam-mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px;padding:10px;border-radius:10px;background:#0c0e10}
+.cam-f{position:relative;aspect-ratio:16/9;overflow:hidden;border:2px solid #2a2f36;border-radius:4px;background:#000;padding:0;cursor:pointer;display:block;width:100%}
+.cam-f:hover{border-color:#6fcf7f}
+.cam-img{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none}.cam-img .room-banner{width:100%;height:100%;margin:0;border:0;border-radius:0}.cam-img .room-banner svg{height:100%}.cam-img .room-banner>:not(svg){display:none}
+.cam-img.nb{filter:grayscale(1) contrast(1.2) brightness(.9)}.cam-img.nuit{filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(.8) contrast(1.3)}.cam-img.thermique{filter:invert(1) hue-rotate(180deg) saturate(4) contrast(1.4)}
+.cam-bruit{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px);mix-blend-mode:multiply}
+.cam-hud{position:absolute;font:700 9px var(--mono);color:#e8f5e8;text-shadow:0 0 3px #000;padding:3px 5px;letter-spacing:.05em}
+.cam-hud.tl{top:0;left:0}.cam-hud.tr{top:0;right:0;color:#ff6b6b}.cam-hud.bl{bottom:0;left:0}
+.cam-rec{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eb5757;margin-right:3px;animation:twk 1s steps(2) infinite}
+.cam-f.off{background:repeating-radial-gradient(circle at 30% 40%,#333 0 1px,#111 1px 3px)}.cam-f.off .cam-img{display:none}
+.cam-ns{position:absolute;inset:0;display:grid;place-items:center;font:800 13px var(--mono);color:#ccc;letter-spacing:.2em;animation:twk 1.4s steps(2) infinite}
+.cam-f.mvt{border-color:#eb5757;box-shadow:0 0 0 2px #eb5757}.cam-alerte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eb5757dd;color:#fff;font:800 11px var(--mono);padding:4px 8px;border-radius:4px;animation:twk 1s steps(2) infinite}
+.cam-grand{margin-top:10px}.cam-f.gros{max-width:960px;margin:0 auto;cursor:default}.cam-f.gros .cam-hud{font-size:13px}
+/* ascenseur */
+.as-zone{display:grid;grid-template-columns:200px 1fr;gap:14px;margin-bottom:12px}
+@media (max-width:640px){.as-zone{grid-template-columns:110px 1fr}}
+.as-gaine{position:relative;height:420px;border-radius:8px;background:repeating-linear-gradient(90deg,#2a2f36 0 6px,#232830 6px 12px);border:3px solid #3a4352;overflow:hidden}
+.as-niv{position:relative;height:20%;border-bottom:2px dashed #ffffff22;padding:6px 8px;color:#9aa5b1;font:12px var(--mono)}.as-niv span{font-weight:800;font-size:16px;color:#cfd6de;margin-right:6px}.as-niv small{display:block}
+.as-niv.ici span{color:#f2c230}
+.as-cabine{position:absolute;right:8px;width:56px;height:20%;transition:top 1s ease-in-out;padding:4px 0}
+.as-portes{height:100%;display:flex;border:3px solid #f2c230;border-radius:4px;background:#ffe9a8;overflow:hidden;box-shadow:0 0 12px #f2c23066}
+.as-portes i{flex:1;background:linear-gradient(90deg,#9aa5b1,#cfd6de);transition:transform .6s}.as-portes i:first-child{border-right:1px solid #555}
+.as-portes.ouvertes i:first-child{transform:translateX(-80%)}.as-portes.ouvertes i:last-child{transform:translateX(80%)}
+.as-panneau{display:flex;flex-direction:column;gap:10px;align-items:center;background:linear-gradient(#cfd6de,#9aa5b1);color:#1d1f22}
+.as-ecran{width:100%;max-width:280px;padding:10px;border-radius:6px;background:#1a0c05;color:#ff8a3a;font:800 18px var(--mono);text-align:center;letter-spacing:.1em;text-shadow:0 0 8px #ff8a3a}
+.as-boutons{display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:280px}
+.as-b{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:30px;border:2px solid #5a6270;background:#e8ecef;cursor:pointer;font:inherit;color:#1d1f22}
+.as-b b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#3a4352;color:#fff;font-family:var(--mono)}
+.as-b.ici b{background:#f2c230;color:#1d1f22;box-shadow:0 0 10px #f2c230}.as-b.verrou{opacity:.75}.as-b:disabled{cursor:not-allowed;opacity:.6}
+.as-lecteur{display:flex;align-items:center;gap:8px;font:700 12px var(--mono)}.as-led{width:12px;height:12px;border-radius:50%;background:#6b7280}.as-led.rouge{background:#eb5757;box-shadow:0 0 8px #eb5757}.as-led.vert{background:#6fcf7f;box-shadow:0 0 8px #6fcf7f}
+.as-dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+/* électricité */
+.el-src{padding:10px;border-radius:8px;border:1px solid var(--line);margin-bottom:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.el-src small{color:var(--muted)}
+.el-src.on{border-color:var(--ok);box-shadow:0 0 0 2px #6fcf7f33}.el-src.ko small{color:#eb5757}
+.el-seq{display:flex;flex-wrap:wrap;gap:6px}
+.el-total{font:800 34px var(--mono)}.el-total.ko{color:#eb5757}
+.el-pic{margin-top:10px;padding:10px;border-radius:8px;background:#f2c2301a;border-left:4px solid #f2c230;font-size:13.5px}
+.el-tableau{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}
+.el-c{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--ok)}.el-c.dj{border-top-color:#eb5757;background:#eb57570d}
+.el-tete{display:flex;justify-content:space-between;align-items:center}
+.el-dj{width:22px;height:34px;border-radius:4px;background:#2a2f36;position:relative;border:2px solid #555}.el-dj i{position:absolute;left:3px;right:3px;top:3px;height:12px;border-radius:2px;background:#6fcf7f;transition:.3s}.el-dj.bas i{top:auto;bottom:3px;background:#eb5757}
+.el-a{font:800 20px var(--mono)}.el-a small{font-size:11px;font-weight:400;color:var(--muted)}.el-a.ko{color:#eb5757}
+.el-apps{list-style:none;padding:0;margin:0;font-size:13px}.el-apps li{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dashed var(--line)}.el-apps li.eteint{opacity:.5}.el-apps label{display:flex!important;flex-direction:row!important;gap:6px;align-items:center}.el-apps input{width:auto!important;margin:0}.el-apps small{color:var(--muted)}
+.el-msg{color:#eb5757;font-weight:600;font-size:13px;margin:0}
+/* station météo */
+.mt-ciel{text-align:center;color:#fff;background:linear-gradient(180deg,#7fb9e6,#3b78b0)}.mt-ciel.nuageux{background:linear-gradient(180deg,#9aa5b1,#5a6270)}.mt-ciel.pluie,.mt-ciel.orage{background:linear-gradient(180deg,#4a5568,#2d3748)}.mt-ciel.brouillard{background:linear-gradient(180deg,#cfd6de,#9aa5b1);color:#1d1f22}.mt-ciel.neige{background:linear-gradient(180deg,#dfe9f3,#a7bccf);color:#1d1f22}
+.mt-ciel h3{margin:0}.mt-gros{font-size:72px;animation:cadeau 4s ease-in-out infinite}
+.mt-modes{display:grid;gap:6px}.mt-mode{display:grid!important;grid-template-columns:auto 1fr;gap:2px 8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}.mt-mode input{grid-row:1/3;width:auto!important;margin:3px 0 0}.mt-mode small{color:var(--muted)}.mt-mode.on{border-color:#56ccf2;background:#56ccf214}
+.mt-types{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mt-prev{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}.mt-prev div{padding:8px 4px;border-radius:8px;border:1px solid var(--line)}.mt-prev .now{border-color:#56ccf2}.mt-prev span{display:block;font-size:28px}.mt-prev small,.mt-prev b{display:block;font-size:11px}
+@media (max-width:640px){.mt-prev{grid-template-columns:repeat(3,1fr)}}
+/* terminal central */
+.tc-ecran{background:#020a05;color:#6fcf7f;border-radius:10px;padding:12px 14px;font:13px var(--mono);height:440px;overflow:auto;border:2px solid #1f3a28;box-shadow:inset 0 0 40px #6fcf7f1a;cursor:text}
+.tc-ecran pre{margin:0;white-space:pre-wrap;color:inherit;font:inherit;text-shadow:0 0 3px #6fcf7f66}
+.tc-ecran .ab-ligne span{color:#56ccf2;white-space:nowrap}.tc-ecran .ab-ligne input{color:#6fcf7f!important;caret-color:#6fcf7f}
+.tc-raccourcis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tc-raccourcis .btn{font-family:var(--mono);font-size:12px}
+@media (prefers-reduced-motion:reduce){.cam-rec,.cam-ns,.cam-alerte,.ip-ic,.mt-gros{animation:none}.as-cabine,.as-portes i{transition:none}}

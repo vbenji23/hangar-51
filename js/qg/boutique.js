@@ -85,6 +85,8 @@
       ['🔐 Bunker (plan de crise)', H.bunker?.gains() || 0],
       ['💠 Cœur informatique stabilisé (10 €)', H.coeur?.gains() || 0],
       ['🕸️ Laboratoire abandonné', H.abandonne?.gains() || 0],
+      ['🔧 Primes de maintenance', H.maintenance?.gains() || 0],
+      ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });
@@ -115,6 +117,7 @@
 
   const BOISSONS = ['☕ Un café bien serré. Parfait pour une nuit de garde.', '🧃 Un jus de pomme. Ça change du café.', '🥤 Un soda glacé. Le distributeur fait un bruit de réacteur.', '🍫 Un chocolat chaud. Le distributeur a même mis de la mousse.', '🫖 Un thé vert. Atlas approuve.', '💧 Une bouteille d\'eau. Sage décision.', '⚡ Une boisson énergisante. Tu entends les serveurs à travers les murs maintenant.', '🙃 Le distributeur a avalé ta pièce… puis te rend deux canettes. Jour de chance !'];
   function servir() {
+    if (H.maintenance?.enPanne('distributeur')) { H.toast?.('🥤 Le distributeur est en panne : il avale ta pièce. <a href="#maintenance">Maintenance →</a>'); return; }
     const b = BOISSONS[Math.floor(Math.random() * BOISSONS.length)];
     H.toast?.(b); H.ambiance?.sound?.chime?.(); H.journal?.log('cafe', 'Distributeur du hall : ' + b.slice(3));
   }

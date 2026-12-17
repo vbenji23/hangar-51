@@ -20,7 +20,7 @@
 
   /* ---------- météo du jour ---------- */
   const METEOS = ['degage', 'nuageux', 'pluie', 'brouillard', 'neige'];
-  const METEO_LABEL = { degage: 'Ciel dégagé', nuageux: 'Nuageux', pluie: 'Pluie', brouillard: 'Brouillard', neige: 'Neige' };
+  const METEO_LABEL = { orage: 'Orage', degage: 'Ciel dégagé', nuageux: 'Nuageux', pluie: 'Pluie', brouillard: 'Brouillard', neige: 'Neige' };
   let forced = null;
   function meteo() {
     if (forced) return forced;
