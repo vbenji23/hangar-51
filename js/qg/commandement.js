@@ -13,6 +13,7 @@
     ['cabinet', '💼 Cabinet pro', 'Surface', '#2bb3a3', ['cv-cyber', 'rapport-pentest', 'cve', 'cvss', 'yara-gen', 'mitre-navigator', 'sigma-gen', 'logs', 'preuves', 'pca-pra', 'conformite', 'diagramme', 'coffre', 'comparateur', 'procedures', 'portfolio']],
     ['speciales', '🛰️ Installations spéciales', 'Surface', '#56ccf2', ['naval', 'satellite', 'coffre-fort', 'robotique', 'renseignement', 'secours']],
     ['atlasint', '◉ Atlas Intelligence', 'Surface', '#f2c230', ['atlas-radar', 'atlas-predict', 'atlas-translator', 'atlas-voice', 'atlas-memory', 'atlas-lab', 'atlas-agents', 'atlas-autopilot']],
+    ['vie', '🏡 Vie quotidienne', 'Surface', '#e0925a', ['agenda', 'messagerie', 'annonces', 'centre-courrier', 'journal-meteo', 'detente', 'photomaton', 'personnalisation', 'livre-or', 'chronique']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

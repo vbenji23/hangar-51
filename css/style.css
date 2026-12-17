@@ -1683,3 +1683,50 @@ body.saison-hiver .hall-intro{box-shadow:inset 0 3px 0 #9fd8ef}body.saison-print
 .ag-fil{display:flex;flex-direction:column;gap:8px}.ag-msg{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r);padding:10px 12px;font-size:14px;line-height:1.5}.ag-msg>b{color:var(--c);display:block;margin-bottom:4px}.ag-msg pre{margin:6px 0}
 .ap-act{padding:8px 0;border-bottom:1px solid var(--line)}.ap-act.prep b{color:var(--text)}
 .pca-sc label,.ag-choix label,.al-mods label{flex-direction:row;align-items:center;flex-wrap:wrap}
+
+/* ===== v46 : vie quotidienne ===== */
+.hangar{grid-template-areas:"nord nord nord" "ouest qg est" "sud sud sud" "formation formation formation" "dock dock dock" "annexes annexes annexes" "soussol soussol soussol" "labos labos labos" "restreinte restreinte restreinte" "gestion gestion gestion" "cabinet cabinet cabinet" "speciales speciales speciales" "atlasint atlasint atlasint" "vie vie vie"}
+@media (max-width:1100px){.hangar{grid-template-areas:"qg qg" "nord nord" "ouest est" "sud sud" "formation formation" "dock dock" "annexes annexes" "soussol soussol" "labos labos" "restreinte restreinte" "gestion gestion" "cabinet cabinet" "speciales speciales" "atlasint atlasint" "vie vie"}}
+@media (max-width:900px){.hangar{grid-template-areas:"qg" "nord" "ouest" "est" "sud" "formation" "dock" "annexes" "soussol" "labos" "restreinte" "gestion" "cabinet" "speciales" "atlasint" "vie"}}
+.hangar .vie{grid-area:vie;border-color:color-mix(in srgb,#e0925a 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#e0925a 7%,var(--wingbg,transparent)),var(--wingbg,transparent))}
+.vie .qg-ic{color:#e0925a}
+body.perso-lum .facade,body.perso-lum .hall-intro,body.perso-lum .saison-bandeau{filter:var(--perso-filtre)}
+.vie-enseigne-wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:0 0 10px;padding:8px;border-radius:12px;background:#0b0f14}
+.vie-enseigne{font-size:clamp(20px,4vw,34px);font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 0 4px var(--e),0 0 12px var(--e),0 0 28px var(--e);text-transform:uppercase}
+.vie-enseigne.pixel{font-family:var(--mono);letter-spacing:.15em}.vie-enseigne.manuscrite{font-family:"Segoe Print","Comic Sans MS",cursive;text-transform:none}
+.vie-enseigne.clignote{animation:vie-neon 4s infinite}@keyframes vie-neon{0%,18%,22%,60%,64%,100%{opacity:1}20%,62%{opacity:.35}}
+.vie-decos{display:flex;gap:6px;font-size:22px}.vie-decos i{font-style:normal;display:inline-block;animation:sb-flotte 3s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+@media (prefers-reduced-motion:reduce){.vie-enseigne.clignote,.vie-decos i{animation:none}}
+.vie-pastille{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.vie-pastille.on{outline:3px solid var(--text)}
+.vie-deco-choix{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vie-deco-choix button{font-size:22px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}.vie-deco-choix button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--panel2))}
+.vie-apercu{padding:8px;border-radius:10px;background:var(--well)}
+.vie-liege{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px;border-radius:12px;background:#a77b4f;background-image:radial-gradient(#8d6440 1px,transparent 1px);background-size:6px 6px;margin-bottom:14px}
+.vie-postit{background:color-mix(in srgb,var(--c) 30%,#fffbe8);color:#2b2b2b;padding:10px 12px;border-radius:2px;box-shadow:2px 4px 10px #0005;transform:rotate(-.6deg);cursor:pointer;position:relative}
+.vie-postit:nth-child(2n){transform:rotate(.8deg)}.vie-postit::before{content:"📍";position:absolute;top:-10px;left:50%;transform:translateX(-50%)}
+.vie-postit small{color:#555}.vie-postit b{display:block;margin:2px 0}.vie-postit p{margin:4px 0;font-size:13px}.vie-postit a{color:#7a4b12}.vie-postit.lu{opacity:.62}
+.vie-postit:not(.lu)::after{content:"NOUVEAU";position:absolute;top:6px;right:8px;font-size:9px;font-weight:800;color:#c0392b}
+.vie-msg{display:grid;grid-template-columns:280px 1fr;gap:12px;align-items:start}@media (max-width:800px){.vie-msg{grid-template-columns:1fr}}
+.vie-contacts{display:flex;flex-direction:column;gap:4px}.vie-contacts button{display:flex;gap:8px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:var(--r);padding:7px 9px;color:var(--text);cursor:pointer}
+.vie-contacts button.on{background:var(--panel2);border-color:var(--c)}.vie-contacts small{display:block;color:var(--muted);font-size:11.5px}.vie-contacts em{margin-left:auto;background:#eb5757;color:#fff;border-radius:9px;padding:0 7px;font-style:normal;font-size:12px}
+.vie-av{width:32px;height:32px;border-radius:50%;background:var(--c);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.vie-bulles{display:flex;flex-direction:column;gap:6px;max-height:440px;overflow:auto;margin-bottom:8px}
+.vie-b{max-width:80%;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.4}.vie-b small{display:block;font-size:11px;opacity:.7}
+.vie-b.emp{background:var(--panel2);align-self:flex-start}.vie-b.atlas{background:#f2c23026;border:1px solid #f2c23066;align-self:flex-start}.vie-b.moi{background:var(--accent);color:#111;align-self:flex-end}
+.vie-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.vie-cal>b{text-align:center;font-size:12px;color:var(--muted)}
+.vie-cal button{aspect-ratio:1.1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px}
+.vie-cal button.auj{border-color:var(--accent)}.vie-cal button.sel{background:color-mix(in srgb,var(--accent) 25%,var(--panel2))}.vie-cal i{display:flex;gap:2px}.vie-cal u{width:6px;height:6px;border-radius:50%;text-decoration:none}
+.vie-resp{display:flex;align-items:center;gap:14px;cursor:pointer;padding:6px}.vie-resp i{width:54px;height:54px;border:3px solid #6fcf7f;border-radius:6px;display:block}
+.vie-resp.on i{animation:vie-resp 16s linear infinite}@keyframes vie-resp{0%{transform:scale(.6)}25%{transform:scale(1)}50%{transform:scale(1)}75%{transform:scale(.6)}100%{transform:scale(.6)}}
+.vie-jeu canvas{display:block;max-width:100%;border-radius:8px;margin:6px 0}
+.vie-pad{display:grid;grid-template-columns:repeat(4,48px);gap:6px}.vie-pad button{height:40px;font-size:18px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.vie-dactylo{text-align:center;padding:10px}.vie-dactylo #dt-mot{font-size:28px;font-weight:800;font-family:var(--mono);margin:10px 0;color:var(--accent)}.vie-dactylo input{width:100%;max-width:320px;font-size:18px;text-align:center}
+.vie-photo img{max-width:100%;border-radius:6px;display:block}
+.vie-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.vie-galerie figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;position:relative}.vie-galerie img{width:100%;border-radius:4px;display:block}.vie-galerie figcaption{font-size:12px;color:var(--muted);margin-top:4px}.vie-galerie figure>div{position:absolute;top:8px;right:8px;background:#000a;border-radius:6px}
+.vie-livre{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.vie-page{background:#fbf6e9;color:#3a2f22;border:1px solid #e2d5b5;border-radius:4px;padding:14px 16px;font-family:Georgia,serif;position:relative;box-shadow:0 2px 6px #0002}.vie-page p{font-style:italic;margin:0 0 8px}.vie-page small{display:block;color:#7a6a50;margin-top:4px}.vie-page .icon-btn{position:absolute;top:4px;right:4px;color:#7a6a50}
+.vie-courrier{display:flex;flex-direction:column;gap:8px}
+.vie-lettre{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-left:5px solid #56ccf2;border-radius:var(--r);padding:10px 12px;cursor:pointer;flex-wrap:wrap}
+.vie-lettre.intervention{border-left-color:#f2994a}.vie-lettre.recompense{border-left-color:#f2c230}.vie-lettre small{color:var(--muted)}.vie-lettre b{display:block}.vie-lettre p{margin:3px 0 0;font-size:13.5px}.vie-lettre.lu{opacity:.72}
+.vie-lettre:not(.lu) b::after{content:" ●";color:#eb5757}
+.vie-gazette{display:flex;flex-direction:column;gap:14px}.vie-gazette article{background:#f4efe2;color:#222;border:1px solid #d6ccb4;padding:16px 22px;font-family:Georgia,serif;border-radius:3px}
+.vie-gazette header{border-bottom:3px double #222;margin-bottom:8px}.vie-gazette small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#555}.vie-gazette h2{margin:4px 0 6px;font-size:24px}.vie-gazette p{line-height:1.6;margin:6px 0;text-align:justify}
