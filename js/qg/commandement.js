@@ -1,0 +1,63 @@
+// Le centre de commandement : la carte interactive de toutes les installations du hangar,
+// avec leur état en direct (alertes, choses à faire, lieux verrouillés, salles visitées) et le fil d'activité.
+(() => {
+  // groupes de la carte : [clé, nom, niveau, couleur, ids]
+  const GROUPES = () => [
+    ['salles', '🏭 Les 24 salles d\'outils', 'Surface', '#4f7fe0', Object.keys(H.rooms || {})],
+    ['qg', '🎖️ Quartier général', 'Surface', '#f2c230', ['journal', 'missions', 'quetes', 'calendrier', 'trophees', 'classement', 'badge', 'securite', 'directeur', 'regie']],
+    ['quai', '📦 Quai et accueil', 'Surface', '#f2994a', ['quai', 'foyer', 'boiteauxlettres']],
+    ['annexes', '☕ Annexes', 'Surface', '#56ccf2', ['toit', 'serre', 'garage', 'cafeteria', 'atelier', 'reparation', 'boutique', 'pneumatique', 'conduits', 'quiz', 'motdujour', 'recyclage', 'reconnaissance', 'fabrication']],
+    ['labos', '🧬 Laboratoires avancés', 'Surface', '#eb5757', ['threatintel', 'malware', 'pcaplab', 'dfir', 'cloudlab', 'adlab']],
+    ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'coeur', 'abandonne']],
+    ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
+    ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
+  ];
+  const nom = id => H.rooms?.[id]?.name || H.views?.[id]?.title || id;
+  // état d'un lieu : [classe, texte] ; classe = alerte | afaire | verrou | ''
+  function etat(id) {
+    try {
+      const p = H.soussol?.active();
+      switch (id) {
+        case 'quai': return H.quai?.waiting() ? ['alerte', `${H.quai.waiting()} colis en attente`] : ['', 'à jour'];
+        case 'securite': return H.securite?.alerte?.() ? ['alerte', 'intrusion en cours'] : ['', 'calme'];
+        case 'serre': return H.serre?.soif() ? ['alerte', 'plantes assoiffées'] : H.serre?.pretes() ? ['afaire', 'récolte prête'] : ['', 'ça pousse'];
+        case 'pneumatique': return H.pneumatique?.dispo() ? ['afaire', `${H.pneumatique.dispo()} capsule(s)`] : ['', 'rien en attente'];
+        case 'quiz': return H.quiz?.restantes() ? ['afaire', `${H.quiz.restantes()} question(s)`] : ['', 'fait aujourd\'hui'];
+        case 'motdujour': return H.motdujour?.fait() ? ['', 'fait aujourd\'hui'] : ['afaire', 'mot à deviner'];
+        case 'boiteauxlettres': return H.courrier?.nouvelle() ? ['afaire', 'nouvelle lettre'] : ['', 'boîte vide'];
+        case 'recyclage': return H.recyclage?.fait() ? ['', 'tri fait'] : ['afaire', 'palette à trier'];
+        case 'calendrier': return H.surprises?.dispo?.() ? ['afaire', 'case à ouvrir'] : ['', 'ouvert'];
+        case 'reconnaissance': return H.reco?.enVol() ? ['', 'en vol'] : H.reco?.sortiesRestantes() > 0 ? ['afaire', 'drone prêt'] : ['', 'batterie à plat'];
+        case 'secret': return H.secret?.ouvert() ? ['', 'ouvert'] : ['verrou', 'verrouillé'];
+        case 'bunker': return H.bunker?.ouvert() ? ['', 'ouvert'] : ['verrou', 'code requis'];
+        case 'directeur': return ['', 'bureau'];
+        default: if (p && p.lieu === id) return ['alerte', 'panne !']; return ['', ''];
+      }
+    } catch { return ['', '']; }
+  }
+
+  let filtre = 'tous';
+  H.view('commandement', {
+    title: 'Le centre de commandement', icon: 'commandement', sub: 'Carte de toutes les installations', zone: 'Zone restreinte',
+    render(v) {
+      H.journal?.earn('commandant');
+      const draw = () => {
+        const vus = new Set(H.journal?.data?.stats?.visited || []), G = GROUPES();
+        const tous = G.flatMap(g => g[4]).filter(id => H.rooms?.[id] || H.views?.[id]);
+        const E = Object.fromEntries(tous.map(id => [id, etat(id)]));
+        const nA = tous.filter(id => E[id][0] === 'alerte').length, nF = tous.filter(id => E[id][0] === 'afaire').length;
+        const garder = id => filtre === 'tous' || (filtre === 'alertes' && E[id][0] === 'alerte') || (filtre === 'afaire' && ['alerte', 'afaire'].includes(E[id][0])) || (filtre === 'nonvus' && H.rooms?.[id] && !vus.has(id));
+        const d = H.journal?.data || { badges: {}, events: [] }, nB = Object.keys(d.badges || {}).length, totB = H.journal?.BADGES?.length || 0;
+        const salles = Object.keys(H.rooms || {}), nV = salles.filter(id => vus.has(id)).length;
+        const niveaux = ['Surface', 'Niveau -1', 'Niveau -2', 'Bunker'];
+        v.innerHTML = `<div class="room-head"><div><div class="stencil" style="color:#56ccf2">🚧 Zone restreinte</div><h1>Le centre de commandement</h1><p>Un écran géant courbe, des pupitres en cercle : d'ici on voit tout le hangar. Chaque installation est sur la carte, avec son état en direct. Clique sur un lieu pour t'y rendre.</p></div>${H.banner('commandement', '#56ccf2')}</div>
+          <div class="stats"><div class="stat"><b style="color:${nA ? '#eb5757' : 'inherit'}">${nA}</b><span>alerte(s)</span></div><div class="stat"><b>${nF}</b><span>chose(s) à faire aujourd'hui</span></div><div class="stat"><b>${nV}/${salles.length}</b><span>salles d'outils visitées</span></div><div class="stat"><b>${nB}/${totB}</b><span>succès débloqués</span></div></div>
+          <div class="bq-onglets">${[['tous', '🗺️ Tout'], ['alertes', '🚨 Alertes'], ['afaire', '📋 À faire'], ['nonvus', '👣 Salles pas encore visitées']].map(([k, n]) => `<button class="btn ${filtre === k ? 'primary' : ''}" data-f="${k}">${n}</button>`).join('')}<span class="cm-leg"><i class="alerte"></i>alerte <i class="afaire"></i>à faire <i class="verrou"></i>verrouillé <i class="vu"></i>visité</span></div>
+          <div class="cm-carte">${niveaux.map(nv => { const gs = G.filter(g => g[2] === nv); return `<div class="cm-niveau"><div class="cm-nv">${nv === 'Surface' ? '▲ SURFACE' : '▼ ' + nv.toUpperCase()}</div><div class="cm-zones ${nv === 'Surface' ? 'surface' : ''}">${gs.map(([k, n, , c, ids]) => { const L = ids.filter(id => (H.rooms?.[id] || H.views?.[id]) && garder(id)); return `<div class="cm-zone cm-${k} ${L.length ? '' : 'vide'}" style="--c:${c}"><div class="cm-titre">${n}</div><div class="cm-lieux">${L.map(id => { const [cl, t] = E[id]; return `<a class="cm-l ${cl} ${vus.has(id) ? 'vu' : ''}" href="#${id}" title="${H.esc(nom(id))}${t ? ' : ' + t : ''}"><span class="qg-ic">${H.icon(id) || '•'}</span><b>${H.esc(nom(id))}</b>${t ? `<small>${H.esc(t)}</small>` : ''}</a>`; }).join('') || '<span class="hint" style="margin:0">rien à signaler</span>'}</div></div>`; }).join('')}</div></div>`; }).join('')}</div>
+          <div class="card"><h3>📡 Fil d'activité du hangar</h3><ul class="cm-fil">${(d.events || []).slice(0, 10).map(e => `<li><span>${H.journal?.TYPE_ICON?.[e.type] || '•'}</span><small>${new Date(e.t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small> ${H.esc(e.text)}</li>`).join('') || '<li class="hint">Aucune activité pour l\'instant.</li>'}</ul></div>`;
+        H.$$('[data-f]', v).forEach(b => b.onclick = () => { filtre = b.dataset.f; draw(); });
+      };
+      draw();
+    },
+  });
+})();

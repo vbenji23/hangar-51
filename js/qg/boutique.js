@@ -82,6 +82,9 @@
       ['🔬 Labo DFIR (15 € la conclusion)', H.dfir?.gains() || 0],
       ['☁️ Cloud Attack & Defense', H.cloudlab?.gains() || 0],
       ['🏛️ Labo Active Directory', H.adlab?.gains() || 0],
+      ['🔐 Bunker (plan de crise)', H.bunker?.gains() || 0],
+      ['💠 Cœur informatique stabilisé (10 €)', H.coeur?.gains() || 0],
+      ['🕸️ Laboratoire abandonné', H.abandonne?.gains() || 0],
       ['🎁 Prime de bienvenue', 50],
     ];
     AMELIO.forEach(([id, e, n, , , c, b]) => { if (c && id in s.amelio) l.push([`${e} Bonus ${n.toLowerCase()}`, Math.max(0, Math.round((COMPTEURS[c]() - s.amelio[id]) * b))]); });

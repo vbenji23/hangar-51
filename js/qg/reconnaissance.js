@@ -56,7 +56,7 @@
     s.visites[s.vol.lieu] = (s.visites[s.vol.lieu] || 0) + 1; s.sorties++;
     const res = { ...b, nom }; s.vol = null; save(s);
     H.journal?.log('reco', `Drone de reconnaissance revenu de ${nom} : ${Object.entries(b.out).map(([k, q]) => `${q} ${MAT[k][1].toLowerCase()}`).join(', ')}${b.frag ? ', + un fragment de plan !' : ''}`);
-    H.journal?.earn('pilote'); if (s.frag >= 3) H.journal?.earn('cartographe'); if (lieux().every(([id]) => s.visites[id])) H.journal?.earn('explorateur');
+    H.journal?.earn('pilote'); if (s.frag >= 3) H.journal?.earn('cartographe'); if (lieux().every(([id]) => s.visites[id])) H.journal?.earn('explorateur-drone');
     return res;
   }
 

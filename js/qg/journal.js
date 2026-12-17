@@ -65,7 +65,7 @@
     ['attrape-drone', '🚁', 'Attrape-drone', 'Attraper un drone livreur au-dessus du hangar'],
     ['pilote', '🛸', 'Pilote de drone', 'Envoyer le drone de reconnaissance en exploration'],
     ['cartographe', '🗺️', 'Cartographe', 'Réunir les 3 fragments du plan du sous-sol secret'],
-    ['explorateur', '🧭', 'Explorateur', 'Explorer toutes les salles avec le drone de reconnaissance'],
+    ['explorateur-drone', '🛰️', 'Œil du ciel', 'Explorer toutes les salles avec le drone de reconnaissance'],
     ['fabricant', '🔨', 'Fabricant', 'Fabriquer un objet à l\'atelier de fabrication'],
     ['poste-complet', '🖥️', 'Poste de rêve', 'Fabriquer tous les objets du poste de travail'],
     ['cave-secrete', '🔓', 'Niveau -2', 'Entrer dans le sous-sol secret'],
@@ -84,6 +84,13 @@
     ['kerberos', '🎟️', 'Kerberos maîtrisé', 'Suivre les cinq étapes de Kerberos'],
     ['ad-audit', '🏛️', 'Auditeur AD', 'Valider l\'audit du domaine Active Directory'],
     ['ad-parfait', '👑', 'Gardien du domaine', 'Audit Active Directory parfait'],
+    ['bunker-ouvert', '🔐', 'Sésame', 'Ouvrir la porte blindée du bunker avec le code secret'],
+    ['plan-crise', '📋', 'Cellule de crise', 'Remettre dans l\'ordre le plan de réponse à incident'],
+    ['coeur-stable', '💠', 'Noyau stable', 'Stabiliser le cœur informatique'],
+    ['ingenieur-coeur', '⚛️', 'Ingénieur du cœur', 'Stabiliser le cœur informatique 5 heures différentes'],
+    ['fouilleur', '🔦', 'Fouilleur', 'Examiner tous les objets du laboratoire abandonné'],
+    ['echo-dechiffre', '🏺', 'Archéologue numérique', 'Déchiffrer echo.dat dans le laboratoire abandonné'],
+    ['commandant', '🛰️', 'Au centre de tout', 'Entrer dans le centre de commandement'],
     ['mot-trouve', '🔤', 'Bon mot', 'Trouver le mot du jour'],
     ['devin', '🔮', 'Devin', 'Trouver le mot du jour en 2 essais ou moins'],
     ['lexique', '📖', 'Lexique vivant', 'Trouver le mot du jour trois jours d\'affilée'],
@@ -194,7 +201,8 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️' };
+  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️' };
+  J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
     const d = J.data;

@@ -286,3 +286,10 @@ Benjamin Vincenti — Guardia Cyber School
 - **🏛️ Laboratoire Active Directory** : domaine H51.LOCAL simulé (annuaire, groupes imbriqués et chemin vers les Admins du domaine, Kerberos étape par étape, audit : Kerberoasting, AS-REP roasting, krbtgt, délégation non contrainte, mot de passe en description, GPO faible).
 - 9 nouveaux succès, 1 nouvelle quête.
 
+### Nouveautés v38 : la zone restreinte
+- **🔐 Le bunker** : porte blindée à code secret (4 chiffres cachés dans d'autres lieux du hangar), puis salle de crise et exercice du plan de réponse à incident (NIST SP 800-61).
+- **💠 Le cœur informatique** : le serveur central affiche l'état réel de toutes les installations ; il faut répartir sa puissance entre 5 systèmes dont les besoins changent chaque heure.
+- **🕸️ Le laboratoire abandonné** : salle de 1989 à fouiller (objets cliquables, histoire de Creeper, Brain, du ver Morris et des IDS) et vieux terminal ECHO-OS pour déchiffrer echo.dat.
+- **🛰️ Le centre de commandement** : carte interactive de toutes les installations par niveau, avec alertes, choses à faire, lieux verrouillés, salles visitées et fil d'activité.
+- 7 nouveaux succès. Correction de deux succès en double (« explorateur », « archéologue »).
+
