@@ -118,6 +118,30 @@
     ['admin-serveurs', '🖥️', 'Admin serveurs', 'Agir sur un serveur du data center'],
     ['frigoriste', '❄️', 'Frigoriste', 'Régler la consigne du centre de refroidissement'],
     ['investisseur-hangar', '🏗️', 'Bâtisseur', 'Réaliser un investissement pour le hangar'],
+    ['evaluateur-cvss', '🧮', 'Évaluateur', 'Calculer et garder un vecteur CVSS'],
+    ['cvss-entraine', '🎯', 'Juste milieu', 'Réussir les 4 scénarios d\'entraînement CVSS'],
+    ['patcheur', '🩹', 'Patcheur', 'Marquer une CVE comme corrigée'],
+    ['redacteur-pentest', '📝', 'Rédacteur', 'Générer un rapport de pentest d\'au moins 3 constats'],
+    ['cv-pret', '🧾', 'Candidat', 'Générer son CV cyber'],
+    ['gardien-preuves', '🔖', 'Gardien des preuves', 'Enregistrer une preuve avec son empreinte'],
+    ['continuite', '♻️', 'Continuité', 'Générer un PCA/PRA'],
+    ['plan-sans-faille', '🏰', 'Plan sans faille', 'Un PCA/PRA sans aucun écart'],
+    ['procedurier', '📋', 'Procédurier', 'Créer une procédure'],
+    ['portfolio-pret', '💼', 'Vitrine', 'Télécharger son portfolio professionnel'],
+    ['chasseur-yara', '🛡️', 'Chasseur YARA', 'Une règle YARA qui détecte sans faux positif'],
+    ['cartographe-attack', '🗺️', 'Cartographe ATT&CK', 'Charger un groupe dans le MITRE Navigator'],
+    ['couverture-totale', '🧱', 'Aucun angle mort', 'Couvrir toutes les techniques d\'une menace'],
+    ['ingenieur-detection', '📡', 'Ingénieur détection', 'Une règle Sigma sans faux positif'],
+    ['lecteur-logs', '📜', 'Liseur de journaux', 'Repérer une compromission dans des logs'],
+    ['iso-27001', '📘', 'ISO 27001', 'Classer toutes les mesures de l\'annexe A'],
+    ['nist-csf', '🧭', 'NIST CSF', 'Classer toutes les activités du NIST CSF 2.0'],
+    ['dpo-junior', '🇪🇺', 'DPO junior', 'Quiz RGPD sans faute'],
+    ['auditeur-maturite', '📈', 'Auditeur', 'Faire une auto-évaluation de maturité complète'],
+    ['architecte-reseau', '🔗', 'Architecte réseau', 'Relier deux équipements sur un diagramme'],
+    ['reseau-propre', '🧹', 'Réseau propre', 'Un diagramme sans problème à l\'audit'],
+    ['coffre-fort', '🔐', 'Coffre-fort', 'Créer le coffre de mots de passe de démonstration'],
+    ['hygiene-mdp', '🧼', 'Hygiène', 'Un coffre sans mot de passe faible ni réutilisé'],
+    ['derive-config', '🔀', 'Dérive détectée', 'Repérer au moins 3 problèmes de configuration'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -236,7 +260,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { pro: '💼', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

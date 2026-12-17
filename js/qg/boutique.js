@@ -86,6 +86,7 @@
       ['💠 Cœur informatique stabilisé (10 €)', H.coeur?.gains() || 0],
       ['🕸️ Laboratoire abandonné', H.abandonne?.gains() || 0],
       ['🔧 Primes de maintenance', H.maintenance?.gains() || 0],
+      ['💼 Cabinet pro (CVSS, conformité)', H.pro?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

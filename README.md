@@ -327,3 +327,26 @@ Benjamin Vincenti — Guardia Cyber School
 - **Centre des incidents** : incidents numérotés (INC-AAAA-NNNN), priorité P1–P4, responsable, statut, historique ; ouverts et résolus automatiquement par la supervision.
 - **Salle de planification**, **gestion du personnel** (rôles, équipes, horaires, couverture du SOC), **bureau des projets** (kanban) et **direction financière** (budget mensuel fictif, investissements qui améliorent le hangar).
 
+
+### Nouveautés v43 : le Cabinet pro
+
+Une nouvelle aile au bas du hall regroupe 16 outils professionnels (fichiers `js/qg/pro-docs.js` et `js/qg/pro-tech.js`). Tout tourne dans le navigateur et reste dans le `localStorage`.
+
+- **CV Cyber** : formulaire, suggestions de compétences et de certifications, conseils d'Atlas, 3 styles, aperçu en direct, impression PDF et export HTML.
+- **Rapport de pentest** : contexte, constats (vides, bibliothèque de 8 constats types, ou importés depuis le gestionnaire CVE), synthèse et plan de remédiation automatiques ; export Markdown, JSON, impression PDF.
+- **Gestionnaire CVE** : 11 CVE célèbres réelles, ajout de CVE personnelles, statut, actifs concernés, priorité (CVSS, KEV, exposition), export CSV, liens NVD.
+- **Calculateur CVSS 3.1** : formules officielles, lecture et écriture du vecteur, historique, 4 scénarios d'entraînement (10 € chacun).
+- **Générateur YARA** : constructeur de règle, 3 modèles, test sur les échantillons inertes du labo malware et sur un fichier local.
+- **MITRE Navigator** : 14 tactiques, 52 techniques (identifiants réels), calques Menace / Couverture / Écarts, chargement des groupes de la Threat Intel, export au format de calque ATT&CK Navigator.
+- **Générateur Sigma** : sélections, modificateurs, condition, YAML ; test sur 12 événements Windows fictifs (vrais et faux positifs).
+- **Analyseur de logs** : formats web combined et auth.log, statistiques, détections (force brute, connexion après force brute, scan, injection SQL, traversée, outils, erreurs 5xx, shell root).
+- **Gestionnaire de preuves** : dossiers, empreinte SHA-256 calculée localement, vérification d'intégrité, chaîne de possession, registre Markdown.
+- **Générateur PCA / PRA** : BIA (criticité, RTO, RPO), scénarios, règle 3-2-1, site de secours, écarts détectés, document complet.
+- **Laboratoire conformité** : classement des mesures ISO 27001:2022, des activités NIST CSF 2.0, quiz RGPD, auto-évaluation de maturité (10 € par bonne réponse).
+- **Diagrammes réseau** : éditeur SVG (équipements, liens, zones), 2 modèles, audit d'exposition, export SVG et PNG.
+- **Coffre de mots de passe (démo)** : PBKDF2-SHA-256 600 000 itérations + AES-256-GCM via Web Crypto, générateur sans biais, entropie, mots de passe réutilisés.
+- **Comparateur de configurations** : diff ligne à ligne côte à côte, audit sshd_config et Nginx, secrets en clair.
+- **Générateur de procédures** : 6 modèles, étapes réordonnables, contrôle qualité, versions, export.
+- **Portfolio professionnel** : rempli automatiquement avec tes niveaux, livrables, missions et succès ; page HTML autonome à télécharger.
+
+24 nouveaux succès, une zone « Cabinet » dans la visite guidée et le centre de commandement, une ligne de gains dans la boutique.

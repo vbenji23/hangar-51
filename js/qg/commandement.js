@@ -10,6 +10,7 @@
     ['labos', '🧬 Laboratoires avancés', 'Surface', '#eb5757', ['threatintel', 'malware', 'pcaplab', 'dfir', 'cloudlab', 'adlab']],
     ['restreinte', '🚧 Zone restreinte', 'Surface', '#f2994a', ['commandement', 'cameras', 'interphone', 'ascenseur', 'terminal', 'maintenance']],
     ['gestion', '🏗️ Infrastructure et gestion', 'Surface', '#4f7fe0', ['supervision', 'serveurs-gestion', 'refroidissement', 'centrale', 'entrepot', 'acces-centre', 'briefing', 'incidents', 'planification', 'personnel', 'projets', 'finances']],
+    ['cabinet', '💼 Cabinet pro', 'Surface', '#2bb3a3', ['cv-cyber', 'rapport-pentest', 'cve', 'cvss', 'yara-gen', 'mitre-navigator', 'sigma-gen', 'logs', 'preuves', 'pca-pra', 'conformite', 'diagramme', 'coffre', 'comparateur', 'procedures', 'portfolio']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
