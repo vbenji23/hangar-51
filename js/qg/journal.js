@@ -360,6 +360,16 @@
     ['bureau-propre', '🧹', 'Bureau propre', 'Trouver les quatre problèmes du bureau'],
     ['phrase-de-passe', '🌱', 'Phrase de passe', 'Tirer une phrase de passe de cinq mots ou plus'],
     ['planning-nuit', '🌙', 'Planning de nuit', 'Construire un planning d’astreinte valide'],
+    ['holographe', '🔷', 'Holographe', 'Consulter les quatre calques de l’hologramme'],
+    ['vision-augmentee', '🥽', 'Vision augmentée', 'Repérer les équipements à risque en réalité augmentée'],
+    ['urbaniste-numerique', '🏙️', 'Urbaniste numérique', 'Rétablir tous les services de Néopolis'],
+    ['gouvernance-ia', '🧠', 'Gouvernance de l’IA', 'Classer six systèmes d’IA selon leur risque'],
+    ['jumeau-labo', '🧪', 'Modèle contre réalité', 'Repérer la divergence entre le jumeau et le capteur'],
+    ['voyageur-temps', '⏳', 'Voyageur du temps', 'Reconstituer la chronologie de l’attaque'],
+    ['arret-urgence', '🤖', 'Arrêt d’urgence', 'Arrêter le robot compromis à temps'],
+    ['gardien-orbite', '🌍', 'Gardien de l’orbite', 'Traiter les alertes orbitales'],
+    ['dresseur-neurones', '⚛️', 'Dresseur de neurones', 'Faire apprendre les trois jeux de données'],
+    ['noyau-allume', '💠', 'Noyau allumé', 'Allumer le noyau central du hangar'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -478,7 +488,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

@@ -27,6 +27,7 @@
     ['logi', '📦 Logistique', 'Surface', '#c98a3d', ['inventaire-it', 'reparation-electronique', 'stockage-pieces', 'commandes', 'depot-materiel', 'fabrication-circuits', 'calibrage', 'controle-qualite', 'transport-interne', 'maintenance-drones']],
     ['myst', '🕯️ Installations secrètes', 'Niveau -2', '#9d4edd', ['archives-interdites', 'chambre-forte', 'labo-abandonne', 'station-souterraine', 'prototypes-confidentiels', 'recherche-classifiee', 'confinement-atlas', 'projets-annules', 'niveau-inaccessible', 'installation-0']],
     ['confort', '🛋️ Vie et confort', 'Surface', '#ff8a5b', ['restaurant', 'cafeteria-auto', 'salle-repos', 'infirmerie', 'vestiaires', 'salle-sport', 'bibliotheque', 'coworking', 'jardin-interieur', 'dortoir']],
+    ['futur', '🚀 Futuristes', 'Surface', '#00c2ff', ['holo', 'realite-augmentee', 'ville-numerique', 'gestion-ia', 'labo-jumeaux', 'simulation-temporelle', 'robots-autonomes', 'surveillance-orbitale', 'calcul-atlas', 'noyau-central']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

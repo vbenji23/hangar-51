@@ -143,3 +143,14 @@ input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:tr
 .ji-jardin svg{width:100%;border:3px solid var(--ink);border-radius:14px;display:block;margin-bottom:8px}.ji-phrase{font-family:var(--mono);font-size:20px;background:#c9f2e6;color:#2b2340;border:3px solid var(--ink);border-radius:12px;padding:10px;text-align:center;word-break:break-word}
 .do-plan{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}.do-jour{display:flex;flex-direction:column;align-items:center;gap:4px;background:#3b3462;color:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px}.do-jour select{width:100%;font-size:12px;padding:4px}.do-jour span{font-size:20px}
 @media (max-width:700px){.do-plan{grid-template-columns:repeat(4,1fr)}.ve-casiers{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v59 : futuristes ===== */
+.ho-table{background:radial-gradient(ellipse at bottom,#123a52,#0b1020)!important;color:#e6f7ff}.ho-table canvas{width:100%;display:block;touch-action:none;cursor:grab}
+.ra-vue svg{width:100%;display:block;border:3px solid var(--ink);border-radius:14px}.ra-vue.on svg{box-shadow:0 0 0 4px #00c2ff,0 0 30px #00c2ff88}
+.vn-graphe{width:100%;color:var(--text)}
+.lj-svg{cursor:crosshair}
+.st-t{font-family:var(--titre);font-size:28px}.st-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}.st-m{border:3px solid var(--ink);border-radius:12px;padding:10px;text-align:center;background:#5ed38a;color:#2b2340;font-family:var(--titre);transition:background .3s}.st-m.warn{background:#ffcb3b}.st-m.ko{background:#ff6b6b}
+.ro-svg{width:100%;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:8px}
+.so-cv,.ca-cv{width:100%;aspect-ratio:1;display:block;border:3px solid var(--ink);border-radius:14px}
+.nc-coeur svg{width:100%;max-width:320px;display:block;margin:0 auto}.nc-pulse{transform-origin:150px 150px;animation:ncpulse 2.4s ease-in-out infinite}.nc-coeur.allume{box-shadow:0 0 40px #00c2ff88,0 6px 0 var(--ink)}
+@keyframes ncpulse{50%{transform:scale(1.08)}}
