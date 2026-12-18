@@ -160,3 +160,11 @@ input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:tr
 .so2-cv{width:100%;aspect-ratio:2;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:6px}
 .sv-cv{width:100%;aspect-ratio:10/7;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:6px}
 .ha-svg + *, .card select{max-width:100%}
+
+/* ===== v61 : aérospatial (suite) ===== */
+.tc-cv,.lp-cv{width:100%;display:block;border:3px solid var(--ink);border-radius:14px}.tc-cv{aspect-ratio:1}.lp-cv{aspect-ratio:4/3}
+.tc-v{display:block;padding:6px 0;border-bottom:1px dashed #c9c3d6}
+.ma-metar{font-family:ui-monospace,Menlo,monospace;font-size:clamp(14px,3.6vw,20px);font-weight:700;background:#1b1530;color:#7cf0c0;padding:12px;border-radius:12px;border:3px solid var(--ink);word-spacing:6px;line-height:1.7}
+.ma-metar span{white-space:nowrap}
+.an-svg,.co-svg{width:100%;display:block;border:3px solid var(--ink);border-radius:14px;cursor:crosshair}.co-svg{cursor:default}
+.mc-ecran{background:#0d1218!important;color:#ffcb3b;text-align:center}.mc-t{font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,5vw,30px)}

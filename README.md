@@ -433,3 +433,7 @@ Une aile « 🚀 Installations futuristes » (`js/qg/futur.js`), dessinée sur l
 ### Nouveautés v60 : aérospatial
 
 Une aile « ✈️ Aérospatial » (`js/qg/aerospatial.js`), dessinée sur le plan comme un hangar à toit en voûte : hangar aéronautique (ranger cinq appareils selon leur envergure et leur carnet de route), atelier spatial (concevoir un satellite sous contraintes de masse, d'énergie et de sécurité, puis l'assembler et l'essayer dans l'ordre), station orbitale (traces au sol de trois satellites sur une carte, curseur du temps, planifier la première liaison avec Paris) et simulateur de vol (horizon artificiel, tenir 3 000 pieds malgré les turbulences, puis gérer un GPS leurré, un faux trafic ADS-B et une clé USB suspecte).
+
+### Nouveautés v61 : aérospatial (suite)
+
+Six installations de plus dans l'aile aérospatiale (`js/qg/aerospatial2.js`) : tour de contrôle (scope radar, repérer deux avions au même niveau qui vont passer à moins de 5 milles, donner l'instruction), centre météorologique aéronautique (décoder un METAR et décider d'un vol à vue), laboratoire de propulsion (équation de Tsiolkovski, choix du moteur et des ergols sous contraintes de masse et de durée), atelier de navigation (se positionner au croisement de deux radials VOR), centre de cartographie orbitale (couvrir six zones en un minimum de passages) et salle de contrôle des missions (tour de table GO / NO-GO avant un lancement).
