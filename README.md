@@ -437,3 +437,7 @@ Une aile « ✈️ Aérospatial » (`js/qg/aerospatial.js`), dessinée sur le pl
 ### Nouveautés v61 : aérospatial (suite)
 
 Six installations de plus dans l'aile aérospatiale (`js/qg/aerospatial2.js`) : tour de contrôle (scope radar, repérer deux avions au même niveau qui vont passer à moins de 5 milles, donner l'instruction), centre météorologique aéronautique (décoder un METAR et décider d'un vol à vue), laboratoire de propulsion (équation de Tsiolkovski, choix du moteur et des ergols sous contraintes de masse et de durée), atelier de navigation (se positionner au croisement de deux radials VOR), centre de cartographie orbitale (couvrir six zones en un minimum de passages) et salle de contrôle des missions (tour de table GO / NO-GO avant un lancement).
+
+### Nouveautés v62 : stratégie et crise
+
+Deux dernières installations dans l'aile aérospatiale (`js/qg/strategie.js`) : salle de stratégie (planifier l'opération « Bouclier » sur un diagramme de Gantt, trouver sa durée et son chemin critique) et bunker de commandement (diriger la cellule de crise face à cinq événements, chaque décision étant notée dans la main courante), relié au bunker, à la gestion de crise et à la centrale de secours existants.

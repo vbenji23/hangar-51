@@ -168,3 +168,8 @@ input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:tr
 .ma-metar span{white-space:nowrap}
 .an-svg,.co-svg{width:100%;display:block;border:3px solid var(--ink);border-radius:14px;cursor:crosshair}.co-svg{cursor:default}
 .mc-ecran{background:#0d1218!important;color:#ffcb3b;text-align:center}.mc-t{font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,5vw,30px)}
+
+/* ===== v62 : stratégie et crise ===== */
+.st-gwrap{overflow-x:auto;margin-bottom:8px}.st-gantt{width:100%;min-width:600px;max-width:900px;display:block;color:var(--text)}
+.bc-ecran{background:#0d1218!important;color:#e6f7ff}.bc-inj{font-size:1.05em;line-height:1.5;margin:12px 0}.bc-ch{display:grid;gap:6px}.bc-ch .btn{text-align:left;white-space:normal}
+.bc-main{padding-left:20px}.bc-main li{margin:6px 0;padding:6px 8px;border-radius:8px}.bc-main li.bon{background:#5ed38a22}.bc-main li.faux{background:#ff6b6b22}

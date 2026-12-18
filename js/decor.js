@@ -248,6 +248,8 @@
     'atelier-navigation': s('<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>'),
     'cartographie-orbitale': s('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'),
     'controle-missions': s('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>'),
+    'salle-strategie': s('<path d="M8 21h8M9 18h6l-1-6 2-3-2-2h-4L8 9l2 3z"/><circle cx="12" cy="4" r="2"/>'),
+    'bunker-commandement': s('<path d="M2 20h20M4 20v-6a8 8 0 0 1 16 0v6"/><path d="M10 20v-4h4v4M12 6V3"/>'),
     finances: s('<circle cx="12" cy="12" r="9"/><path d="M15 8.5a3.5 3.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'),
     motdujour: s('<rect x="2.5" y="8" width="5" height="6" rx="1"/><rect x="9.5" y="8" width="5" height="6" rx="1"/><rect x="16.5" y="8" width="5" height="6" rx="1"/><path d="M4 17h2M11 17h2M18 17h2"/>'),
     recyclage: s('<path d="M7 7l3-4 3 4M10 3v7M17 11l3 4-4 1M20 15l-6-2M7 17H3l2-4M3 17l6 0"/><path d="M9 21h6"/>'),

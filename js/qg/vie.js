@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v62', 'Stratégie et crise', 'Deux installations : salle de stratégie (planifier une opération, chemin critique) et bunker de commandement (diriger une cellule de crise, main courante).'],
     ['v61', 'Aérospatial, suite', 'Six installations : tour de contrôle, météo aéronautique (METAR), laboratoire de propulsion, atelier de navigation (VOR), cartographie orbitale et contrôle des missions.'],
     ['v60', 'Aérospatial', 'Quatre installations : hangar aéronautique, atelier spatial (assembler un satellite), station orbitale (suivre les passages) et simulateur de vol.'],
     ['v59', 'Installations futuristes', 'Dix installations : hologramme 3D, réalité augmentée, ville numérique, gestion des IA, jumeaux numériques, simulation temporelle, robots autonomes, orbite, réseau de neurones et noyau central.'],

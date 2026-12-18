@@ -381,6 +381,8 @@
     ['navigateur-vor', '🧭', 'Navigateur VOR', 'Trouver trois positions grâce aux balises VOR'],
     ['cartographe-orbital', '🗺️', 'Cartographe orbital', 'Couvrir six zones en deux passages'],
     ['directeur-de-vol', '🎛️', 'Directeur de vol', 'Reporter un lancement à bon escient'],
+    ['stratege', '♟️', 'Stratège', 'Trouver le chemin critique de l’opération Bouclier'],
+    ['chef-de-crise', '🪖', 'Chef de crise', 'Mener la cellule de crise sans une erreur'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
