@@ -259,6 +259,34 @@
     ['make', '🔨', 'Make minimal', 'Recompiler exactement les bons fichiers'],
     ['quorum', '🕸️', 'Quorum', 'Écrire avec deux serveurs sur cinq arrêtés'],
     ['partition', '✂️', 'Partition', 'Élire un chef du côté majoritaire d’une partition'],
+    ['mobile-forensics', '📱', 'Enquêteur mobile', 'Identifier l’application espionne du téléphone'],
+    ['purdue', '🏗️', 'Architecte industriel', 'Ranger les équipements selon le modèle de Purdue'],
+    ['modbus', '📟', 'Veilleur Modbus', 'Détecter l’écriture Modbus illégitime'],
+    ['pki', '🔐', 'Diagnostic PKI', 'Diagnostiquer les cinq certificats'],
+    ['autorite', '📜', 'Autorité', 'Remettre l’émission d’un certificat dans l’ordre'],
+    ['relecteur-code', '🧑‍💻', 'Relecteur de code', 'Trouver et nommer les cinq failles'],
+    ['revue-acces', '🪪', 'Revue des accès', 'Mener une revue des accès sans erreur'],
+    ['sbom', '🔗', 'Gardien du SBOM', 'Retirer les quatre dépendances dangereuses'],
+    ['lockfile', '🔒', 'Lockfile', 'Bloquer un paquet altéré grâce à son empreinte'],
+    ['terminal-maitre', '⌨️', 'Maître du terminal', 'Trouver les cinq drapeaux du Terminal Challenge'],
+    ['casseur-code', '🔢', 'Perceur de coffre', 'Ouvrir le coffre à 4 chiffres'],
+    ['cesar', '🏛️', 'Ave César', 'Décoder le message de César du jour'],
+    ['evade', '🔓', 'Évadé', 'Sortir de l’escape room'],
+    ['packet-defender', '👾', 'Packet Defender', 'Marquer 300 points à Packet Defender'],
+    ['memoire-vive', '🧠', 'Mémoire vive', 'Démasquer les trois processus malveillants'],
+    ['duel-gagne', '⚔️', 'Duelliste', 'Battre Atlas en duel'],
+    ['duel-expert', '🤖', 'Plus fort qu’Atlas', 'Battre Atlas au niveau Expert'],
+    ['globe-trotter', '✈️', 'Globe-trotter', 'Réussir des expéditions sur cinq sites'],
+    ['tour-du-monde', '🌍', 'Tour du monde', 'Visiter les neuf sites partenaires'],
+    ['polyvalent', '🌳', 'Polyvalent', 'Atteindre le palier Apprenti dans les six branches'],
+    ['maitre-branche', '🌲', 'Maître d’une branche', 'Compléter une branche de l’arbre de compétences'],
+    ['conservateur', '🏛️', 'Conservateur', 'Remplir cent vitrines du musée'],
+    ['passage-secret', '🗝️', 'Curieux', 'Découvrir un passage secret'],
+    ['passe-muraille', '🧱', 'Passe-muraille', 'Découvrir les six passages secrets'],
+    ['archiviste-secret', '📓', 'Lecteur du carnet', 'Lire tout le carnet de la porte 42'],
+    ['hangar-grandit', '📈', 'Le hangar grandit', 'Atteindre l’âge Expansion'],
+    ['hangar-legende', '🌟', 'Hangar légendaire', 'Atteindre l’âge Légende'],
+    ['jumeau', '🪞', 'Jumeau numérique', 'Essayer les trois scénarios du jumeau'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -377,7 +405,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

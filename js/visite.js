@@ -22,6 +22,8 @@
     ['.sciences', '🔬 Les installations scientifiques', 'Physique quantique, calcul, nanotechnologie, microscopie, climat, robotique médicale, matériaux, biotechnologie, énergie et observatoire.'],
     ['.secu', '🛡️ Les installations de sécurité', 'Biométrie, badges, périmètre, contrôle d\'accès réseau, visiteurs, alarmes, incidents physiques, confinement, vérification du matériel et protection des données.'],
     ['.infoav', '🖥️ L\'informatique avancée', 'Virtualisation, ferme GPU, bandes magnétiques, sauvegarde hors ligne, réplication, conteneurs, systèmes embarqués, tests de compatibilité, compilation et systèmes distribués.'],
+    ['.jeux', '🕹️ La salle de jeux cyber', 'Terminal Challenge, Code Breaker, Escape Room, Packet Defender, Memory Forensics et le duel contre Atlas.'],
+    ['.explo', '🗺️ L\'exploration du hangar', 'La carte du monde, l\'arbre de compétences, le musée, les passages cachés, le cycle de vie et le jumeau numérique.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -66,7 +68,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique'], ['.jeux', '🕹️', 'Jeux'], ['.explo', '🗺️', 'Exploration']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();
