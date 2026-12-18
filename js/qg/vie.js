@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v58', 'Vie et confort', 'Dix installations : restaurant, cafétéria automatisée, salle de repos, infirmerie, vestiaires, salle de sport, bibliothèque, coworking, jardin intérieur et dortoir de nuit.'],
     ['v57', 'Nouveau look dessin animé', 'Le hall devient un plan illustré du campus : un bâtiment par aile, des rues, des passants. Nouvelles polices, contours épais et salles redessinées.'],
     ['v56', 'Installations secrètes', 'Dix salles mystérieuses : archives interdites, chambre forte, labo abandonné, station souterraine… et une installation qui n\'existe sur aucun plan.'],
     ['v55', 'Logistique', 'Dix installations : inventaire, réparation électronique, stockage, commandes, prêts, fabrication de circuits, calibrage, contrôle qualité, transport interne et drones.'],

@@ -105,6 +105,7 @@
       ['🎓 Formation', H.formation?.gains() || 0],
       ['📦 Logistique', H.logistique?.gains() || 0],
       ['🕯️ Installations secrètes', H.mysteres?.gains() || 0],
+      ['🛋️ Vie et confort', H.confort?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

@@ -344,6 +344,22 @@
     ['lecons-apprises', '🗃️', 'Leçons apprises', 'Retrouver pourquoi chaque projet a été annulé'],
     ['niveau-zero', '🛗', 'Niveau zéro', 'Déverrouiller l’ascenseur du niveau inaccessible'],
     ['origines', '⬜', 'Origines', 'Découvrir l’installation numéro 0'],
+    ['habitue-cantine', '🍽️', 'Habitué de la cantine', 'Prendre trois repas au restaurant'],
+    ['anti-skimmer', '💳', 'Anti-skimmer', 'Repérer les pièges du terminal de paiement'],
+    ['borne-securisee', '🖥️', 'Borne sécurisée', 'Auditer la borne de commande connectée'],
+    ['glouton', '🪙', 'Algorithme glouton', 'Trouver quand le glouton n’est pas optimal'],
+    ['zen-hangar', '🌬️', 'Souffle', 'Faire trois minutes de respiration'],
+    ['pomodoro', '🍅', 'Pomodoro', 'Terminer un pomodoro de 25 minutes'],
+    ['ergonome', '🖥️', 'Ergonome', 'Juger l’ergonomie de quatre postes'],
+    ['gestes-urgence', '📞', 'Numéros d’urgence', 'Connaître les cinq numéros d’urgence'],
+    ['casiers', '🧥', 'Audit des casiers', 'Repérer les codes de casier faibles'],
+    ['dix-mille-pas', '👟', 'Dix mille pas', 'Atteindre 10 000 pas dans la journée'],
+    ['etirements', '🧘', 'Étirements', 'Terminer la routine d’étirements'],
+    ['lecteur-rfc', '📜', 'Lecteur de RFC', 'Associer six RFC à leur protocole'],
+    ['rat-de-bibli', '📚', 'Rat de bibliothèque', 'Emprunter trois livres'],
+    ['bureau-propre', '🧹', 'Bureau propre', 'Trouver les quatre problèmes du bureau'],
+    ['phrase-de-passe', '🌱', 'Phrase de passe', 'Tirer une phrase de passe de cinq mots ou plus'],
+    ['planning-nuit', '🌙', 'Planning de nuit', 'Construire un planning d’astreinte valide'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -462,7 +478,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
