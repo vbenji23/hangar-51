@@ -319,6 +319,19 @@
     ['codeur', '💻', 'Codeur', 'Réussir quatre exercices de code'],
     ['conferencier', '🎤', 'Conférencier', 'Suivre trois conférences et en proposer une'],
     ['introspection', '📊', 'Introspection', 'S’auto-évaluer dans les six domaines'],
+    ['inventoriste', '🗂️', 'Inventoriste', 'Auditer l’inventaire et repérer les appareils inconnus'],
+    ['electronicien', '🔌', 'Électronicien', 'Réparer les trois cartes en panne'],
+    ['magasinier-expert', '🗄️', 'Magasinier expert', 'Ranger six pièces selon leurs règles'],
+    ['rapprochement', '🧾', 'Rapprochement à trois', 'Valider quatre factures sans erreur'],
+    ['gestionnaire-prets', '🏪', 'Gestionnaire des prêts', 'Prêter quatre appareils bien préparés'],
+    ['fabricant-pcb', '🏭', 'Fabricant de cartes', 'Remettre la fabrication d’une carte dans l’ordre'],
+    ['logicien', '🔣', 'Logicien', 'Choisir les quatre bonnes portes logiques'],
+    ['etalonneur', '🎯', 'Étalonneur', 'Étalonner les trois capteurs'],
+    ['qualiticien', '🔍', 'Qualiticien', 'Inspecter un lot sans erreur'],
+    ['chaine-possession', '🔒', 'Chaîne de possession', 'Bien gérer les transports sensibles'],
+    ['tournee-optimale', '🛒', 'Tournée optimale', 'Faire la tournée la plus courte'],
+    ['pre-vol', '✈️', 'Pré-vol', 'Remettre la check-list avant vol dans l’ordre'],
+    ['mecano-drones', '🚁', 'Mécano des drones', 'Diagnostiquer les cinq drones sans erreur'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -437,7 +450,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
