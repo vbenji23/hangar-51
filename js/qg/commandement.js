@@ -23,6 +23,7 @@
     ['jeux', '🕹️ Salle de jeux cyber', 'Surface', '#f06ab0', ['terminal-challenge', 'code-breaker', 'escape-room-cyber', 'cyber-arcade', 'memory-forensics', 'duel-atlas']],
     ['explo', '🗺️ Exploration du hangar', 'Surface', '#d4a72c', ['carte-monde', 'arbre-competences', 'musee-decouvertes', 'passages-caches', 'cycle-vie', 'jumeau-numerique']],
     ['comms', '📡 Communication', 'Surface', '#5b8def', ['radio-longue-portee', 'com-cryptees', 'transmission-satellite', 'antennes', 'studio-diffusion', 'traduction-auto', 'telecom', 'reception-signaux', 'com-urgence', 'centre-messagerie']],
+    ['forma', '🎓 Formation', 'Surface', '#a77bf0', ['amphitheatre', 'examen', 'formation-analystes', 'simulation-entreprise', 'certification', 'formation-reseau', 'linux-pedago', 'apprentissage-code', 'conferences', 'evaluation-competences']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

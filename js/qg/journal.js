@@ -305,6 +305,20 @@
     ['crise-com', '📣', 'Communication de crise', 'Remettre la communication de crise dans l’ordre'],
     ['plan-pace', '🧩', 'Plan PACE', 'Construire le plan PACE'],
     ['dmarc', '📨', 'Gardien du courrier', 'Trier la file du serveur de mail sans erreur'],
+    ['auditeur-libre', '🎓', 'Auditeur libre', 'Valider les quatre cours de l’amphithéâtre'],
+    ['examen-reussi', '📝', 'Reçu avec mention', 'Obtenir au moins 14/20 à l’examen technique'],
+    ['major', '🏆', 'Major de promo', 'Obtenir 20/20 à l’examen technique'],
+    ['analyste-n1', '🧑‍💻', 'Analyste niveau 1', 'Trier les alertes d’entraînement sans erreur'],
+    ['rssi', '🏢', 'RSSI', 'Passer une année sans attaque réussie à la simulation d’entreprise'],
+    ['certifie-h51', '📜', 'Certifié H51', 'Obtenir une certification du hangar'],
+    ['grand-diplome', '🎖️', 'Toutes les certifications', 'Obtenir les cinq certifications du hangar'],
+    ['subnetting', '🌐', 'Calculateur de sous-réseaux', 'Réussir cinq calculs de sous-réseaux'],
+    ['ports-connus', '🔌', 'Ports par cœur', 'Reconnaître huit ports'],
+    ['chmod', '🐧', 'Maître du chmod', 'Réussir cinq exercices de droits Linux'],
+    ['commandes-linux', '⌨️', 'Commandes Linux', 'Associer les huit commandes à leur rôle'],
+    ['codeur', '💻', 'Codeur', 'Réussir quatre exercices de code'],
+    ['conferencier', '🎤', 'Conférencier', 'Suivre trois conférences et en proposer une'],
+    ['introspection', '📊', 'Introspection', 'S’auto-évaluer dans les six domaines'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -423,7 +437,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

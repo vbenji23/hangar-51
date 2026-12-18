@@ -102,6 +102,7 @@
       ['🕹️ Salle de jeux cyber', H.jeux?.gains() || 0],
       ['🗺️ Exploration', H.exploration?.gains() || 0],
       ['📡 Communication', H.comms?.gains() || 0],
+      ['🎓 Formation', H.formation?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

@@ -3,7 +3,7 @@
 (() => {
   const { lire, ecrire, hash, jour, bulle, esc } = H.kit;
   const C = '#d4a72c', tete = H.kit.tete('Exploration du hangar', '🗺️', C), K$ = H.kit.caisse('h51-explo-gains');
-  H.exploration = { gains: K$.total };
+  H.exploration = { gains: K$.total, branches: () => BRANCHES };
   const log = t => H.journal?.log('exploration', t), earn = b => H.journal?.earn(b);
   const ici = id => location.hash.slice(1) === id;
   const badges = () => H.journal?.data?.badges || {};

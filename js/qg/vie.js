@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v54', 'Formation', 'Dix installations : amphithéâtre, examen noté, formation des analystes, simulation d\'entreprise, certificats imprimables, réseau, Linux, code, conférences et évaluation.'],
     ['v53', 'Communication', 'Dix installations : radio longue portée, chiffrement, satellite, antennes, studio, traduction, télécoms, signaux, urgence et messagerie.'],
     ['v52', 'Labos, jeux et exploration', 'Six nouveaux laboratoires (mobile, ICS, PKI, code, IAM, supply chain), une salle de jeux cyber et une aile d\'exploration avec carte du monde, musée et passages cachés.'],
     ['v51', 'Informatique avancée', 'Dix installations : virtualisation, ferme GPU, bandes magnétiques, sauvegarde hors ligne, réplication, conteneurs, embarqué, compatibilité, compilation et systèmes distribués.'],
