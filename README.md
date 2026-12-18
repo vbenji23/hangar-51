@@ -441,3 +441,7 @@ Six installations de plus dans l'aile aérospatiale (`js/qg/aerospatial2.js`) : 
 ### Nouveautés v62 : stratégie et crise
 
 Deux dernières installations dans l'aile aérospatiale (`js/qg/strategie.js`) : salle de stratégie (planifier l'opération « Bouclier » sur un diagramme de Gantt, trouver sa durée et son chemin critique) et bunker de commandement (diriger la cellule de crise face à cinq événements, chaque décision étant notée dans la main courante), relié au bunker, à la gestion de crise et à la centrale de secours existants.
+
+### Nouveautés v63 : stratégie et commandement
+
+Une aile « 🎖️ Stratégie et commandement » (`js/qg/strategie.js`, `js/qg/strategie2.js`) qui regroupe la salle de stratégie et le bunker de commandement (déplacés depuis l'aile aérospatiale) et huit installations : renseignement stratégique (évaluer la fiabilité des sources), salle des cartes tactiques (contrôler tous les chemins d'attaque avec deux pions), coordination des équipes (répartir les missions selon les métiers), poste de commandement mobile (travailler en sécurité sur le terrain), préparation des missions (préparer un test d'intrusion dans l'ordre, autorisation d'abord), gestion des ressources (répartir un budget de sécurité à rendements décroissants), débriefing (trier faits, causes et actions sans chercher de coupable) et simulation géopolitique (exercice de table entre deux pays fictifs, jauge de tension).

@@ -30,7 +30,8 @@
     ['.myst', '🕯️ Les installations secrètes', 'Huit salles mystérieuses cachent chacune un fragment. Réunis-les pour ouvrir le niveau inaccessible… et l\'installation numéro 0.'],
     ['.confort', '🛋️ Vie et confort', 'Restaurant, cafétéria automatisée, salle de repos, infirmerie, vestiaires, sport, bibliothèque, coworking, jardin intérieur et dortoir.'],
     ['.futur', '🚀 Les installations futuristes', 'Hologramme, réalité augmentée, ville numérique, gestion des IA, jumeaux numériques, simulation temporelle, robots, surveillance orbitale, calcul Atlas et noyau central.'],
-    ['.aero', '✈️ L\'aile aérospatiale', 'Hangar aéronautique, atelier spatial, station orbitale, simulateur de vol, tour de contrôle, météo, propulsion, navigation, cartographie orbitale, contrôle des missions, salle de stratégie et bunker de commandement.'],
+    ['.aero', '✈️ L\'aile aérospatiale', 'Hangar aéronautique, atelier spatial, station orbitale, simulateur de vol, tour de contrôle, météo, propulsion, navigation, cartographie orbitale et contrôle des missions.'],
+    ['.strat', '🎖️ Stratégie et commandement', 'Salle de stratégie, bunker de commandement, renseignement, cartes tactiques, coordination, PC mobile, préparation des missions, ressources, débriefing et simulation géopolitique.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -76,7 +77,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique'], ['.jeux', '🕹️', 'Jeux'], ['.explo', '🗺️', 'Exploration'], ['.comms', '📡', 'Communication'], ['.forma', '🎓', 'Formation'], ['.logi', '📦', 'Logistique'], ['.myst', '🕯️', 'Secret'], ['.confort', '🛋️', 'Confort'], ['.futur', '🚀', 'Futur'], ['.aero', '✈️', 'Aéro']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique'], ['.jeux', '🕹️', 'Jeux'], ['.explo', '🗺️', 'Exploration'], ['.comms', '📡', 'Communication'], ['.forma', '🎓', 'Formation'], ['.logi', '📦', 'Logistique'], ['.myst', '🕯️', 'Secret'], ['.confort', '🛋️', 'Confort'], ['.futur', '🚀', 'Futur'], ['.aero', '✈️', 'Aéro'], ['.strat', '🎖️', 'Stratégie']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();

@@ -173,3 +173,9 @@ input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:tr
 .st-gwrap{overflow-x:auto;margin-bottom:8px}.st-gantt{width:100%;min-width:600px;max-width:900px;display:block;color:var(--text)}
 .bc-ecran{background:#0d1218!important;color:#e6f7ff}.bc-inj{font-size:1.05em;line-height:1.5;margin:12px 0}.bc-ch{display:grid;gap:6px}.bc-ch .btn{text-align:left;white-space:normal}
 .bc-main{padding-left:20px}.bc-main li{margin:6px 0;padding:6px 8px;border-radius:8px}.bc-main li.bon{background:#5ed38a22}.bc-main li.faux{background:#ff6b6b22}
+
+/* ===== v63 : stratégie et commandement ===== */
+.ct-svg{width:100%;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:8px}
+.pcm-van{text-align:center}.pcm-van svg{width:100%;max-width:420px}
+.gr-barre{position:relative;height:18px;border:3px solid var(--ink);border-radius:10px;background:#5ed38a33;margin:12px 0;overflow:visible}.gr-barre i{display:block;height:100%;background:#ff6b6b;border-radius:7px;transition:width .3s}.gr-barre b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.sg-jauge{display:flex;align-items:center;gap:8px}.sg-jauge>div{flex:1;height:18px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}.sg-jauge i{display:block;height:100%;transition:width .4s}

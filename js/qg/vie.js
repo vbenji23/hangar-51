@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v63', 'Stratégie et commandement', 'Une nouvelle aile qui regroupe la salle de stratégie et le bunker, plus huit installations : renseignement, cartes tactiques, coordination des équipes, PC mobile, préparation des missions, ressources, débriefing et simulation géopolitique.'],
     ['v62', 'Stratégie et crise', 'Deux installations : salle de stratégie (planifier une opération, chemin critique) et bunker de commandement (diriger une cellule de crise, main courante).'],
     ['v61', 'Aérospatial, suite', 'Six installations : tour de contrôle, météo aéronautique (METAR), laboratoire de propulsion, atelier de navigation (VOR), cartographie orbitale et contrôle des missions.'],
     ['v60', 'Aérospatial', 'Quatre installations : hangar aéronautique, atelier spatial (assembler un satellite), station orbitale (suivre les passages) et simulateur de vol.'],

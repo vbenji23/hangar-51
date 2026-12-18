@@ -1,8 +1,9 @@
-// Aérospatial (fin) : salle de stratégie, bunker de commandement.
+// Stratégie et commandement : salle de stratégie, bunker de commandement (11-12).
 (() => {
   const { lire, ecrire, bulle } = H.kit;
-  const C = '#5b8def', tete = H.kit.tete('Aérospatial', '✈️', C), K$ = H.kit.caisse('h51-aero-gains');
-  const log = t => H.journal?.log('aero', t), earn = b => H.journal?.earn(b);
+  const C = '#d1495b', tete = H.kit.tete('Stratégie et commandement', '🎖️', C), K$ = H.kit.caisse('h51-strat-gains');
+  H.strat = { gains: K$.total };
+  const log = t => H.journal?.log('strat', t), earn = b => H.journal?.earn(b);
   const INK = '#2b2340';
   const liens = v => H.$$('[data-go]', v).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
 
@@ -10,7 +11,7 @@
   const TACHES = [['A', 'Cartographier le réseau', 2, []], ['B', 'Inventorier les serveurs', 3, ['A']], ['C', 'Former les équipes', 2, []], ['D', 'Durcir les serveurs', 4, ['B']], ['E', 'Installer la sonde de détection', 2, ['A']], ['F', 'Exercice de crise', 1, ['C', 'D', 'E']], ['G', 'Bilan et rapport', 1, ['F']]];
   const calc = () => { const deb = {}, fin = {}; TACHES.forEach(([id, , d, pre]) => { deb[id] = Math.max(0, ...pre.map(p => fin[p])); fin[id] = deb[id] + d; }); const total = Math.max(...Object.values(fin)); const crit = new Set(); const marque = id => { crit.add(id); const t = TACHES.find(x => x[0] === id); t[3].filter(p => fin[p] === deb[id]).forEach(marque); }; TACHES.filter(t => fin[t[0]] === total).forEach(t => marque(t[0])); return { deb, fin, total, crit }; };
   H.view('salle-strategie', {
-    title: 'Salle de stratégie', icon: 'salle-strategie', sub: 'Planifier une opération', zone: 'Aérospatial',
+    title: 'Salle de stratégie', icon: 'salle-strategie', sub: 'Planifier une opération', zone: 'Stratégie',
     render(v) {
       const K = 'h51-strategie', P = calc();
       let sel = new Set();
@@ -44,7 +45,7 @@
     ['10:30', '🏛️ Des données personnelles des employés ont peut-être été copiées.', [['autorites', 'Prévenir la CNIL sous 72 heures et porter plainte', 1], ['cacher', 'Ne rien dire tant que ce n\'est pas sûr', 0], ['effacer', 'Effacer les journaux pour limiter l\'affaire', 0]], 'Le RGPD impose de notifier la CNIL dans les 72 heures. Les journaux sont des preuves : on les garde.'],
     ['18:00', '😮‍💨 Les sauvegardes hors ligne sont saines : la restauration est en cours. L\'équipe travaille depuis 10 heures.', [['relève', 'Organiser une relève et planifier le retour d\'expérience', 1], ['continuer', 'Tout le monde continue jusqu\'au bout de la nuit', 0], ['fin', 'Déclarer la crise terminée et rentrer', 0]], 'Une équipe épuisée fait des erreurs. La crise se clôt par un retour d\'expérience, pas par un simple « c\'est fini ».']];
   H.view('bunker-commandement', {
-    title: 'Bunker de commandement', icon: 'bunker-commandement', sub: 'Le centre de crise', zone: 'Aérospatial',
+    title: 'Bunker de commandement', icon: 'bunker-commandement', sub: 'Le centre de crise', zone: 'Stratégie',
     render(v) {
       const K = 'h51-bunker-cmd', D = { i: 0, score: 0, main: [], fin: false, record: 0 };
       const draw = msg => {
