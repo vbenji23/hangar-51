@@ -242,6 +242,23 @@
     ['controle-materiel', '🔎', 'Contrôle du matériel', 'Prendre six bonnes décisions sur le matériel entrant'],
     ['classificateur', '🏷️', 'Classificateur', 'Classer correctement huit documents'],
     ['sauvegarde-3211', '💾', '3-2-1-1', 'Mettre en place une sauvegarde 3-2-1 avec copie hors ligne'],
+    ['hyperviseur', '🧊', 'Hyperviseur', 'Mettre esx2 en maintenance sans arrêter une VM'],
+    ['haute-dispo', '♻️', 'Haute disponibilité', 'Survivre à la panne d’un hôte sans perdre de VM'],
+    ['gpu', '🎮', 'Maître des GPU', 'Placer les six travaux sans dépasser la VRAM'],
+    ['bandotheque', '📼', 'Bandothécaire', 'Retrouver la bande demandée dans le robot'],
+    ['air-gap', '🏦', 'Air gap', 'Garder deux copies intactes face au rançongiciel'],
+    ['rpo-rto', '⏱️', 'RPO et RTO', 'Tenir RPO ≤ 4 h et RTO ≤ 8 h'],
+    ['replication', '🔁', 'Réplicateur', 'Choisir le bon mode de réplication pour chaque application'],
+    ['auto-reparation', '📦', 'Auto-réparation', 'Voir l’orchestrateur remplacer un pod planté'],
+    ['dockerfile', '🐳', 'Relecteur de Dockerfile', 'Repérer les quatre failles du Dockerfile'],
+    ['firmware-sur', '🔐', 'Firmware sûr', 'Répondre juste aux questions de sécurité du firmware'],
+    ['registres', '💡', 'Maître des registres', 'Afficher trois motifs de LED par opérations sur les bits'],
+    ['semver', '🔢', 'Versions sémantiques', 'Répondre juste au quiz semver'],
+    ['testeur', '🧪', 'Testeur', 'Trouver les quatre incompatibilités de la matrice'],
+    ['compilateur', '⚙️', 'Compilateur', 'Remettre la chaîne de compilation dans l’ordre'],
+    ['make', '🔨', 'Make minimal', 'Recompiler exactement les bons fichiers'],
+    ['quorum', '🕸️', 'Quorum', 'Écrire avec deux serveurs sur cinq arrêtés'],
+    ['partition', '✂️', 'Partition', 'Élire un chef du côté majoritaire d’une partition'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -360,7 +377,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v51', 'Informatique avancée', 'Dix installations : virtualisation, ferme GPU, bandes magnétiques, sauvegarde hors ligne, réplication, conteneurs, embarqué, compatibilité, compilation et systèmes distribués.'],
     ['v50', 'Sciences et sécurité', 'Dix installations scientifiques (quantique, calcul, nano, microscopie, climat, robotique médicale, matériaux, ADN, énergie, observatoire) et dix installations de sécurité.'],
     ['v49', 'Bâtiments techniques', 'Sous-station, traitement des eaux, ventilation, centrale de secours, centre de récupération, tunnel technique, anti-incendie et station des ascenseurs.'],
     ['v48', 'Le hangar vivant', 'Le monde connecté, l\'écosystème autonome et le multivers cyber : six univers de simulation.'],
