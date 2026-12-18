@@ -101,13 +101,15 @@
       const a = ailes[i]; if (!a) return;
       if (ouverte !== a) { ranger(); repere = document.createComment('aile'); a.sec.before(repere); a.sec.classList.add('cv-on'); panel.append(a.sec); ouverte = a; }
       panel.hidden = false;
-      H.$('h2', panel).textContent = `${a.em} ${a.nom}`; H.$('.cv-facade', panel).innerHTML = facade(a);
+      H.$('h2', panel).textContent = `${a.em} ${a.nom}`; let img = null; try { img = H.h3d?.ok ? H.h3d.facade(a) : null; } catch (e) { console.warn('3D façade', e); } H.$('.cv-facade', panel).innerHTML = img ? `<img class="cv-photo" src="${img}" alt="Façade : ${H.esc(a.nom)}">` : facade(a);
       try { sessionStorage.setItem(K, a.sel); } catch {}
       if (defiler) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     };
     const fermer = () => { ranger(); panel.hidden = true; try { sessionStorage.removeItem(K); } catch {} H.$('.cv-carte', bloc).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     H.$$('[data-cv]', bloc).forEach(g => { g.onclick = () => ouvrir(+g.dataset.cv); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(+g.dataset.cv); } }; });
     H.$('.cv-retour', panel).onclick = fermer;
+    ailes.forEach(a => { a.court = court(a.nom); });
+    try { if (H.h3d?.ok) H.h3d.campus(H.$('.cv-carte', bloc), ailes, i => ouvrir(i)); } catch (e) { console.warn('3D campus', e); }
     H.carteHall.montrer = sel => { const i = ailes.findIndex(a => a.sec.matches(sel)); if (i >= 0) ouvrir(i, false); return i >= 0; };
     let mem = null; try { mem = sessionStorage.getItem(K); } catch {}
     if (mem) { const i = ailes.findIndex(a => a.sel === mem); if (i >= 0) ouvrir(i, false); }

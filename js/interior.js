@@ -33,6 +33,7 @@
     <rect x="-6" y="-36" width="12" height="20" rx="4" fill="${c}"/><path d="M-6 -30l-4 10M6 -30l3 9" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
     <circle cx="0" cy="-42" r="5.2" fill="#e9c9a3"/><path d="M-6 -43a6 6 0 0 1 12 0z" fill="${helmet}"/><rect x="-7" y="-44" width="14" height="2" rx="1" fill="${helmet}"/><circle cx="2.4" cy="-41.5" r=".8" fill="#222"/></g></g></g>`;
 
+  H.bannerProps = id => ROOMS[id] || ['desk', 'screens'];
   H.banner = (id, color) => {
     const props = ROOMS[id] || ['desk', 'screens'];
     let x = 18, svg = '';
@@ -44,7 +45,7 @@
     const mur = nuit ? `color-mix(in srgb,${color} 32%,#3b3462)` : `color-mix(in srgb,${color} 30%,#fff6e3)`;
     const rayure = nuit ? `color-mix(in srgb,${color} 22%,#332d56)` : `color-mix(in srgb,${color} 40%,#fff6e3)`;
     const fen = (x) => `<g transform="translate(${x} 14)"><rect width="74" height="50" rx="6" fill="${nuit ? '#1d1940' : '#9fdcff'}" stroke="${ink}" stroke-width="3"/>${nuit ? '<circle cx="54" cy="16" r="7" fill="#fff4c2"/><circle cx="16" cy="12" r="1.2" fill="#fff"/><circle cx="34" cy="30" r="1" fill="#fff"/>' : '<path d="M10 34a8 8 0 0 1 10 -8a12 12 0 0 1 22 2a7 7 0 0 1 4 12h-36z" fill="#fff"/>'}<path d="M37 0v50M0 25h74" stroke="${ink}" stroke-width="2.5"/></g>`;
-    return `<div class="room-banner" style="--w:${color}">
+    return `<div class="room-banner" data-rb="${id}" style="--w:${color}">
       <svg class="rb-scene" viewBox="0 0 600 120" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
         <defs><filter id="rb-o-${id}" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="${ink}"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           <pattern id="rb-p-${id}" width="22" height="120" patternUnits="userSpaceOnUse"><rect width="22" height="120" fill="${mur}"/><rect width="9" height="120" fill="${rayure}"/></pattern></defs>
