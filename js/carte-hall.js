@@ -92,7 +92,15 @@
     const cols = innerWidth < 640 ? 2 : innerWidth < 1000 ? 4 : 5;
     hangar.classList.add('cv-mode');
     const bloc = document.createElement('div'); bloc.className = 'cv-bloc';
-    bloc.innerHTML = `<div class="cv-carte">${carte(ailes, cols)}</div><div class="cv-panel" hidden><div class="cv-titre"><h2></h2><button class="btn cv-retour">⬅ Retour au plan</button></div><div class="cv-facade"></div></div>`;
+    const ZONES = [['01', 17, 22, '.aero'], ['02', 45, 22, '.comms'], ['02', 82, 19, '.speciales'], ['03', 17, 41, '.sciences'], ['04', 86, 41, '.forma'], ['◉', 50, 43, '.atlasint'], ['05', 15, 61, '.infoav'], ['06', 85, 63, '.secu'], ['07', 18, 85, '.confort'], ['08', 82, 86, '.logi'], ['▼', 50, 70, '.myst'], ['51', 50, 93, '.qg']]
+      .map(([n, x, y, sel]) => [n, x, y, ailes.findIndex(a => a.sec.matches(sel))]).filter(z => z[3] >= 0);
+    const vueMem = (() => { try { return sessionStorage.getItem('h51-vue-hall') || 'photo'; } catch { return 'photo'; } })();
+    bloc.innerHTML = `<div class="hp-onglets" role="tablist"><button class="btn ${vueMem === 'photo' ? 'on' : ''}" data-hv="photo" role="tab">🏛️ Intérieur du hangar</button><button class="btn ${vueMem === 'campus' ? 'on' : ''}" data-hv="campus" role="tab">🏙️ ${H.h3d?.ok ? 'Campus en 3D' : 'Plan du campus'}</button></div>
+      <div class="hp-vue" ${vueMem === 'photo' ? '' : 'hidden'}><div class="hp-defile"><div class="hp-scene"><img src="img/hall-51.jpg" alt="Le grand hall du Hangar 51 : plusieurs étages de salles vitrées autour d'un globe holographique" draggable="false"><div class="hp-fx" aria-hidden="true"><i class="hp-globe"></i><i class="hp-rayon"></i><i class="hp-balayage"></i>${Array.from({ length: 14 }, (_, k) => `<i class="hp-poussiere" style="left:${8 + hsh('px' + k) % 84}%;top:${10 + hsh('py' + k) % 80}%;animation-delay:-${hsh('pd' + k) % 9}s;animation-duration:${7 + hsh('pt' + k) % 6}s"></i>`).join('')}</div>
+        ${ZONES.map(([n, x, y, i]) => `<button class="hp-zone" data-cv="${i}" style="left:${x}%;top:${y}%;--c:${ailes[i].col}" aria-label="${H.esc(ailes[i].nom)} : ${ailes[i].n} salles"><span class="hp-num">${n}</span><span class="hp-nom">${ailes[i].em} ${H.esc(court(ailes[i].nom))}</span><span class="hp-n">${ailes[i].n}</span></button>`).join('')}</div></div>
+        <p class="hp-legende">Touche une zone du hall pour entrer dans l'aile<span class="hp-mob"> (fais glisser l'image sur les côtés pour tout voir)</span>. Les autres ailes sont juste en dessous.</p>
+        <div class="hp-ailes">${ailes.map((a, i) => `<button class="hp-aile" data-cv="${i}" style="--c:${a.col}"><span>${a.em}</span><b>${H.esc(court(a.nom))}</b><i>${a.n}</i></button>`).join('')}</div></div>
+      <div class="cv-carte" ${vueMem === 'campus' ? '' : 'hidden'}>${carte(ailes, cols)}</div><div class="cv-panel" hidden><div class="cv-titre"><h2></h2><button class="btn cv-retour">⬅ Retour au plan</button></div><div class="cv-facade"></div></div>`;
     const intro = H.$('.hall-intro', v); if (intro) intro.after(bloc); else hangar.before(bloc);
     const panel = H.$('.cv-panel', bloc);
     let ouverte = null, repere = null;
@@ -109,7 +117,15 @@
     H.$$('[data-cv]', bloc).forEach(g => { g.onclick = () => ouvrir(+g.dataset.cv); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(+g.dataset.cv); } }; });
     H.$('.cv-retour', panel).onclick = fermer;
     ailes.forEach(a => { a.court = court(a.nom); });
-    try { if (H.h3d?.ok) H.h3d.campus(H.$('.cv-carte', bloc), ailes, i => ouvrir(i)); } catch (e) { console.warn('3D campus', e); }
+    let campusFait = false;
+    const montrerVue = k => { H.$$('[data-hv]', bloc).forEach(b => b.classList.toggle('on', b.dataset.hv === k)); H.$('.hp-vue', bloc).hidden = k !== 'photo'; H.$('.cv-carte', bloc).hidden = k !== 'campus'; try { sessionStorage.setItem('h51-vue-hall', k); } catch {}
+      if (k === 'campus' && !campusFait) { campusFait = true; try { if (H.h3d?.ok) H.h3d.campus(H.$('.cv-carte', bloc), ailes, i => ouvrir(i)); } catch (e) { console.warn('3D campus', e); } } };
+    H.$$('[data-hv]', bloc).forEach(b => b.onclick = () => montrerVue(b.dataset.hv));
+    if (vueMem === 'campus') montrerVue('campus');
+    // hall photo : léger mouvement de caméra au survol et défilement centré sur mobile
+    const sc = H.$('.hp-scene', bloc), df = H.$('.hp-defile', bloc);
+    if (sc && matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) sc.onpointermove = e => { const b = sc.getBoundingClientRect(), dx = (e.clientX - b.left) / b.width - .5, dy = (e.clientY - b.top) / b.height - .5; sc.style.setProperty('--px', (-dx * 14).toFixed(1) + 'px'); sc.style.setProperty('--py', (-dy * 10).toFixed(1) + 'px'); };
+    if (df) requestAnimationFrame(() => { df.scrollLeft = (df.scrollWidth - df.clientWidth) / 2; });
     H.carteHall.montrer = sel => { const i = ailes.findIndex(a => a.sec.matches(sel)); if (i >= 0) ouvrir(i, false); return i >= 0; };
     let mem = null; try { mem = sessionStorage.getItem(K); } catch {}
     if (mem) { const i = ailes.findIndex(a => a.sel === mem); if (i >= 0) ouvrir(i, false); }
