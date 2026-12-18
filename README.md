@@ -453,3 +453,7 @@ Le hangar quitte le style dessin animé. Le plan du hall est remplacé par un ca
 ### Nouveautés v65 : le grand hall
 
 L'accueil s'ouvre sur une vue réaliste du grand hall (`img/hall-51.jpg`, image fournie par Benjamin) : douze zones cliquables posées sur les étages (aérospatial, communication, installations spéciales, laboratoires, formation, Atlas au centre, data center, salle de surveillance, centre médical, logistique, accès secret, quartier général), effets animés (globe qui pulse, faisceau, balayage lumineux, poussières), légère caméra qui suit la souris et défilement horizontal sur mobile. Toutes les ailes restent listées sous l'image. Un onglet ouvre le campus 3D, désormais rendu avec un éclairage HDR (Poly Haven, CC0, via @pmndrs/assets), occlusion ambiante, halos lumineux, cartes de relief sur les façades, la tôle et le sol, et un rendu à la demande pour rester fluide.
+
+### Nouveautés v66 : le grand hall en grand
+
+Le hall occupe toute la largeur de l'écran (hors barre de navigation) et s'ouvre en plein écran avec le bouton ⛶. L'image est disponible en 3344 × 1882 (`img/hall-51-hd.jpg`), agrandie ×2 par super-résolution (modèle EDSR via OpenCV), puis retouchée (contraste local, netteté, couleurs, vignettage) ; le navigateur choisit la version adaptée à l'écran. Nouveaux effets : écrans et baies de serveurs qui scintillent, reflets lumineux au sol et au plafond.
