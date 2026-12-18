@@ -332,6 +332,18 @@
     ['tournee-optimale', '🛒', 'Tournée optimale', 'Faire la tournée la plus courte'],
     ['pre-vol', '✈️', 'Pré-vol', 'Remettre la check-list avant vol dans l’ordre'],
     ['mecano-drones', '🚁', 'Mécano des drones', 'Diagnostiquer les cinq drones sans erreur'],
+    ['premier-fragment', '🧩', 'Premier fragment', 'Trouver un fragment dans une salle secrète'],
+    ['huit-fragments', '🧩', 'Huit fragments', 'Réunir les huit fragments'],
+    ['archiviste-interdit', '🗄️', 'Lecteur d’archives interdites', 'Déchiffrer le dossier caviardé'],
+    ['perceur-chambre', '🔐', 'Perceur de chambre forte', 'Ouvrir la chambre forte expérimentale'],
+    ['explorateur-ruines', '🔦', 'Explorateur de ruines', 'Fouiller tout le laboratoire abandonné'],
+    ['speleologue', '🚇', 'Spéléologue', 'Sortir de la station souterraine'],
+    ['deducteur', '🧪', 'Déducteur', 'Identifier le prototype disparu'],
+    ['habilite', '🏛️', 'Habilité', 'Appliquer correctement Bell-LaPadula'],
+    ['gardien-atlas0', '🧠', 'Gardien d’Atlas-0', 'Vérifier le confinement et résister à Atlas-0'],
+    ['lecons-apprises', '🗃️', 'Leçons apprises', 'Retrouver pourquoi chaque projet a été annulé'],
+    ['niveau-zero', '🛗', 'Niveau zéro', 'Déverrouiller l’ascenseur du niveau inaccessible'],
+    ['origines', '⬜', 'Origines', 'Découvrir l’installation numéro 0'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
@@ -450,7 +462,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

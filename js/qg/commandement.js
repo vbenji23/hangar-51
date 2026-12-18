@@ -25,6 +25,7 @@
     ['comms', '📡 Communication', 'Surface', '#5b8def', ['radio-longue-portee', 'com-cryptees', 'transmission-satellite', 'antennes', 'studio-diffusion', 'traduction-auto', 'telecom', 'reception-signaux', 'com-urgence', 'centre-messagerie']],
     ['forma', '🎓 Formation', 'Surface', '#a77bf0', ['amphitheatre', 'examen', 'formation-analystes', 'simulation-entreprise', 'certification', 'formation-reseau', 'linux-pedago', 'apprentissage-code', 'conferences', 'evaluation-competences']],
     ['logi', '📦 Logistique', 'Surface', '#c98a3d', ['inventaire-it', 'reparation-electronique', 'stockage-pieces', 'commandes', 'depot-materiel', 'fabrication-circuits', 'calibrage', 'controle-qualite', 'transport-interne', 'maintenance-drones']],
+    ['myst', '🕯️ Installations secrètes', 'Niveau -2', '#9d4edd', ['archives-interdites', 'chambre-forte', 'labo-abandonne', 'station-souterraine', 'prototypes-confidentiels', 'recherche-classifiee', 'confinement-atlas', 'projets-annules', 'niveau-inaccessible', 'installation-0']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

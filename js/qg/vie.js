@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v56', 'Installations secrètes', 'Dix salles mystérieuses : archives interdites, chambre forte, labo abandonné, station souterraine… et une installation qui n\'existe sur aucun plan.'],
     ['v55', 'Logistique', 'Dix installations : inventaire, réparation électronique, stockage, commandes, prêts, fabrication de circuits, calibrage, contrôle qualité, transport interne et drones.'],
     ['v54', 'Formation', 'Dix installations : amphithéâtre, examen noté, formation des analystes, simulation d\'entreprise, certificats imprimables, réseau, Linux, code, conférences et évaluation.'],
     ['v53', 'Communication', 'Dix installations : radio longue portée, chiffrement, satellite, antennes, studio, traduction, télécoms, signaux, urgence et messagerie.'],
