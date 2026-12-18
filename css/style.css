@@ -1787,9 +1787,9 @@ body.mode-expert #atlas-toggle,body.mode-expert .atlas-avatar,body.mode-expert .
 .mv-porte{min-height:0;padding-top:186px;justify-content:flex-start}.mv-porte b{position:relative;z-index:1}
 
 /* ===== v49 : bâtiments techniques ===== */
-.hangar{grid-template-areas:"nord nord nord" "ouest qg est" "sud sud sud" "formation formation formation" "dock dock dock" "annexes annexes annexes" "soussol soussol soussol" "labos labos labos" "restreinte restreinte restreinte" "gestion gestion gestion" "cabinet cabinet cabinet" "speciales speciales speciales" "atlasint atlasint atlasint" "vie vie vie" "progression progression progression" "vivant vivant vivant" "techniques techniques techniques" "sciences sciences sciences" "secu secu secu" "infoav infoav infoav" "jeux jeux jeux" "explo explo explo"}
-@media (max-width:1100px){.hangar{grid-template-areas:"qg qg" "nord nord" "ouest est" "sud sud" "formation formation" "dock dock" "annexes annexes" "soussol soussol" "labos labos" "restreinte restreinte" "gestion gestion" "cabinet cabinet" "speciales speciales" "atlasint atlasint" "vie vie" "progression progression" "vivant vivant" "techniques techniques" "sciences sciences" "secu secu" "infoav infoav" "jeux jeux" "explo explo"}}
-@media (max-width:900px){.hangar{grid-template-areas:"qg" "nord" "ouest" "est" "sud" "formation" "dock" "annexes" "soussol" "labos" "restreinte" "gestion" "cabinet" "speciales" "atlasint" "vie" "progression" "vivant" "techniques" "sciences" "secu" "infoav" "jeux" "explo"}}
+.hangar{grid-template-areas:"nord nord nord" "ouest qg est" "sud sud sud" "formation formation formation" "dock dock dock" "annexes annexes annexes" "soussol soussol soussol" "labos labos labos" "restreinte restreinte restreinte" "gestion gestion gestion" "cabinet cabinet cabinet" "speciales speciales speciales" "atlasint atlasint atlasint" "vie vie vie" "progression progression progression" "vivant vivant vivant" "techniques techniques techniques" "sciences sciences sciences" "secu secu secu" "infoav infoav infoav" "jeux jeux jeux" "explo explo explo" "comms comms comms"}
+@media (max-width:1100px){.hangar{grid-template-areas:"qg qg" "nord nord" "ouest est" "sud sud" "formation formation" "dock dock" "annexes annexes" "soussol soussol" "labos labos" "restreinte restreinte" "gestion gestion" "cabinet cabinet" "speciales speciales" "atlasint atlasint" "vie vie" "progression progression" "vivant vivant" "techniques techniques" "sciences sciences" "secu secu" "infoav infoav" "jeux jeux" "explo explo" "comms comms"}}
+@media (max-width:900px){.hangar{grid-template-areas:"qg" "nord" "ouest" "est" "sud" "formation" "dock" "annexes" "soussol" "labos" "restreinte" "gestion" "cabinet" "speciales" "atlasint" "vie" "progression" "vivant" "techniques" "sciences" "secu" "infoav" "jeux" "explo" "comms"}}
 .hangar .techniques{grid-area:techniques;border-color:color-mix(in srgb,#e8a33d 50%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,#e8a33d 6%,transparent) 0 14px,transparent 14px 28px),var(--wingbg,transparent)}
 .techniques .qg-ic{color:#e8a33d}
 .te-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px}.te{display:flex;flex-direction:column;gap:4px}.te b{font-size:22px;font-family:var(--mono)}.te.alarme{border-color:#eb5757;background:#eb575712}
@@ -1871,3 +1871,16 @@ body.mode-expert #atlas-toggle,body.mode-expert .atlas-avatar,body.mode-expert .
 @media (max-width:600px){.ex-frise{grid-template-columns:repeat(3,1fr)}}
 .ex-jumeau{width:100%;background:#0d1218;border-radius:8px}
 .jx-fichiers{display:flex;flex-direction:column;gap:6px;margin:8px 0}.jx-fichiers>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:8px}.jx-fichiers code{font-size:12px}
+
+/* ===== v53 : communication ===== */
+.hangar .comms{grid-area:comms;border-color:color-mix(in srgb,#5b8def 50%,transparent)}.comms .qg-ic{color:#5b8def}
+.cm-morse{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px;font-family:var(--mono);font-size:12px;margin:6px 0}
+.cc-dh{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}.cc-dh>div{border:1px solid var(--line);border-radius:8px;padding:8px}.cc-canal{text-align:center;background:var(--well);font-family:var(--mono);font-size:13px}.cc-canal small{display:block;color:var(--muted);font-family:inherit;max-width:160px}.cc-cle{color:#6fcf7f;font-size:20px}
+@media (max-width:700px){.cc-dh{grid-template-columns:1fr}.cc-canal small{max-width:none}}
+.cc-num{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.cc-num>div{background:var(--well);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}.cc-num b{font-family:var(--mono);font-size:17px;letter-spacing:1px}@media (max-width:600px){.cc-num{grid-template-columns:1fr}}
+.an-rose{width:200px;height:200px;display:block;margin:6px auto}.an-barre{height:14px;background:var(--well);border-radius:7px;overflow:hidden;margin:6px 0}.an-barre i{display:block;height:100%;background:linear-gradient(90deg,#eb5757,#f2c230,#6fcf7f)}
+.st-plateau{background:#14161c;color:#e6edf3}.st-plateau.direct{box-shadow:0 0 0 3px #eb5757}.st-onair{font-weight:800;font-size:13px}.st-plateau.direct .st-onair{color:#ff5a5a;animation:peclign 1s infinite}.st-prompteur{background:#000;color:#fff;font-size:17px;line-height:1.5;padding:12px;border-radius:8px;min-height:120px;margin:8px 0}
+.tr-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tr-col>div{display:flex;flex-direction:column;gap:5px}
+.te-res{max-width:620px}.rs-cv{width:100%;border-radius:8px;display:block;background:#000;image-rendering:pixelated}
+.cm-auth{font-weight:700}.cm-auth.pass{color:#6fcf7f}.cm-auth.fail{color:#eb5757}.cm-auth.none{color:var(--muted)}
+.btn.primary.bon{background:#2f9e5a;border-color:#2f9e5a;color:#fff}
