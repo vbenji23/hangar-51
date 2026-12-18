@@ -77,7 +77,7 @@
       m.oninput = () => H.$('#fy-n', v).textContent = `${m.value.length}/500`;
       H.$('#fy-h', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; humeur = t.dataset.h; H.$$('#fy-h button', v).forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-checked', x === t); }); };
       const list = async () => {
-        const box = H.$('#fy-list', v);
+        const box = H.$('#fy-list', v); if (!box) return;
         try {
           const r = await fetchMessages();
           H.foyer.marquer(r.messages.length);

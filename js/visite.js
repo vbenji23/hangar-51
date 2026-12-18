@@ -37,14 +37,15 @@
     if (fini) { H.journal?.earn('guide'); H.journal?.log('visite', 'Visite guidée du hangar terminée'); }
   }
   function clavier(e) { if (e.key === 'Escape') fermer(false); if (e.key === 'ArrowRight') suivant(1); if (e.key === 'ArrowLeft') suivant(-1); }
-  function cible() { return document.querySelector(ETAPES[i][0]); }
+  function cible() { H.carteHall?.montrer?.(ETAPES[i][0]); return document.querySelector(ETAPES[i][0]); }
   function placer() {
     if (!ov) return; const el = cible(); if (!el) return;
     const r = el.getBoundingClientRect(), pad = 8, spot = ov.querySelector('.vg-spot'), bulle = ov.querySelector('.vg-bulle');
     Object.assign(spot.style, { top: r.top - pad + 'px', left: r.left - pad + 'px', width: r.width + pad * 2 + 'px', height: Math.min(r.height, innerHeight * .7) + pad * 2 + 'px' });
     const bw = Math.min(380, innerWidth - 24), bas = r.top + Math.min(r.height, innerHeight * .7) + pad * 2 + 12;
-    let top = bas + 190 < innerHeight ? bas : Math.max(12, r.top - 200);
-    if (top < 12 || top + 180 > innerHeight) top = innerHeight - 200;
+    const bh = (bulle.offsetHeight || 200) + 12;
+    let top = bas + bh < innerHeight ? bas : Math.max(12, r.top - bh);
+    if (top < 12 || top + bh > innerHeight) top = Math.max(8, innerHeight - bh);
     Object.assign(bulle.style, { width: bw + 'px', left: Math.max(12, Math.min(innerWidth - bw - 12, r.left)) + 'px', top: top + 'px' });
   }
   function montrer() {
@@ -80,7 +81,7 @@
     const nav = document.createElement('nav'); nav.className = 'minicarte'; nav.setAttribute('aria-label', 'Plan du hall');
     nav.innerHTML = ZONES.map(([sel, ic, nom]) => { const extra = sel === '.quai-zone' && H.quai?.waiting() ? `<i>${H.quai.waiting()}</i>` : sel === '.soussol' && H.soussol?.active() ? '<i class="alerte">!</i>' : ''; return `<button data-z="${sel}" title="${nom}"><span>${ic}</span><small>${nom}</small>${extra}</button>`; }).join('') + '<button data-z="visite" title="Visite guidée"><span>🧭</span><small>Visite</small></button>';
     document.body.appendChild(nav);
-    nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.z === 'visite') return demarrer(); document.querySelector(b.dataset.z)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.z === 'visite') return demarrer(); H.carteHall?.montrer?.(b.dataset.z); document.querySelector(b.dataset.z)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const sel = ZONES.find(([s]) => en.target.matches(s))?.[0]; nav.querySelectorAll('button').forEach(b => b.classList.toggle('ici', b.dataset.z === sel)); } }), { rootMargin: '-45% 0px -50% 0px' });
     ZONES.forEach(([s]) => { const el = document.querySelector(s); if (el) obs.observe(el); });
   }

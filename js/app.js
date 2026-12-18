@@ -18,7 +18,7 @@
     const tile = id => { const r = H.rooms[id]; return `<button class="room-tile" data-room="${id}"><span class="ti">${H.icon(id)}</span><i class="led ${visited.includes(id) ? '' : 'off'}"></i>${H.quai.pourSalle(id) ? `<span class="colis-badge" title="Un colis attend cette salle au quai">📦</span>` : ''}<div><div class="num">SALLE ${r.num}</div><div class="name">${r.name}</div></div><div class="tools">${r.tools}</div></button>`; };
     const wing = w => `<section class="wing wing-${w.id}" style="--w:${w.color}"><header><span class="stencil">${w.name}</span><span class="hint" style="margin:0">${w.theme}</span></header><div class="wing-rooms">${w.rooms.map(tile).join('')}</div></section>`;
     v.innerHTML = `<div class="hall-intro"><div><div class="stencil">Zone 51 · accès autorisé</div><h1>Bienvenue dans le hangar</h1>
-      <p>${LAYOUT.length} salles d'outils de cybersécurité réparties en cinq ailes, plus ${Object.keys(H.views).length} lieux : laboratoires avancés, annexes, sous-sol, zone restreinte, infrastructure et gestion, cabinet pro, installations spéciales, Atlas Intelligence, vie quotidienne, progression, hangar vivant, bâtiments techniques, installations scientifiques, installations de sécurité et informatique avancée, salle de jeux, exploration, communication, formation, logistique et installations secrètes. Tout tourne dans ton navigateur. Au centre, le Quartier général garde la mémoire de tes aventures, et Atlas te suit partout.</p></div>
+      <p>Un campus entier dédié à la cybersécurité : ${LAYOUT.length + Object.keys(H.views).length} salles réparties dans des bâtiments à thème. Clique sur un bâtiment du plan pour entrer dans une aile. Tout tourne dans ton navigateur, et Atlas te suit partout.</p></div>
       <div class="row"><button class="btn" id="hall-search">⌕ Chercher un outil <kbd>Ctrl K</kbd></button><button class="btn primary" id="hall-atlas">◉ Parler à Atlas</button><button class="btn" id="hall-visite">🧭 Visite guidée</button><button class="btn" id="hall-carte">📸 Carte postale</button>${H.surprises?.dispo() ? `<a class="btn cal-btn" href="#calendrier">${H.surprises.avent() ? '🎄 Calendrier de l\'Avent' : '🎁 Cadeau du jour'}</a>` : ''}</div></div>
       ${H.vie?.enseigne() || ''}
       ${H.saisons?.bandeau() || ''}
@@ -89,6 +89,7 @@
     H.$('[data-qg="atlas"]', v).onclick = () => Atlas.open();
     H.$('#hall-atlas', v).onclick = () => Atlas.open();
     H.$('#hall-search', v).onclick = () => palette.open();
+    H.carteHall?.(v);
     requestAnimationFrame(() => { H.life?.start(H.$('.hangar', v)); H.ambiance?.hall(H.$('.hangar', v)); H.nuit?.hall(H.$('.hangar', v)); H.visite?.hall(H.$('.hangar', v)); H.tableau?.hall(H.$('.hangar', v)); H.interieur?.hall(H.$('.hangar', v)); });
     if (H.foyer && H.config?.foyerUrl) H.foyer.fetchMessages().then(r => {
       const el = H.$('#hall-foyer', v); if (!el || !el.isConnected) return;

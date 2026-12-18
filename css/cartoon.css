@@ -1,0 +1,129 @@
+/* Hangar 51 — style « dessin animé » : contours épais, ombres pleines, couleurs chaudes, polices rondes.
+   Chargé après style.css : il habille tout le site sans toucher à la mise en page des outils. */
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(../fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(../fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2')}
+
+:root{
+  --sans:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; --titre:Fredoka,Nunito,system-ui,sans-serif;
+  --ink:#2b2340; --r:16px; --ombre:0 5px 0 var(--ink);
+  /* nuit : bleu-violet profond, papiers plus clairs */
+  --ink:#120d24; --bg:#2a2547; --floor:#332d56; --panel:#4a417f; --panel2:#564c90; --line:#120d24; --text:#fff8ec; --muted:#d6cff0;
+  --hazard:#ffcb3b; --accent:#ffcb3b; --ok:#5ed38a; --warn:#ff9f43; --bad:#ff6b6b;
+  --well:#3a3268; --field:#3d356e; --wingbg:#3f3772; --qg1:#463d7c; --qg2:#4d4486;
+}
+:root[data-mode=jour]{
+  --ink:#2b2340; --bg:#fff1d6; --floor:#ffe6b8; --panel:#fffdf7; --panel2:#fff6e3; --line:#2b2340; --text:#2b2340; --muted:#6d6385;
+  --hazard:#ffc21a; --accent:#ff8a1f; --ok:#22a45d; --warn:#e8701a; --bad:#e0413c;
+  --well:#fff6e3; --field:#ffffff; --wingbg:#fffaf0; --qg1:#fff4dc; --qg2:#ffecc4;
+}
+html,body{font-family:var(--sans);font-size:15.5px}
+body{background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+:root:not([data-mode=jour]) body{background-image:radial-gradient(#ffffff22 1.2px,transparent 1.5px),radial-gradient(#ffffff12 1px,transparent 1.3px);background-size:40px 40px,23px 23px;background-position:0 0,11px 17px}
+h1,h2,h3,h4,.room-head h1,.qg-tile b,.room-tile .name,.stat b{font-family:var(--titre);font-weight:600;letter-spacing:.01em}
+h1{font-weight:700}
+
+/* --- barre du haut --- */
+.topbar{background:var(--panel);border-bottom:3px solid var(--ink);box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.brand{font-family:var(--titre);font-weight:700;font-size:19px}
+.brand-mark{font-family:var(--titre);font-weight:700;border:2.5px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);padding:1px 8px;transform:rotate(-4deg);display:inline-block}
+
+/* --- boutons --- */
+.btn{font-family:var(--titre);font-weight:500;border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);background:var(--panel);color:var(--text);transition:transform .08s,box-shadow .08s;padding:7px 14px}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.5;transform:none;box-shadow:0 2px 0 var(--ink)}
+.btn.primary,:root[data-mode=jour] .btn.primary{background:var(--hazard);color:var(--ink);border-color:var(--ink);font-weight:600}
+.btn.bon{background:#5ed38a;color:var(--ink)}.btn.faux{background:#ff8f8f;color:var(--ink)}
+.btn-atlas{background:#7c5cff!important;color:#fff!important}
+kbd{border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:6px;background:var(--panel2);color:var(--text)}
+
+/* --- cartes et panneaux --- */
+.card,.stat,.qg-tile,.room-tile,.wing,.out,.hex,.seg,.toast,.lb-q,.pd-d,.ss-c,.ex-v,.fo-c{border:3px solid var(--ink)!important;border-radius:var(--r)}
+.card,.stat,.qg-tile,.room-tile{box-shadow:var(--ombre)}
+.card{background:var(--panel)}
+.stat{background:var(--panel2)}
+.stat b{font-size:26px}
+.card h3{font-size:19px}
+.qg-tile,.room-tile{transition:transform .12s,box-shadow .12s}
+.qg-tile:hover,.qg-tile:focus-visible,.room-tile:hover,.room-tile:focus-visible{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 9px 0 var(--ink)!important;border-color:var(--ink)!important}
+.qg-tile .qg-ic,.room-tile .ti{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:2.5px solid var(--ink);border-radius:14px;background:color-mix(in srgb,var(--w,var(--hazard)) 30%,var(--panel));box-shadow:0 3px 0 var(--ink)}
+.qg-tile .qg-ic svg,.room-tile .ti svg{width:26px;height:26px}
+.annexe-tile b,.qg-tile b{font-size:17px}
+input,select,textarea{border:2.5px solid var(--ink);border-radius:12px;background:var(--field);color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--hazard) 55%,transparent)}
+input[type=checkbox],input[type=radio]{accent-color:#7c5cff;width:18px;height:18px;box-shadow:none}
+input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:transparent}
+.tabs{border-bottom:3px solid var(--ink)}.tab{font-family:var(--titre);font-weight:500;border-radius:12px 12px 0 0}.tab.active{background:var(--hazard);color:var(--ink);border:2.5px solid var(--ink);border-bottom:none}
+.out,.hex,pre.lb-code,.ia-df,.fo-code{border-radius:14px}
+.tag,.pill{font-family:var(--titre);font-weight:500;border:1.5px solid var(--ink)}
+
+/* --- en-tête des salles --- */
+.room-head h1{font-size:34px;line-height:1.1}
+.stencil{font-family:var(--titre)!important;font-weight:600;letter-spacing:.06em!important;font-size:12.5px;display:inline-block;padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--panel);box-shadow:0 3px 0 var(--ink);color:var(--ink)!important;background:color-mix(in srgb,var(--w,var(--hazard)) 45%,#fff)!important}
+.room-banner{border:3px solid var(--ink)!important;border-radius:20px!important;box-shadow:0 6px 0 var(--ink);min-height:150px;background:#bfe6ff}
+.rb-icon{border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:0 3px 0 var(--ink);background:#fff!important;color:var(--ink)!important}
+
+/* --- tableaux --- */
+.sc-tab,.kv{border-collapse:separate!important;border-spacing:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.sc-tab th{background:color-mix(in srgb,var(--hazard) 40%,var(--panel));font-family:var(--titre);font-weight:600}
+.sc-tab th,.sc-tab td{border-bottom:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
+.sc-tab tr:last-child td{border-bottom:none!important}
+
+/* --- bulles de résultat et notifications --- */
+.rp-bulle{border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);font-family:var(--titre);font-weight:500;font-size:15px}
+.rp-bulle.rpb-ok{background:#5ed38a;color:var(--ink)}.rp-bulle.rpb-faute{background:#ff8f8f;color:var(--ink)}.rp-bulle.rpb-info{background:#bfe6ff;color:var(--ink)}
+.toast{background:var(--panel);box-shadow:0 5px 0 var(--ink)!important;border-radius:18px!important;font-family:var(--titre);font-weight:500}
+.minicarte{border:3px solid var(--ink)!important;border-radius:18px!important;box-shadow:0 5px 0 var(--ink)!important}
+.minicarte button{font-family:var(--titre);border-radius:12px!important}
+
+/* --- hall --- */
+.hall-intro h1{font-size:40px;line-height:1.05}
+.hall-intro p{font-size:16px}
+.wing{background:var(--wingbg)!important;box-shadow:0 6px 0 var(--ink);padding:14px!important}
+.wing header .stencil{color:var(--ink)!important}
+.hangar{border:3px solid var(--ink)!important;border-radius:22px!important;box-shadow:0 6px 0 var(--ink)}
+.ceiling,.pillar{display:none!important}
+
+/* --- couleurs de jour plus vives pour les bannières sombres --- */
+:root[data-mode=jour] .room-banner{background:#bfe6ff}
+:root[data-mode=jour] .qg-tile,:root[data-mode=jour] .room-tile{background:#fff}
+
+/* ============== CARTE ILLUSTRÉE DU HALL ============== */
+.cv-carte{position:relative;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 7px 0 var(--ink);margin:16px 0;background:#9fdcff}
+.cv-carte svg{display:block;width:100%;height:auto}
+.cv-bat{cursor:pointer;transition:transform .15s}
+.cv-bat:hover,.cv-bat:focus-visible{transform:translateY(-6px);outline:none}
+.cv-bat:hover .cv-panneau rect,.cv-bat:focus-visible .cv-panneau rect{fill:#ffcb3b}
+.cv-nuage{animation:cvnuage linear infinite}
+@keyframes cvnuage{from{transform:translateX(-260px)}to{transform:translateX(1500px)}}
+.cv-pieton{animation:cvmarche linear infinite}
+@keyframes cvmarche{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
+.cv-voiture{animation:cvroule linear infinite}
+@keyframes cvroule{from{transform:translateX(-120px)}to{transform:translateX(1320px)}}
+.cv-fumee{animation:cvfumee 3s ease-out infinite}
+@keyframes cvfumee{from{opacity:.8;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-34px) scale(1.4)}}
+.cv-clign{animation:peclign 1.6s infinite}
+.cv-titre{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.cv-titre h2{margin:0;font-size:26px}
+.cv-aide{font-family:var(--titre);font-weight:500}
+.cv-panel{margin:14px 0}
+.cv-panel .wing{margin-top:10px}
+.cv-facade{border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--ink);background:#9fdcff}
+.cv-facade svg{display:block;width:100%;height:auto}
+.cv-retour{margin:10px 0}
+.hall-cache{display:none!important}
+@media (max-width:700px){.hall-intro h1{font-size:30px}.room-head h1{font-size:27px}.cv-titre h2{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.cv-nuage,.cv-pieton,.cv-voiture,.cv-fumee{animation:none}}
+.hangar.cv-mode{display:none!important}
+.cv-panel>section.wing{margin-top:14px}
+.cv-panel>section.wing .wing-rooms,.cv-panel>section.wing .annexes-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}
+@media (max-width:500px){.cv-panel>section.wing .wing-rooms,.cv-panel>section.wing .annexes-grid,.cv-panel .qg-grid{grid-template-columns:1fr 1fr!important}}
+.btn.cal-btn{background:#e74c3c;color:#fff!important}
+.rb-icon{top:10px!important;right:10px!important;transform:none!important;width:52px!important;height:52px!important;padding:7px;filter:none!important}
+@media (max-width:700px){.rb-icon{width:42px!important;height:42px!important;padding:5px}}
+@media (max-width:520px){.topbar{gap:6px;padding:8px 8px}.brand{font-size:0;gap:0}.brand-mark{font-size:14px}.top-actions{gap:4px}.top-actions .btn{padding:5px 7px;font-size:14px;box-shadow:0 3px 0 var(--ink);border-width:2px}.btn-atlas{font-size:0!important}.btn-atlas::before{content:'◉';font-size:15px}}

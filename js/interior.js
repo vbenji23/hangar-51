@@ -40,17 +40,23 @@
     const span = Math.min(x, 400);
     const crew = id === 'trophees' ? 0 : id === 'soc' || id === 'crise' ? 2 : 1;
     const helm = ['#f2c230', '#f5f5f5', '#f2994a'];
+    const nuit = H.theme?.mode?.() !== 'jour', ink = '#2b2340';
+    const mur = nuit ? `color-mix(in srgb,${color} 32%,#3b3462)` : `color-mix(in srgb,${color} 30%,#fff6e3)`;
+    const rayure = nuit ? `color-mix(in srgb,${color} 22%,#332d56)` : `color-mix(in srgb,${color} 40%,#fff6e3)`;
+    const fen = (x) => `<g transform="translate(${x} 14)"><rect width="74" height="50" rx="6" fill="${nuit ? '#1d1940' : '#9fdcff'}" stroke="${ink}" stroke-width="3"/>${nuit ? '<circle cx="54" cy="16" r="7" fill="#fff4c2"/><circle cx="16" cy="12" r="1.2" fill="#fff"/><circle cx="34" cy="30" r="1" fill="#fff"/>' : '<path d="M10 34a8 8 0 0 1 10 -8a12 12 0 0 1 22 2a7 7 0 0 1 4 12h-36z" fill="#fff"/>'}<path d="M37 0v50M0 25h74" stroke="${ink}" stroke-width="2.5"/></g>`;
     return `<div class="room-banner" style="--w:${color}">
       <svg class="rb-scene" viewBox="0 0 600 120" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-        <defs><linearGradient id="rb-g-${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${color}" stop-opacity=".2"/><stop offset="1" stop-color="${color}" stop-opacity=".04"/></linearGradient>
-          <linearGradient id="rb-f-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#1b1f25"/></linearGradient></defs>
-        <rect width="600" height="120" fill="url(#rb-g-${id})"/>
-        <rect y="${FLOOR}" width="600" height="${120 - FLOOR}" fill="url(#rb-f-${id})"/>
-        <path d="M0 ${FLOOR}h600" stroke="${color}" stroke-opacity=".5" stroke-width="1.5"/>
-        <path d="M0 ${FLOOR + 9}h600" stroke="#f2c230" stroke-opacity=".35" stroke-dasharray="14 10" stroke-width="2"/>
-        ${Array.from({ length: 5 }, (_, i) => `<g transform="translate(${40 + i * 120} 0)"><path d="M0 0v8" stroke="#3a4352" stroke-width="2"/><path d="M-10 8h20l-5 6h-10z" fill="#2b313b"/><ellipse class="bglow" style="animation-delay:${i * .5}s" cx="0" cy="36" rx="34" ry="28" fill="${color}"/></g>`).join('')}
-        ${svg}
-        ${Array.from({ length: crew }, (_, i) => person(i ? '#3f6fb5' : color, helm[i % 3], i, 30 + i * 60, span - 20)).join('')}
+        <defs><filter id="rb-o-${id}" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="${ink}"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="rb-p-${id}" width="22" height="120" patternUnits="userSpaceOnUse"><rect width="22" height="120" fill="${mur}"/><rect width="9" height="120" fill="${rayure}"/></pattern></defs>
+        <rect width="600" height="120" fill="url(#rb-p-${id})"/>
+        ${fen(span + 30)}${span + 150 < 600 ? fen(span + 120) : ''}
+        <rect y="${FLOOR - 6}" width="600" height="6" fill="${nuit ? '#5b4f8a' : '#fff'}" stroke="${ink}" stroke-width="2"/>
+        <rect y="${FLOOR}" width="600" height="${120 - FLOOR}" fill="${nuit ? '#7a5638' : '#d9a35a'}"/>
+        ${Array.from({ length: 13 }, (_, i) => `<path d="M${i * 48 + (i % 2) * 20} ${FLOOR}v${120 - FLOOR}" stroke="${nuit ? '#5d4029' : '#b7843f'}" stroke-width="2"/>`).join('')}
+        <path d="M0 ${FLOOR + 8}h600" stroke="${nuit ? '#5d4029' : '#b7843f'}" stroke-width="1.5"/><path d="M0 ${FLOOR}h600" stroke="${ink}" stroke-width="3"/>
+        ${Array.from({ length: 5 }, (_, i) => `<g transform="translate(${40 + i * 120} 0)"><path d="M0 0v8" stroke="${ink}" stroke-width="2.5"/><path d="M-11 8h22l-5 7h-12z" fill="${color}" stroke="${ink}" stroke-width="2"/><ellipse class="bglow" style="animation-delay:${i * .5}s" cx="0" cy="36" rx="34" ry="28" fill="#fff6b0"/></g>`).join('')}
+        <g filter="url(#rb-o-${id})">${svg}
+        ${Array.from({ length: crew }, (_, i) => person(i ? '#4da3ff' : color, helm[i % 3], i, 30 + i * 60, span - 20)).join('')}</g>
       </svg>
       <div class="rb-icon">${H.icon(id)}</div></div>`;
   };
