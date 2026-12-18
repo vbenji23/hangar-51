@@ -107,6 +107,7 @@
       ['🕯️ Installations secrètes', H.mysteres?.gains() || 0],
       ['🛋️ Vie et confort', H.confort?.gains() || 0],
       ['🚀 Futuristes', H.futur?.gains() || 0],
+      ['✈️ Aérospatial', H.aero?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

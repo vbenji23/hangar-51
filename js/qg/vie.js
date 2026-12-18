@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v60', 'Aérospatial', 'Quatre installations : hangar aéronautique, atelier spatial (assembler un satellite), station orbitale (suivre les passages) et simulateur de vol.'],
     ['v59', 'Installations futuristes', 'Dix installations : hologramme 3D, réalité augmentée, ville numérique, gestion des IA, jumeaux numériques, simulation temporelle, robots autonomes, orbite, réseau de neurones et noyau central.'],
     ['v58', 'Vie et confort', 'Dix installations : restaurant, cafétéria automatisée, salle de repos, infirmerie, vestiaires, salle de sport, bibliothèque, coworking, jardin intérieur et dortoir de nuit.'],
     ['v57', 'Nouveau look dessin animé', 'Le hall devient un plan illustré du campus : un bâtiment par aile, des rues, des passants. Nouvelles polices, contours épais et salles redessinées.'],

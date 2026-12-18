@@ -154,3 +154,9 @@ input[type=range]{accent-color:#ff8a1f;border:none;box-shadow:none;background:tr
 .so-cv,.ca-cv{width:100%;aspect-ratio:1;display:block;border:3px solid var(--ink);border-radius:14px}
 .nc-coeur svg{width:100%;max-width:320px;display:block;margin:0 auto}.nc-pulse{transform-origin:150px 150px;animation:ncpulse 2.4s ease-in-out infinite}.nc-coeur.allume{box-shadow:0 0 40px #00c2ff88,0 6px 0 var(--ink)}
 @keyframes ncpulse{50%{transform:scale(1.08)}}
+
+/* ===== v60 : aérospatial ===== */
+.ha-svg,.as-sat{width:100%;display:block;border-radius:14px}
+.so2-cv{width:100%;aspect-ratio:2;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:6px}
+.sv-cv{width:100%;aspect-ratio:10/7;display:block;border:3px solid var(--ink);border-radius:14px;margin-bottom:6px}
+.ha-svg + *, .card select{max-width:100%}
