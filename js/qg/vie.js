@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v76', 'La légende et le hangar vivant', 'Le journal d\'Aurèle, la fondatrice, qui se libère page par page ; un serveur fantôme qui parle à Atlas ; un mystérieux visiteur zéro qui traverse les salles. Et le hangar vit : employés qui se déplacent et se parlent, cycle jour/nuit sur le hall, économie interne avec énergie et chantiers, bâtiment qui grandit, journal cinématique avec narration et musique.'],
     ['v75', 'Zone classifiée', 'Quatre nouvelles salles dans l\'aile secrète : le fonds secret des archives interdites (huit dossiers scellés par des chiffrements), le projet Genesis (les origines d\'Atlas), le secteur 13 (absent des plans, à trouver au marteau de sondage) et la chambre Omega, qui ne s\'ouvre qu\'avec les trois sceaux.'],
     ['v74', 'Le Foyer amélioré', 'Le Foyer devient une vraie salle commune en 3D : canapés, tapis, mur en liège couvert de post-it, coin café avec une machine qui fume, télé, borne d\'arcade et baie vitrée sur la ville. Question du jour, recherche, tri et filtre par humeur sur le mur, chiffres du Foyer et fil de ce qui se passe dans le hangar.'],
     ['v73', 'Le quai de chargement amélioré', 'Le quai passe en 3D : un camion se met à quai, le rideau se lève, un chariot élévateur fait ses allers-retours entre les rayonnages. Les colis s\'inspectent avant d\'être ouverts (pesée, rayons X, étiquette), on peut tout livrer d\'un coup, et un registre garde la trace de chaque geste.'],

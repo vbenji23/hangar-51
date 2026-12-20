@@ -3,7 +3,7 @@
 (() => {
   const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv = p * .5 + .5; uv.y = 1. - uv.y; gl_Position = vec4(p, 0., 1.); }`;
   const FS = `precision highp float;
-  uniform sampler2D img, dep; uniform vec2 off; uniform float t, nuit, zoom; varying vec2 uv;
+  uniform sampler2D img, dep; uniform vec2 off; uniform float t, nuit, zoom; uniform vec4 amb; varying vec2 uv;
   float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float bruit(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
   float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * bruit(p); p *= 2.03; a *= .5; } return s; }
@@ -30,6 +30,7 @@
     c += vec3(.18, .5, 1.) * g * (.10 + .07 * sin(t * 1.9));
     float fai = exp(-pow((q.x - .5) * 70., 2.)) * smoothstep(.4, .15, q.y) * smoothstep(.12, .2, q.y);
     c += vec3(.4, .8, 1.) * fai * (.18 + .1 * sin(t * 13.) * sin(t * 5.7));
+    c = mix(c, c * amb.rgb, amb.a); c *= 1. - .34 * nuit * (1. - vif); c += vec3(1., .8, .5) * vif * .28 * nuit;
     c += (h1(uv * 900. + t) - .5) * .018;
     gl_FragColor = vec4(c, 1.);
   }`;
@@ -52,7 +53,7 @@
     const texture = (el, unit) => { const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return tx; };
     texture(image, 0); texture(prof, 1);
     gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1);
-    const U = n => gl.getUniformLocation(pr, n), uOff = U('off'), uT = U('t'), uZ = U('zoom');
+    const U = n => gl.getUniformLocation(pr, n), uOff = U('off'), uT = U('t'), uZ = U('zoom'), uAmb = U('amb'), uNuit = U('nuit'); let amb = { rgb: [1, 1, 1], a: 0, nuit: 0, act: 1 }, ambT = -9;
     // profondeur aux points cliquables, pour qu'ils suivent le décor
     const pc = document.createElement('canvas'); pc.width = prof.width; pc.height = prof.height; const px = pc.getContext('2d', { willReadFrequently: true }); px.drawImage(prof, 0, 0);
     const zones = [...scene.querySelectorAll('.hp-zone')].map(z => { const x = parseFloat(z.style.left) / 100, y = parseFloat(z.style.top) / 100; return [z, x, y, px.getImageData(Math.min(pc.width - 1, x * pc.width) | 0, Math.min(pc.height - 1, y * pc.height) | 0, 1, 1).data[0] / 255]; });
@@ -74,7 +75,7 @@
       { a: [.06, .935], b: [.33, .935], h: [.042, .042], n: 2, blouse: true }, { a: [.66, .955], b: [.95, .955], h: [.048, .048], n: 2 }];
     let graine = 51; const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
     const TEINTES = ['#0b0f18', '#101622', '#141a26', '#1a2130', '#0e1320'];
-    const gens = CHEMINS.flatMap(c => Array.from({ length: c.n }, () => ({ c, u: alea(), dir: alea() < .5 ? 1 : -1, v: .02 + alea() * .03, phase: alea() * 6.3, pause: 0, teinte: c.blouse && alea() < .7 ? '#c9d3dd' : TEINTES[Math.floor(alea() * TEINTES.length)], taille: .9 + alea() * .2, sac: alea() < .25 })));
+    const gens = CHEMINS.flatMap(c => Array.from({ length: c.n }, () => ({ c, u: alea(), dir: alea() < .5 ? 1 : -1, v: .02 + alea() * .03, phase: alea() * 6.3, pause: 0, teinte: c.blouse && alea() < .7 ? '#c9d3dd' : TEINTES[Math.floor(alea() * TEINTES.length)], taille: .9 + alea() * .2, sac: alea() < .25, rang: alea() })));
     const silhouette = (x, y, H, ph, dir, teinte, marche, sac) => {
       const k = H / 100, pas = Math.sin(ph) * marche, bob = Math.abs(Math.cos(ph)) * 1.5 * marche * k;
       g2.save(); g2.translate(x, y - bob); g2.scale(dir * k, k);
@@ -96,7 +97,7 @@
     const dessinerGens = (t, dt, ox, oy, zoom, w, h) => {
       const dpr = pc2.width / w; g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.clearRect(0, 0, w, h);
       const ecran = (x, y) => { const d = prof01(x, y), k = (d - .42) * zoom; return [(.5 + (x - .5) * zoom + ox * k) * w, (.5 + (y - .5) * zoom + oy * k) * h]; };
-      const liste = gens.map(p => { if (p.pause > 0) p.pause -= dt; else { p.u += p.dir * p.v * dt / Math.max(.25, Math.hypot(p.c.b[0] - p.c.a[0], p.c.b[1] - p.c.a[1]) * 3); p.phase += dt * 7.5; if (p.u > 1 || p.u < 0) { p.u = Math.max(0, Math.min(1, p.u)); p.dir *= -1; p.pause = alea() < .5 ? 1 + alea() * 4 : 0; } else if (alea() < dt * .03) p.pause = 1.5 + alea() * 4; }
+      const liste = gens.filter(p => p.rang <= Math.max(.15, amb.act)).map(p => { if (p.pause > 0) p.pause -= dt; else { p.u += p.dir * p.v * dt / Math.max(.25, Math.hypot(p.c.b[0] - p.c.a[0], p.c.b[1] - p.c.a[1]) * 3); p.phase += dt * 7.5; if (p.u > 1 || p.u < 0) { p.u = Math.max(0, Math.min(1, p.u)); p.dir *= -1; p.pause = alea() < .5 ? 1 + alea() * 4 : 0; } else if (alea() < dt * .03) p.pause = 1.5 + alea() * 4; }
         const x = p.c.a[0] + (p.c.b[0] - p.c.a[0]) * p.u, y = p.c.a[1] + (p.c.b[1] - p.c.a[1]) * p.u, H2 = (p.c.h[0] + (p.c.h[1] - p.c.h[0]) * p.u) * p.taille; return [y, x, H2, p]; }).sort((a, b) => a[0] - b[0]);
       for (const [y, x, H2, p] of liste) { const [sx, sy] = ecran(x, y), dx = p.c.b[0] - p.c.a[0], dy = p.c.b[1] - p.c.a[1], lateral = Math.abs(dx) > Math.abs(dy); silhouette(sx, sy, H2 * h * zoom, p.phase, lateral ? (p.dir > 0 ? 1 : -1) : 1, p.teinte, p.pause > 0 ? 0 : (lateral ? 1 : .55), p.sac); }
       drone.x += drone.v * dt; if (drone.x > 1.1) drone.x = -.1; const [dxp, dyp] = ecran(drone.x, .19 + Math.sin(t * .8) * .01), s = w * .006;
@@ -113,6 +114,8 @@
       const c = libre ? [Math.sin(t * .13) * .55, Math.sin(t * .09 + 1) * .35] : cible;
       cur[0] += (c[0] - cur[0]) * .05; cur[1] += (c[1] - cur[1]) * .05;
       const ox = cur[0] * AMP[0], oy = cur[1] * AMP[1];
+      if (t - ambT > 1) { ambT = t; amb = H.cycle?.ambiance() || amb; }
+      gl.uniform4f(uAmb, amb.rgb[0], amb.rgb[1], amb.rgb[2], amb.a); gl.uniform1f(uNuit, amb.nuit);
       gl.uniform2f(uOff, ox, oy); gl.uniform1f(uT, t); gl.uniform1f(uZ, ZOOM + .012 * Math.sin(t * .05));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       const w = scene.clientWidth, h = scene.clientHeight;

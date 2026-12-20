@@ -84,7 +84,7 @@
         });
       };
       draw();
-      tick = setInterval(() => { if (!v.isConnected) return clearInterval(tick); if (load().vol) draw(); }, 1000);
+      tick = setInterval(() => { if (!v.isConnected || H.current !== 'reconnaissance') return clearInterval(tick); if (load().vol) draw(); }, 1000);
     },
   });
   H.reco = { MAT, load, save, maxSorties, sortiesRestantes, enVol: () => !!load().vol };

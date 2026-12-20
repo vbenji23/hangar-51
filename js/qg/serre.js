@@ -42,7 +42,7 @@
         H.$$('[data-arroser]', v).forEach(b => b.onclick = () => { const s = load(); s.bacs[+b.dataset.arroser].eau.push(Date.now()); s.bacs[+b.dataset.arroser].eau = s.bacs[+b.dataset.arroser].eau.slice(-40); save(s); draw(['ok', '💧 Arrosé : la terre reste humide 4 heures.']); });
         H.$$('[data-recolter]', v).forEach(b => b.onclick = () => { const s = load(), i = +b.dataset.recolter, g = graine(s.bacs[i].plante); s.bacs[i] = null; s.recoltes++; s.gains += g[4]; save(s); H.journal?.log('serre', `Récolte : ${g[1]} (+${g[4]} €)`); H.journal?.earn('jardinier'); if (s.recoltes >= 10) H.journal?.earn('main-verte'); H.ambiance?.sound?.chime?.(); draw(['ok', `🧺 ${g[2]} ${g[1]} récolté et vendu à la cafétéria : +${g[4]} €.`]); });
       };
-      draw(); const iv = setInterval(() => { if (!v.isConnected) return clearInterval(iv); if (!document.hidden) draw(); }, 60000);
+      draw(); const iv = setInterval(() => { if (!v.isConnected || H.current !== 'serre') return clearInterval(iv); if (!document.hidden) draw(); }, 60000);
     },
   });
   H.serre = { gains: () => load().gains, pretes: () => load().bacs.filter(b => b && pousse(b) >= 1).length, soif: () => load().bacs.filter(b => b && soif(b) && pousse(b) < 1).length };

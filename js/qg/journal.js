@@ -424,6 +424,16 @@
     ['auditeur-cloud', '☁️', 'Auditeur cloud', 'Auditer l’infrastructure de Nimbus Corp'],
     ['gardien-identite', '🪪', 'Gardien des identités', 'Classer les méthodes de connexion'],
     ['inspecteur-colis', '☢️', 'Inspecteur des colis', 'Démasquer 5 colis piégés après pesée ou rayons X'],
+    ['journal-fondateur', '📔', 'Lecteur du fondateur', 'Lire les douze pages du journal d\'Aurèle'],
+    ['serveur-fantome', '👻', 'Chasseur de fantôme', 'Isoler le serveur inconnu qui parle à Atlas'],
+    ['premiere-rencontre', '🕴️', 'Première rencontre', 'Croiser le visiteur zéro'],
+    ['visiteur-zero', '🌂', 'Visiteur démasqué', 'Découvrir qui est le visiteur zéro'],
+    ['maitre-du-temps', '⏩', 'Maître du temps', 'Accélérer le cycle jour/nuit'],
+    ['premier-chantier', '🏗️', 'Premier chantier', 'Financer un chantier dans l\'économie interne'],
+    ['tour-atlas', '🗼', 'Tour Atlas', 'Construire la tour Atlas illuminée'],
+    ['architecte', '📐', 'Architecte', 'Faire passer le hangar au stade « Base active »'],
+    ['cineaste', '🎬', 'Cinéaste', 'Regarder une séquence du journal cinématique'],
+    ['bande-annonce', '🎞️', 'Bande-annonce', 'Regarder la bande-annonce de ton aventure'],
     ['fonds-secret', '🗂️', 'Archiviste du fonds secret', 'Ouvrir les neuf dossiers du fonds secret'],
     ['genesis', '🧬', 'Projet Genesis', 'Retrouver les origines d\'Atlas'],
     ['secteur-13', '🚧', 'Secteur 13', 'Trouver le secteur absent des plans'],
@@ -547,7 +557,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

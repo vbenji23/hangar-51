@@ -114,6 +114,8 @@
       ['🥽 Installations immersives', H.immersion?.gains() || 0],
       ['🧪 Nouveaux labos cyber', H.labos3?.gains() || 0],
       ['Ω Zone classifiée', H.classifie?.gains() || 0],
+      ['📔 Légende du hangar', H.legende?.gains() || 0],
+      ['🌐 Hangar vivant', H.vivant?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],
