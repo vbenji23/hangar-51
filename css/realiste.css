@@ -203,3 +203,4 @@ pre code{background:none;padding:0}
 ::selection{background:color-mix(in srgb,#38bdf8 35%,transparent)}
 *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}
 @media (max-width:700px){.room-head{padding:14px}.room-head .room-banner{flex-basis:100%}.room-head h1{font-size:23px}.card>h3:first-child,.card>h2:first-child{margin:-16px -18px 12px}}
+.hp-gens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

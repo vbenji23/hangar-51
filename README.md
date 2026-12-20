@@ -464,3 +464,7 @@ Le hall occupe toute la largeur de l'écran (hors barre de navigation) et s'ouvr
 - **Ailes** : les douze ailes visibles dans le hall s'ouvrent sur leur propre vue, cadrée dans l'image HD ; les autres gardent leur façade 3D.
 - **Campus 3D** : passages piétons, bancs, panneaux solaires, halos de lampadaires plus doux, fenêtres moins saturées la nuit.
 - **Salles** : style « logiciel professionnel » (en-tête de salle en panneau, titres de cartes en bandeau, chiffres alignés, tableaux zébrés, terminaux sombres, fond quadrillé discret).
+
+### Nouveautés v68 : le hall s'anime
+
+Le grand hall prend vie (`js/hall-profondeur.js`) : une quarantaine de personnes marchent sur treize trajets (sol principal, passerelles, anneau du globe, labos en blouse, data center, surveillance, centre médical, logistique), avec une taille qui suit la perspective, une démarche animée, des pauses, une ombre au sol et un liseré de lumière bleue ; elles suivent aussi l'effet de profondeur. Le globe tourne sur lui-même, les écrans scintillent, les voyants clignotent et un drone traverse le haut du hall.
