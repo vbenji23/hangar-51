@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v69', 'Méga-installations', 'Six installations hors normes : réacteur à fusion, chambre du cerveau d\'Atlas, base sous-marine, centre orbital, laboratoire cryogénique et gare souterraine avec son métro.'],
     ['v68', 'Le hall s\'anime', 'Des dizaines de personnes circulent dans le grand hall : sur le sol, les passerelles, autour du globe, dans les labos et la logistique, à la bonne taille selon la distance. Le globe tourne, les écrans scintillent, les voyants clignotent et un drone traverse le hall.'],
     ['v67', 'Encore plus réaliste', 'Le grand hall devient une photo en profondeur : la vue bouge avec la souris comme si on regardait dans le hangar, avec brume, rayons de lumière et globe vivants. Chaque aile visible dans le hall s\'ouvre sur sa vraie vue, le campus 3D gagne passages piétons, bancs et panneaux solaires, et les salles prennent un style de logiciel professionnel.'],
     ['v66', 'Le grand hall en grand', 'Le hall prend toute la largeur de l\'écran, avec un bouton plein écran. L\'image est agrandie deux fois et nettoyée (plus nette, moins de grain), et de nouveaux effets animent les écrans, les baies de serveurs et les reflets.'],

@@ -30,6 +30,7 @@
     ['futur', '🚀 Futuristes', 'Surface', '#00c2ff', ['holo', 'realite-augmentee', 'ville-numerique', 'gestion-ia', 'labo-jumeaux', 'simulation-temporelle', 'robots-autonomes', 'surveillance-orbitale', 'calcul-atlas', 'noyau-central']],
     ['aero', '✈️ Aérospatial', 'Surface', '#5b8def', ['hangar-aero', 'atelier-spatial', 'station-orbitale', 'simulateur-vol', 'tour-controle', 'meteo-aero', 'labo-propulsion', 'atelier-navigation', 'cartographie-orbitale', 'controle-missions']],
     ['strat', '🎖️ Stratégie', 'Niveau -1', '#d1495b', ['salle-strategie', 'bunker-commandement', 'renseignement-strategique', 'cartes-tactiques', 'coordination-equipes', 'pc-mobile', 'preparation-missions', 'gestion-ressources', 'debriefing', 'simulation-geopolitique']],
+    ['mega', '🌌 Méga', 'Niveau -2', '#8b5cf6', ['reacteur-fusion', 'chambre-cerveau', 'base-sous-marine', 'centre-orbital', 'labo-cryo', 'gare-souterraine']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

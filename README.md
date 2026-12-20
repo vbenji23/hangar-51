@@ -468,3 +468,7 @@ Le hall occupe toute la largeur de l'écran (hors barre de navigation) et s'ouvr
 ### Nouveautés v68 : le hall s'anime
 
 Le grand hall prend vie (`js/hall-profondeur.js`) : une quarantaine de personnes marchent sur treize trajets (sol principal, passerelles, anneau du globe, labos en blouse, data center, surveillance, centre médical, logistique), avec une taille qui suit la perspective, une démarche animée, des pauses, une ombre au sol et un liseré de lumière bleue ; elles suivent aussi l'effet de profondeur. Le globe tourne sur lui-même, les écrans scintillent, les voyants clignotent et un drone traverse le haut du hall.
+
+### Nouveautés v69 : méga-installations
+
+Une aile « 🌌 Méga-installations » (`js/qg/mega.js`), dessinée en 3D comme une centrale avec sa tour de refroidissement : réacteur à fusion (tokamak animé, chauffage contre champ magnétique, tenir la fusion 20 s, et refuser les ordres non sûrs), chambre du cerveau d'Atlas (réseau de neurones lumineux, démonstration de l'attention, étapes d'une réponse), base sous-marine (câbles Internet sous l'océan, rerouter le trafic au plus rapide après une coupure), centre orbital (planifier les téléchargements d'une constellation sur deux antennes), laboratoire cryogénique (cuves à −196 °C, repérer le capteur incohérent) et gare souterraine (métro automatique animé, trajets les plus courts).
