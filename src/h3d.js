@@ -338,6 +338,93 @@ const salle = (id, props, col) => {
 };
 const libere = scene => { scene.traverse(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); }); };
 
+
+/* ---------------------------------------------------------------- le quai de chargement en 3D */
+let quaiCourant = null;
+const quai3d = (conteneur, { attente = 0, arrivee = false, nuitForce } = {}) => {
+  if (!webgl) return false;
+  quaiCourant?.();
+  const n = nuitForce ?? nuit(), r = rnd('quai');
+  const wrap = document.createElement('div'); wrap.className = 'h3d-quai'; wrap.innerHTML = '<canvas aria-hidden="true"></canvas><div class="h3d-quai-leg"></div>'; conteneur.prepend(wrap);
+  const cv = wrap.querySelector('canvas'), leg = wrap.querySelector('.h3d-quai-leg');
+  const R = nouveauRendu(cv); R.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.5 : 2)); R.toneMappingExposure = 1;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(n ? '#0a0e16' : '#1b2129'); scene.fog = new THREE.Fog(scene.background, 40, 90);
+  scene.environment = envHDR(R, 'labo') || new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
+  hdrPret.then(() => { const e = envHDR(R, 'labo'); if (e) scene.environment = e; });
+  // sol en béton ciré avec marquages
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(70, 40), std({ map: T.sol([8, 5]), normalMap: N.beton([8, 5]), roughness: .4, metalness: 0 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
+  const jaune = mat('jauneSol', () => std({ color: '#e3b505', roughness: .6 }));
+  [-9, 9].forEach(z => scene.add(box(46, .02, .18, jaune, 0, .01, z, false)));
+  for (let i = -3; i <= 3; i++) scene.add(box(.18, .02, 6, jaune, i * 6.5, .01, -12, false));
+  // murs en bardage, portes de quai
+  const murFond = box(70, 12, .4, M.tole('#59636c'), 0, 6, -16); scene.add(murFond);
+  scene.add(box(.4, 12, 32, M.tole('#59636c'), -24, 6, 0), box(.4, 12, 32, M.tole('#59636c'), 24, 6, 0));
+  const portes = [];
+  [-13, 0, 13].forEach((x, k) => {
+    scene.add(box(6.4, .5, .6, M.metal('#3a4047', .5), x, 5.2, -15.6)); scene.add(box(.35, 5.2, .6, M.metal('#e3b505', .5), x - 3.2, 2.6, -15.6), box(.35, 5.2, .6, M.metal('#e3b505', .5), x + 3.2, 2.6, -15.6));
+    const rideau = box(6, 4.8, .12, M.tole('#7f8a93'), x, 2.6, -15.7); scene.add(rideau); portes.push(rideau);
+    scene.add(box(6, .25, 2.2, M.metal('#4a5057', .5), x, .12, -14.4));
+    [-2.6, 2.6].forEach(dx => scene.add(box(.5, .9, .4, M.noir(), x + dx, 1.1, -15.4)));
+    scene.add(box(.5, .5, .15, M.lum(k === 1 ? '#22c55e' : '#ef4444', n ? 4 : 2), x + 3.9, 4.2, -15.7, false));
+  });
+  // dehors : camion (visible quand le rideau est levé)
+  const camion = new THREE.Group(); const remorque = box(5.6, 4.4, 16, M.peint('#e8eaed', .5), 0, 2.9, 0); camion.add(remorque); camion.add(box(5.6, .3, 16, M.noir(), 0, .55, 0)); for (let i = 0; i < 3; i++) [-2.4, 2.4].forEach(dx => { const w = cyl(.6, .6, .5, M.noir(), 16, dx, .6, 5 + i * 1.5); w.rotation.z = Math.PI / 2; camion.add(w); });
+  camion.add(box(5.62, 1, 16.02, M.peint('#f2c230', .5), 0, 4.2, 0)); camion.add(box(5.4, 4.2, .1, M.peint('#9aa1a8', .6), 0, 2.9, -8.02));
+  const fondCam = box(4.8, 3.6, .05, M.lum('#ffefc8', n ? .6 : .3), 0, 2.9, -7.9, false); camion.add(fondCam);
+  camion.position.set(0, 0, -24.5); scene.add(camion);
+  // rayonnages
+  const etag = (x, z, rot) => { const g = new THREE.Group(); const bleu = M.peint('#1f4e9c', .5), orange = M.peint('#e8731c', .5); for (const dx of [0, 2.8, 5.6]) for (const dz of [0, 1.3]) g.add(box(.12, 6.2, .12, bleu, dx, 3.1, dz)); for (let j = 0; j < 4; j++) { [0, 1.3].forEach(dz => g.add(box(5.7, .14, .1, orange, 2.8, .6 + j * 1.75, dz))); for (let i = 0; i < 2; i++) { const pal = box(2.4, .15, 1.2, M.peint('#b9935e', .9), 1.4 + i * 2.8, .72 + j * 1.75, .65); g.add(pal); for (let b = 0; b < 4; b++) if (r() < .85) { const h2 = .5 + r() * .5; g.add(box(1.05, h2, .55, M.peint(['#b08a5a', '#a07a4c', '#c09a68', '#8c6c44'][b], .9), .85 + i * 2.8 + (b % 2) * 1.15, .8 + j * 1.75 + h2 / 2, .35 + Math.floor(b / 2) * .6)); } } } g.position.set(x, 0, z); g.rotation.y = rot; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(g); };
+  etag(-21, -4, Math.PI / 2); etag(-21, 4, Math.PI / 2); etag(19.7, -4, -Math.PI / 2); etag(19.7, 4, -Math.PI / 2);
+  // colis en attente sur palettes près des portes
+  const pile = new THREE.Group(); scene.add(pile);
+  for (let i = 0; i < Math.min(24, attente); i++) { const p = Math.floor(i / 8), k = i % 8, h2 = .45 + r() * .25; const c = box(.9, h2, .7, M.peint(['#b08a5a', '#a07a4c', '#c09a68'][i % 3], .9), -14 + p * 1.6 + (k % 2) * .95, .3 + Math.floor(k / 2) * .55 + h2 / 2, -10 + (k % 4 > 1 ? .75 : 0)); pile.add(c); }
+  for (let p = 0; p < 3; p++) pile.add(box(1.9, .25, 1.5, M.peint('#b9935e', .9), -13.5 + p * 1.6, .13, -9.6));
+  // chariot élévateur
+  const fen = new THREE.Group(), corps = M.peint('#e3b505', .45);
+  fen.add(box(1.4, 1, 2.2, corps, 0, .8, 0)); fen.add(box(1.4, .9, .9, M.noir(), 0, .75, -1.1)); fen.add(box(1.2, .1, 1.3, M.noir(), 0, 2.4, .1));
+  [[-.6, .7], [.6, .7], [-.6, -.7], [.6, -.7]].forEach(([dx, dz]) => fen.add(box(.06, 1.2, .06, M.noir(), dx, 1.8, dz)));
+  [[-.7, .8], [.7, .8], [-.7, -.6], [.7, -.6]].forEach(([dx, dz]) => { const w = cyl(.38, .38, .3, M.noir(), 14, dx, .38, dz); w.rotation.z = Math.PI / 2; fen.add(w); });
+  const mat2 = new THREE.Group(); mat2.add(box(.12, 2.8, .12, M.metal('#3a4047'), -.45, 1.4, 0), box(.12, 2.8, .12, M.metal('#3a4047'), .45, 1.4, 0)); const fourche = new THREE.Group(); fourche.add(box(.12, .06, 1.2, M.metal('#555'), -.3, 0, .6), box(.12, .06, 1.2, M.metal('#555'), .3, 0, .6)); const charge = new THREE.Group(); charge.add(box(1.2, .14, 1.1, M.peint('#b9935e', .9), 0, .1, .6)); for (let b = 0; b < 4; b++) charge.add(box(.55, .45, .5, M.peint(['#b08a5a', '#a07a4c'][b % 2], .9), -.28 + (b % 2) * .56, .4, .35 + Math.floor(b / 2) * .52)); fourche.add(charge); fourche.position.y = .25; mat2.add(fourche); mat2.position.z = 1.2; fen.add(mat2);
+  const gyro = box(.2, .2, .2, M.lum('#ff9f1c', 4), 0, 2.55, .1, false); fen.add(gyro);
+  fen.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(fen);
+  // ouvriers (silhouettes avec gilet)
+  const ouvrier = (x, z) => { const g = new THREE.Group(), tissu = M.peint('#2b3340', .8); g.add(box(.18, .85, .2, tissu, -.12, .45, 0), box(.18, .85, .2, tissu, .12, .45, 0)); g.add(box(.55, .7, .3, M.peint('#ff7a00', .6), 0, 1.25, 0)); g.add(box(.56, .08, .31, M.lum('#e5e7eb', 1.2), 0, 1.3, 0, false)); const tete = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), M.peint('#c9a27e', .7)); tete.position.y = 1.78; g.add(tete); const casque = new THREE.Mesh(new THREE.SphereGeometry(.19, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.peint('#f2c230', .4)); casque.position.y = 1.82; g.add(casque); g.position.set(x, 0, z); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(g); return g; };
+  const gens = [ouvrier(-6, -9), ouvrier(5, -11), ouvrier(-15, 2)];
+  // éclairage : lampes de grande hauteur
+  scene.add(new THREE.HemisphereLight('#e8eef5', '#2a2a26', n ? .5 : .8));
+  const sun = new THREE.DirectionalLight('#fff3df', n ? .6 : 1.4); sun.position.set(10, 30, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 20; sc.bottom = -20; sc.near = 5; sc.far = 80; sun.shadow.bias = -.0005; scene.add(sun);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const x = -15 + i * 10, z = -6 + j * 10; scene.add(cyl(.8, 1.1, .5, M.metal('#9aa3ab', .4), 16, x, 11.4, z)); scene.add(box(1.3, .05, 1.3, M.lum('#fff6e0', 4), x, 11.15, z, false)); const sp = new THREE.SpotLight('#fff1d6', 260, 30, .9, .5, 1.6); sp.position.set(x, 11, z); sp.target.position.set(x, 0, z); scene.add(sp, sp.target); }
+  scene.add(box(70, .4, 32, M.tole('#4a525a'), 0, 12, 0, false));
+  // caméra
+  const cam = new THREE.PerspectiveCamera(mobile() ? 58 : 42, 2, .5, 200); cam.position.set(14, 9, 20); const cible = new THREE.Vector3(-1, 2.5, -6); cam.lookAt(cible);
+  const ctl = new OrbitControls(cam, cv); ctl.target.copy(cible); ctl.enableDamping = true; ctl.minDistance = 10; ctl.maxDistance = 40; ctl.maxPolarAngle = Math.PI / 2.15; ctl.minAzimuthAngle = -1.1; ctl.maxAzimuthAngle = 1.1; ctl.enablePan = false;
+  let compo = null; const taille = () => { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 360; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); compo?.dispose?.(); compo = effets(R, scene, cam, w, h, { ao: !mobile(), bloom: n ? [.5, .8] : [.18, .95] }); };
+  const ro = new ResizeObserver(taille); ro.observe(wrap); taille();
+  let vu = true; const io = new IntersectionObserver(([e]) => { vu = e.isIntersecting; }); io.observe(wrap);
+  // trajet du chariot : de la porte centrale aux rayonnages et retour
+  const P = [[0, -11], [-6, -4], [-15, -4], [-6, 4], [8, 4], [14, -4], [6, -10]]; let seg = 0, u = 0, levee = 0;
+  let vivant = true, t0 = performance.now(), dern = t0;
+  const anim = { camion: arrivee ? 0 : 1 };
+  const boucle = now => {
+    if (!vivant) return; if (!wrap.isConnected) return fin(); requestAnimationFrame(boucle); if (!vu || document.hidden) { dern = now; return; }
+    const dt = Math.min(.05, (now - dern) / 1000), t = (now - t0) / 1000; dern = now;
+    anim.camion = Math.min(1, anim.camion + dt / 9);
+    const ac = anim.camion, ease = 1 - Math.pow(1 - ac, 3); camion.position.z = -48 + (-24.5 + 48) * ease;
+    const ouvre = Math.max(0, Math.min(1, (ac - .75) * 4)); portes[1].position.y = 2.6 + ouvre * 4.4; portes[1].scale.y = 1 - ouvre * .85;
+    leg.textContent = ac < 1 ? '🚚 Un camion se met à quai…' : `📦 ${attente} colis à traiter · chariot en service`;
+    const [ax, az] = P[seg], [bx, bz] = P[(seg + 1) % P.length], L = Math.hypot(bx - ax, bz - az); u += dt * 3.2 / L;
+    if (u >= 1) { u = 0; seg = (seg + 1) % P.length; }
+    fen.position.set(ax + (bx - ax) * u, 0, az + (bz - az) * u); const cibleRot = Math.atan2(bx - ax, bz - az); fen.rotation.y += ((cibleRot - fen.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 4);
+    levee += ((seg === 2 || seg === 5 ? 1.6 : .25) - levee) * dt * 1.5; fourche.position.y = levee; charge.visible = seg < 3 || seg > 4;
+    gyro.material.emissiveIntensity = Math.sin(t * 10) > 0 ? 5 : .5;
+    gens.forEach((g, k) => { g.position.x += Math.sin(t * .4 + k * 2) * dt * .8; g.rotation.y = Math.sin(t * .4 + k * 2) > 0 ? Math.PI / 2 : -Math.PI / 2; g.children[0].rotation.x = Math.sin(t * 6 + k) * .4; g.children[1].rotation.x = -Math.sin(t * 6 + k) * .4; });
+    ctl.update(); compo.render();
+  };
+  const fin = () => { vivant = false; ro.disconnect(); io.disconnect(); ctl.dispose(); compo?.dispose?.(); R.dispose(); if (quaiCourant === fin) quaiCourant = null; };
+  quaiCourant = fin; requestAnimationFrame(boucle);
+  return true;
+};
+
 /* ---------------------------------------------------------------- branchement */
 const peindreBannieres = racine => {
   if (!webgl) return;
@@ -354,4 +441,4 @@ if (webgl) {
   addEventListener('load', () => peindreBannieres(document));
   new MutationObserver(() => { IMG.clear(); document.querySelectorAll('.room-banner.h3d-ok').forEach(el => el.classList.remove('h3d-ok')); peindreBannieres(document); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
 }
-H.h3d = { ok: webgl, campus, facade, salle };
+H.h3d = { ok: webgl, campus, facade, salle, quai: quai3d };

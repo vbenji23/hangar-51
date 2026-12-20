@@ -23,6 +23,20 @@
     ['Colis « cadeau du directeur » avec un QR code à scanner', 'Un QR code inattendu peut mener à une page de vol d\'identifiants (quishing).'],
     ['Boîte adressée à « Service Informatique » avec un chargeur de téléphone offert', 'Un câble ou un chargeur piégé peut injecter des frappes clavier dans l\'ordinateur.'],
   ];
+  const RX_SUSPECT = ['minuterie', 'usb', 'usb', 'papier', 'papier', 'cable'];
+  const h32 = t => { let x = 2166136261; for (const ch of String(t)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0; return x; };
+  const details = c => { const h = h32(c.id), si = SUSPECTS.findIndex(x => x[0] === c.item), rx = c.suspect ? RX_SUSPECT[si] || 'usb' : /USB/i.test(c.item) ? 'usb' : /Câble|câble|Rouleau/.test(c.item) ? 'bobine' : /Disque|SSD|RAM|Switch|Sonde|Analyseur|Station|Écran|Téléphone|Tablette|Appareil/i.test(c.item) ? 'electronique' : /Manuel|Livre|Guide|Rapport|Carte|Brochure|Copies|Lettres|Schéma|Licence|enveloppes|Tirages|Grille|Carnet|Paperboard|Inventaire|Étiquettes|imprimée/i.test(c.item) ? 'papier' : 'objet';
+    const pd = .4 + (h % 60) / 10, ecart = c.suspect && ['minuterie', 'usb', 'cable'].includes(rx) ? .6 + (h % 9) / 10 : ((h >>> 3) % 7 - 3) / 100; return { pd, pr: Math.max(.1, pd + ecart), rx, suivi: 'H51-' + (h % 900000 + 100000) }; };
+  const RX = {
+    papier: '<rect x="18" y="16" width="60" height="44" rx="2" fill="#cfe8ff" opacity=".35"/><rect x="22" y="20" width="52" height="36" fill="#cfe8ff" opacity=".25"/>',
+    objet: '<rect x="28" y="22" width="40" height="30" rx="6" fill="#cfe8ff" opacity=".45"/>',
+    bobine: '<circle cx="48" cy="38" r="18" fill="none" stroke="#e6f3ff" stroke-width="6" opacity=".7"/><circle cx="48" cy="38" r="8" fill="none" stroke="#e6f3ff" stroke-width="4" opacity=".6"/>',
+    electronique: '<rect x="24" y="22" width="48" height="32" rx="3" fill="#cfe8ff" opacity=".35"/><rect x="34" y="30" width="12" height="10" fill="#fff" opacity=".8"/><rect x="52" y="30" width="10" height="8" fill="#fff" opacity=".7"/><path d="M28 48h40" stroke="#fff" stroke-width="2" opacity=".6"/>',
+    usb: '<rect x="36" y="32" width="22" height="10" rx="2" fill="#fff" opacity=".9"/><rect x="58" y="34" width="7" height="6" fill="#fff" opacity=".7"/><rect x="40" y="35" width="6" height="4" fill="#5aa0ff"/>',
+    minuterie: '<rect x="26" y="26" width="18" height="26" rx="2" fill="#fff" opacity=".85"/><rect x="48" y="30" width="22" height="14" rx="2" fill="#fff" opacity=".7"/><path d="M35 26C40 12 60 14 60 30M44 40h4M70 37c6 0 8 8 2 12" stroke="#ffd24a" stroke-width="2" fill="none"/>',
+    cable: '<path d="M18 40c10-14 20 12 30 0s20 10 26-4" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><rect x="40" y="34" width="14" height="10" rx="1" fill="#ffd24a"/><path d="M43 37h8M43 40h8" stroke="#333" stroke-width="1"/>',
+  };
+  const rayonsX = d => `<svg viewBox="0 0 96 76" class="qa-rx" aria-label="Image aux rayons X"><rect width="96" height="76" rx="6" fill="#0b2a52"/><rect x="10" y="10" width="76" height="56" rx="3" fill="none" stroke="#7fb6ff" stroke-dasharray="3 3"/>${RX[d.rx]}<text x="8" y="72" fill="#7fb6ff" font-size="6" font-family="monospace">RX · ${d.suivi}</text></svg>`;
   const SENDERS = ['Fournitures Valdorne', 'Atelier Orsalis', 'Logistique H51', 'Comptoir du réseau', 'Imprimerie du Nord', 'Matériel Pro Chatou', 'Bureau central'];
   const tip = id => { const kb = H.rooms[id]?.kb || []; if (!kb.length) return ''; const t = kb[Math.floor(Math.random() * kb.length)][1]; return t.split(/(?<=[.!?])\s/)[0]; };
 
@@ -47,9 +61,14 @@
   const left = () => { const ms = (slotNow() + 1) * SLOT - Date.now(), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60; return `${m} min ${String(sec).padStart(2, '0')} s`; };
   const waiting = () => state().colis.filter(c => c.status === 'attente' || c.status === 'ouvert').length;
 
+  const noter = (s, txt) => { (s.registre = s.registre || []).unshift([new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), txt]); s.registre = s.registre.slice(0, 30); };
   function act(c, what) {
     const s = state(), k = s.colis.find(x => x.id === c.id); if (!k) return;
     const room = H.rooms[k.room];
+    if (what === 'peser') { k.pese = 1; noter(s, `Pesée du colis pour ${room.name}`); save(s); return; }
+    if (what === 'rx') { k.rx = 1; noter(s, `Passage aux rayons X du colis pour ${room.name}`); save(s); return; }
+    if (what === 'signaler' && k.suspect && (k.rx || k.pese)) { s.stats.inspectes = (s.stats.inspectes || 0) + 1; if (s.stats.inspectes >= 5) H.journal.earn('inspecteur-colis'); }
+    noter(s, { ouvrir: `Ouverture du colis pour ${room.name}`, signaler: `Colis pour ${room.name} signalé au SOC`, livrer: `Colis livré en salle ${room.num}` }[what] || what);
     if (what === 'ouvrir') {
       if (k.suspect) { k.status = 'piege'; s.stats.erreurs++; H.toast(`💥 Colis piégé ouvert ! <br><span class="hint" style="margin:0">${H.esc(k.lesson)}</span>`); H.ambiance?.sound.alarm(); H.journal.log('quai', `Colis piégé ouvert (${k.item})`); }
       else k.status = 'ouvert';
@@ -83,15 +102,23 @@
           const statusTxt = { attente: '', ouvert: '', livre: '<span class="tag ok">livré</span>', signale: '<span class="tag ok">signalé au SOC</span>', piege: '<span class="tag bad">piège ouvert</span>' }[c.status];
           return `<div class="colis ${c.status} ${c.suspect && op ? 'is-sus' : ''}" data-id="${c.id}">${box(c, op)}
             <div class="colis-info"><div class="hint" style="margin:0">Pour la salle ${r.num}</div><b>${H.esc(r.name)}</b><div class="hint" style="margin:2px 0 0">Expéditeur : ${H.esc(c.sender)}</div>
-            ${c.status === 'attente' ? (c.suspect ? `<p class="colis-desc">${H.esc(c.item)}</p>` : '<p class="colis-desc hint">Contenu inconnu</p>') : `<p class="colis-desc"><b>${H.esc(c.item)}</b></p>${c.tip && c.status !== 'piege' ? `<p class="hint" style="margin:0">📝 Note glissée dans le colis : ${H.esc(c.tip)}</p>` : ''}${c.lesson && op ? `<p class="hint" style="margin:0">⚠ ${H.esc(c.lesson)}</p>` : ''}`}
-            <div class="row" style="margin:8px 0 0">${c.status === 'attente' ? '<button class="btn" data-a="ouvrir">Ouvrir</button><button class="btn" data-a="signaler">Signaler au SOC</button>' : c.status === 'ouvert' ? `<button class="btn primary" data-a="livrer">Livrer en salle ${r.num}</button>` : statusTxt}</div></div></div>`;
+            ${(() => { const d = details(c); return `<div class="qa-etiq"><code>${d.suivi}</code> · déclaré ${d.pd.toFixed(1).replace('.', ',')} kg${c.pese ? ` · <b class="${Math.abs(d.pr - d.pd) > .3 ? 'qa-ko' : 'qa-ok'}">pesé ${d.pr.toFixed(2).replace('.', ',')} kg</b>` : ''}</div>${c.rx && c.status === 'attente' ? rayonsX(d) : ''}`; })()}
+            ${c.status === 'attente' ? '<p class="colis-desc hint">Contenu inconnu : inspecte-le avant de l\'ouvrir.</p>' : `<p class="colis-desc"><b>${H.esc(c.item)}</b></p>${c.tip && c.status !== 'piege' ? `<p class="hint" style="margin:0">📝 Note glissée dans le colis : ${H.esc(c.tip)}</p>` : ''}${c.lesson && op ? `<p class="hint" style="margin:0">⚠ ${H.esc(c.lesson)}</p>` : ''}`}
+            <div class="row" style="margin:8px 0 0;gap:5px;flex-wrap:wrap">${c.status === 'attente' ? `${c.pese ? '' : '<button class="btn" data-a="peser">⚖️ Peser</button>'}${c.rx ? '' : '<button class="btn" data-a="rx">☢️ Rayons X</button>'}<button class="btn" data-a="ouvrir">📂 Ouvrir</button><button class="btn" data-a="signaler">🛡️ Signaler</button>` : c.status === 'ouvert' ? `<button class="btn primary" data-a="livrer">Livrer en salle ${r.num}</button>` : statusTxt}</div></div></div>`;
         }).join('') || `<p class="hint">${filt === 'attente' ? 'Tout est traité pour ce créneau. La prochaine livraison arrive dans ' + left() + '.' : 'Rien ici.'}</p>`;
         H.$$('[data-a]', v).forEach(b => b.onclick = () => { const id = b.closest('.colis').dataset.id; act({ id }, b.dataset.a); draw(); });
       };
-      v.innerHTML = `<div class="room-head"><div><div class="stencil">Quai de chargement</div><h1>Quai de chargement</h1><p>Toutes les 30 minutes, un camion dépose un colis pour chaque salle du hangar. Ouvre-les, livre-les à la bonne salle… et méfie-toi : quelques colis piégés se glissent dans chaque livraison. Ceux-là, on ne les ouvre pas, on les signale.</p></div>${H.banner('quai', '#f2c230')}</div>
+      v.innerHTML = `<div class="room-head"><div><div class="stencil">Quai de chargement</div><h1>Quai de chargement</h1><p>Toutes les 30 minutes, un camion se met à quai et dépose un colis pour chaque salle du hangar. Avant d\'ouvrir, inspecte : la pesée trahit un poids anormal, les rayons X montrent ce qu\'il y a dedans, et l\'étiquette dit d\'où il vient. Les colis piégés ne s\'ouvrent pas : on les signale au SOC.</p></div><div class="room-banner qa-vue" role="img" aria-label="La zone logistique vue depuis le grand hall"><span class="cv-vue-leg">📍 Logistique, vue du hall</span></div></div>
+        <div class="qa-scene" id="qa-3d"></div>
+        <div class="qa-camion">${(() => { const h = h32('camion' + s.slot), tr = ['Transports Valdorne', 'Fret Express Nord', 'Logistique H51', 'Rapid\'Colis'][h % 4], pl = `${'ABCDEFGHJKLMN'[h % 13]}${'PQRSTVWXYZ'[(h >>> 4) % 10]}-${String(h % 900 + 100)}-${'ABCDEFGH'[(h >>> 8) % 8]}${'KLMNPRST'[(h >>> 12) % 8]}`; return `🚚 <b>${tr}</b> · plaque <code>${pl}</code> · porte de quai n° 2 · ${s.colis.length} colis, dont quelques-uns à inspecter`; })()}</div>
         <div class="stats" id="qa-stats"></div>
         <div class="row"><div class="seg" id="qa-f"><button data-f="attente" class="on">À traiter</button><button data-f="fait">Traités</button><button data-f="tout">Tous</button></div><span class="hint" style="margin:0">Livraison n° ${s.slot % 10000} · arrivée à ${new Date(s.slot * SLOT).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span></div>
+        <div class="row" style="gap:6px;margin-top:8px"><button class="btn primary" id="qa-tout">📦 Livrer tous les colis ouverts</button><button class="btn" id="qa-reg">📒 Registre du quai</button></div><div id="qa-registre" hidden></div>
         <div class="colis-grid" id="qa-grid"></div>`;
+      H.$('#qa-tout', v).onclick = () => { const ouverts = state().colis.filter(c => c.status === 'ouvert'); if (!ouverts.length) return H.toast?.('Aucun colis ouvert à livrer.'); ouverts.forEach(c => act({ id: c.id }, 'livrer')); H.toast?.(`📦 ${ouverts.length} colis livré(s) d'un coup.`); draw(); };
+      H.$('#qa-reg', v).onclick = () => { const el = H.$('#qa-registre', v), reg = state().registre || []; el.hidden = !el.hidden; el.innerHTML = `<div class="card"><h3>📒 Registre du quai (créneau en cours)</h3>${reg.length ? `<table class="sc-tab">${reg.map(([t, x]) => `<tr><td><code>${t}</code></td><td>${H.esc(x)}</td></tr>`).join('')}</table>` : '<p class="hint">Rien d\'inscrit pour l\'instant.</p>'}</div>`; };
+      let fait3d = false; try { fait3d = H.h3d?.ok && H.h3d.quai(H.$('#qa-3d', v), { attente: waiting(), arrivee: Date.now() - slotNow() * SLOT < 180000 }); } catch (e) { console.warn('quai 3D', e); }
+      if (!fait3d) H.$('#qa-3d', v).innerHTML = H.dock?.(waiting()) || '';
       H.$('#qa-f', v).onclick = e => { const t = e.target.closest('button'); if (!t) return; v._filt = t.dataset.f; H.$$('#qa-f button', v).forEach(x => x.classList.toggle('on', x === t)); draw(); };
       draw();
       const iv = setInterval(() => { if (!v.isConnected) return clearInterval(iv); const el = H.$('#qa-left', v); if (el) el.textContent = left(); if (state().slot !== s.slot) H.rerender(); }, 1000);

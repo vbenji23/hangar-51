@@ -325,3 +325,16 @@ html.h51-urgence body::after{content:"";position:fixed;inset:0;pointer-events:no
 .ca-schema{width:100%;display:block}
 .id-jwt{word-break:break-all;white-space:pre-wrap}.j-h{color:#f87171}.j-p{color:#a78bfa}.j-s{color:#34d399}
 @media (max-width:700px){.sc-al{grid-template-columns:1fr}.mm-cl{grid-template-columns:1fr 140px 20px}}
+
+/* ===== quai de chargement (v73) ===== */
+.qa-scene{margin:0 0 12px}
+.h3d-quai{position:relative;height:min(52vh,460px);min-height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--ink);box-shadow:0 24px 50px -28px rgba(0,0,0,.85);background:#0a0e16}
+.h3d-quai canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.h3d-quai-leg{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(10,12,16,.65);color:#fff;font:600 12.5px var(--sans);backdrop-filter:blur(6px)}
+.qa-camion{padding:10px 14px;border-radius:12px;border:1px solid var(--ink);background:var(--panel2);margin-bottom:12px;font-size:14px}
+.qa-etiq{margin-top:6px;font-size:12.5px;color:var(--muted)}.qa-etiq code{font-size:11.5px}
+.qa-ko{color:var(--bad)}.qa-ok{color:var(--ok)}
+.qa-rx{display:block;width:100%;max-width:190px;margin:8px 0 2px;border-radius:8px;filter:drop-shadow(0 0 6px rgba(90,160,255,.35))}
+.colis{border-radius:14px!important}
+.qa-vue{position:relative;overflow:hidden;background:url(../img/hall-51-hd.jpg) no-repeat 100% 100%/270% auto #050913!important}
+.qa-vue .cv-vue-leg{position:absolute}
