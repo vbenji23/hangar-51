@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v74', 'Le Foyer amélioré', 'Le Foyer devient une vraie salle commune en 3D : canapés, tapis, mur en liège couvert de post-it, coin café avec une machine qui fume, télé, borne d\'arcade et baie vitrée sur la ville. Question du jour, recherche, tri et filtre par humeur sur le mur, chiffres du Foyer et fil de ce qui se passe dans le hangar.'],
     ['v73', 'Le quai de chargement amélioré', 'Le quai passe en 3D : un camion se met à quai, le rideau se lève, un chariot élévateur fait ses allers-retours entre les rayonnages. Les colis s\'inspectent avant d\'être ouverts (pesée, rayons X, étiquette), on peut tout livrer d\'un coup, et un registre garde la trace de chaque geste.'],
     ['v72', 'Nouveaux laboratoires cyber', 'Huit labos : Malware Museum, Digital Forensics Room, SOC Command Simulator en temps réel, Network Observatory, Blockchain Laboratory (minage SHA-256 en vrai), AI Security Lab, Cloud Security Arena et Digital Identity Lab.'],
     ['v71', 'Installations immersives', 'Six installations : salle holographique 360°, simulateur VR pour visiter les couloirs, planétarium (le vrai ciel de Paris), table de commandement, musée du futur et un ascenseur aux étages secrets.'],

@@ -338,3 +338,23 @@ html.h51-urgence body::after{content:"";position:fixed;inset:0;pointer-events:no
 .colis{border-radius:14px!important}
 .qa-vue{position:relative;overflow:hidden;background:url(../img/hall-51-hd.jpg) no-repeat 100% 100%/270% auto #050913!important}
 .qa-vue .cv-vue-leg{position:absolute}
+
+/* v74 Foyer */
+.h3d-foyer{background:#14110e}
+.fy-bandeau{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.fy-q{flex:1 1 380px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(242,153,74,.16),rgba(242,153,74,.04));border:1px solid rgba(242,153,74,.35)}
+.fy-q span{font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:#f2994a}
+.fy-q b{flex:1 1 200px}
+.fy-cafe{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.25))}
+.fy-cafe span{font-size:12.5px;opacity:.75}
+.fy-outils{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fy-outils input,.fy-outils select{flex:1 1 160px;min-width:0}
+.fy-outils .seg{flex-wrap:wrap}
+.mur-list{background:#a9794a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");border-radius:10px;padding:14px;box-shadow:inset 0 0 0 6px #5b3d22,inset 0 4px 14px rgba(0,0,0,.4)}
+.mur-list .hint{color:#fff8ec}
+.postit{position:relative}
+.postit::before{content:"";position:absolute;top:-5px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b7b,#b31d1d);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.fy-act{list-style:none;margin:0;padding:0}
+.fy-act li{padding:6px 0;border-bottom:1px dashed rgba(127,127,127,.25);font-size:13.5px}
+.fy-act li span{display:inline-block;min-width:44px;font:600 12px var(--mono,monospace);opacity:.6}
+@media(max-width:600px){.h3d-foyer{height:46vh;min-height:260px}}

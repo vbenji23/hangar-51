@@ -424,6 +424,7 @@
     ['auditeur-cloud', '☁️', 'Auditeur cloud', 'Auditer l’infrastructure de Nimbus Corp'],
     ['gardien-identite', '🪪', 'Gardien des identités', 'Classer les méthodes de connexion'],
     ['inspecteur-colis', '☢️', 'Inspecteur des colis', 'Démasquer 5 colis piégés après pesée ou rayons X'],
+    ['accro-cafe', '☕', 'Accro au café', 'Prendre 10 cafés au Foyer'],
     ['magasinier', '🚚', 'Magasinier', 'Commander des pièces à l\'entrepôt'],
     ['moindre-privilege', '🗝️', 'Moindre privilège', 'Corriger tous les droits excessifs du centre des accès'],
     ['accueil-visiteur', '🧑‍💼', 'Accueil', 'Créer un badge visiteur'],
