@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v70', 'Atlas, nouvelles capacités', 'Dix capacités de plus pour Atlas : Vision (caméras), Architect (plans d\'installations), Director (programme du jour), Security (accès), Historian (l\'histoire du hangar), Personality, Emergency (exercices d\'urgence), World Builder (mondes générés), Companion et Secrets (symboles cachés et une zone secrète).'],
     ['v69', 'Méga-installations', 'Six installations hors normes : réacteur à fusion, chambre du cerveau d\'Atlas, base sous-marine, centre orbital, laboratoire cryogénique et gare souterraine avec son métro.'],
     ['v68', 'Le hall s\'anime', 'Des dizaines de personnes circulent dans le grand hall : sur le sol, les passerelles, autour du globe, dans les labos et la logistique, à la bonne taille selon la distance. Le globe tourne, les écrans scintillent, les voyants clignotent et un drone traverse le hall.'],
     ['v67', 'Encore plus réaliste', 'Le grand hall devient une photo en profondeur : la vue bouge avec la souris comme si on regardait dans le hangar, avec brume, rayons de lumière et globe vivants. Chaque aile visible dans le hall s\'ouvre sur sa vraie vue, le campus 3D gagne passages piétons, bancs et panneaux solaires, et les salles prennent un style de logiciel professionnel.'],
@@ -121,7 +122,7 @@
     ['v44', 'Saisons, H51 OS et réseau', 'Le hangar suit les saisons, possède son système d\'exploitation et son propre réseau avec VLAN et pare-feu.'],
     ['v43', 'Cabinet pro', '16 outils professionnels : CV, rapport de pentest, CVE, CVSS, YARA, Sigma, MITRE, logs, PCA/PRA…'],
     ['v41', 'Infrastructure et gestion', 'Supervision, serveurs, refroidissement, énergie, entrepôt, accès, incidents, finances.'],
-  ];
+  ]; VIE.nouveautes = NOUVEAUTES;
   const KA = 'h51-annonces';
   function annonces() {
     const s = lire(KA, { lu: {}, perso: [] }), A = [];

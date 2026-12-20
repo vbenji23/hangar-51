@@ -12,7 +12,7 @@
     ['gestion', '🏗️ Infrastructure et gestion', 'Surface', '#4f7fe0', ['supervision', 'reseau-hangar', 'serveurs-gestion', 'refroidissement', 'centrale', 'entrepot', 'acces-centre', 'briefing', 'incidents', 'planification', 'personnel', 'projets', 'finances']],
     ['cabinet', '💼 Cabinet pro', 'Surface', '#2bb3a3', ['cv-cyber', 'rapport-pentest', 'cve', 'cvss', 'yara-gen', 'mitre-navigator', 'sigma-gen', 'logs', 'preuves', 'pca-pra', 'conformite', 'diagramme', 'coffre', 'comparateur', 'procedures', 'portfolio']],
     ['speciales', '🛰️ Installations spéciales', 'Surface', '#56ccf2', ['naval', 'satellite', 'coffre-fort', 'robotique', 'renseignement', 'secours']],
-    ['atlasint', '◉ Atlas Intelligence', 'Surface', '#f2c230', ['atlas-radar', 'atlas-predict', 'atlas-translator', 'atlas-voice', 'atlas-memory', 'atlas-lab', 'atlas-agents', 'atlas-autopilot']],
+    ['atlasint', '◉ Atlas Intelligence', 'Surface', '#f2c230', ['atlas-radar', 'atlas-predict', 'atlas-translator', 'atlas-voice', 'atlas-memory', 'atlas-lab', 'atlas-agents', 'atlas-autopilot', 'atlas-vision', 'atlas-architect', 'atlas-director', 'atlas-security', 'atlas-historian', 'atlas-personality', 'atlas-emergency', 'atlas-worldbuilder', 'atlas-companion', 'atlas-secrets']],
     ['vie', '🏡 Vie quotidienne', 'Surface', '#e0925a', ['agenda', 'messagerie', 'annonces', 'centre-courrier', 'journal-meteo', 'detente', 'photomaton', 'personnalisation', 'livre-or', 'chronique']],
     ['progression', '🏆 Progression', 'Surface', '#9b6bff', ['defis', 'passe-saison', 'arbre-techno', 'certifications', 'collection-logiciels', 'hall-of-fame', 'records', 'grades-secrets', 'mode-expert']],
     ['vivant', '🌐 Hangar vivant', 'Surface', '#00d4c8', ['monde-connecte', 'ecosysteme', 'multivers']],
