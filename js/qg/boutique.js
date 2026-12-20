@@ -111,6 +111,7 @@
       ['🎖️ Stratégie', H.strat?.gains() || 0],
       ['🌌 Méga-installations', H.mega?.gains() || 0],
       ['◉ Atlas, nouvelles capacités', H.atlas2?.gains() || 0],
+      ['🥽 Installations immersives', H.immersion?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

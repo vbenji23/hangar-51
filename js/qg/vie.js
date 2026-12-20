@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v71', 'Installations immersives', 'Six installations : salle holographique 360°, simulateur VR pour visiter les couloirs, planétarium (le vrai ciel de Paris), table de commandement, musée du futur et un ascenseur aux étages secrets.'],
     ['v70', 'Atlas, nouvelles capacités', 'Dix capacités de plus pour Atlas : Vision (caméras), Architect (plans d\'installations), Director (programme du jour), Security (accès), Historian (l\'histoire du hangar), Personality, Emergency (exercices d\'urgence), World Builder (mondes générés), Companion et Secrets (symboles cachés et une zone secrète).'],
     ['v69', 'Méga-installations', 'Six installations hors normes : réacteur à fusion, chambre du cerveau d\'Atlas, base sous-marine, centre orbital, laboratoire cryogénique et gare souterraine avec son métro.'],
     ['v68', 'Le hall s\'anime', 'Des dizaines de personnes circulent dans le grand hall : sur le sol, les passerelles, autour du globe, dans les labos et la logistique, à la bonne taille selon la distance. Le globe tourne, les écrans scintillent, les voyants clignotent et un drone traverse le hall.'],
