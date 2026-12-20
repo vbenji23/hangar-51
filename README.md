@@ -457,3 +457,10 @@ L'accueil s'ouvre sur une vue réaliste du grand hall (`img/hall-51.jpg`, image 
 ### Nouveautés v66 : le grand hall en grand
 
 Le hall occupe toute la largeur de l'écran (hors barre de navigation) et s'ouvre en plein écran avec le bouton ⛶. L'image est disponible en 3344 × 1882 (`img/hall-51-hd.jpg`), agrandie ×2 par super-résolution (modèle EDSR via OpenCV), puis retouchée (contraste local, netteté, couleurs, vignettage) ; le navigateur choisit la version adaptée à l'écran. Nouveaux effets : écrans et baies de serveurs qui scintillent, reflets lumineux au sol et au plafond.
+
+### Nouveautés v67 : encore plus réaliste
+
+- **Grand hall en profondeur** (`js/hall-profondeur.js`) : la photo est rejouée en WebGL avec une carte de profondeur (`img/hall-51-profondeur.png`, construite à partir de la perspective du hall puis alignée sur les contours de l'image). La vue bouge avec la souris, et dérive doucement toute seule, comme si on regardait dans un vrai hangar ; brume animée plus dense au fond, rayons de lumière, faisceau et globe vivants. Les zones cliquables suivent le décor.
+- **Ailes** : les douze ailes visibles dans le hall s'ouvrent sur leur propre vue, cadrée dans l'image HD ; les autres gardent leur façade 3D.
+- **Campus 3D** : passages piétons, bancs, panneaux solaires, halos de lampadaires plus doux, fenêtres moins saturées la nuit.
+- **Salles** : style « logiciel professionnel » (en-tête de salle en panneau, titres de cartes en bandeau, chiffres alignés, tableaux zébrés, terminaux sombres, fond quadrillé discret).

@@ -158,3 +158,48 @@ input[type=range]{accent-color:var(--hazard)}
 .hp-reflet{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 112%,rgba(56,189,248,.18),transparent 45%),radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.12),transparent 40%);mix-blend-mode:screen}
 .hp-ecran{position:absolute;border-radius:2px;background:rgba(120,200,255,.25);mix-blend-mode:screen;animation:hpEcran 4s steps(2) infinite;opacity:0}
 @keyframes hpEcran{0%,100%{opacity:0}50%{opacity:.8}}
+
+/* ===== hall en profondeur (v67) ===== */
+.hp-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hp-scene.hp-gl-on>img{visibility:hidden;animation:none}
+.hp-scene.hp-gl-on .hp-globe,.hp-scene.hp-gl-on .hp-rayon,.hp-scene.hp-gl-on .hp-balayage,.hp-scene.hp-gl-on .hp-reflet,.hp-scene.hp-gl-on .hp-ecran{display:none}
+.hp-scene.hp-gl-on .hp-fx{transform:none}
+.hp-scene.hp-gl-on .hp-zone{transition:background .2s,box-shadow .2s}
+.cv-vue{position:relative;overflow:hidden;background:#050913}
+.cv-vue>i{position:absolute;inset:0;background-image:url(../img/hall-51-hd.jpg);background-repeat:no-repeat;animation:cvVue 18s ease-in-out infinite alternate;transform-origin:50% 55%}
+@keyframes cvVue{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.2%)}}
+.cv-vue::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0) 55%,rgba(0,0,0,.45)),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.35));pointer-events:none}
+.cv-vue-leg{position:absolute;left:12px;bottom:10px;z-index:1;font:600 12px/1 var(--sans);color:#eaf6ff;background:rgba(6,14,28,.7);padding:6px 10px;border-radius:999px;border:1px solid rgba(140,200,255,.35);backdrop-filter:blur(6px)}
+
+/* ===== pages des salles : style « logiciel professionnel » (v67) ===== */
+:root{--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace}
+#view.view:not(:has(.hall-intro)){background-image:linear-gradient(color-mix(in srgb,var(--text) 3.5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 3.5%,transparent) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.room-head{position:relative;padding:18px 18px 16px;margin-bottom:16px;border:1px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 92%,#38bdf8 8%),var(--panel) 60%);box-shadow:var(--ombre);align-items:center}
+.room-head::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,#38bdf8,var(--hazard))}
+.room-head h1{font-size:28px;margin:6px 0 6px}
+.room-head p{font-size:14.5px;line-height:1.55}
+.room-head .room-banner{flex:0 1 460px;min-height:160px;margin:0}
+.card{padding:16px 18px}
+.card>h3:first-child,.card>h2:first-child{margin:-16px -18px 14px;padding:11px 18px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);background:color-mix(in srgb,var(--panel2) 70%,transparent);border-radius:var(--r) var(--r) 0 0}
+.stat b,.sc-tab td,.kv,.out,.mc-t,.st-t,.h3d-n{font-variant-numeric:tabular-nums}
+.stat{padding:12px 14px;text-align:left}
+.stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sc-tab{border-collapse:separate;border-spacing:0;overflow:hidden;width:100%}
+.sc-tab tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+.sc-tab tr:hover td{background:color-mix(in srgb,#38bdf8 8%,transparent)}
+.sc-tab td,.sc-tab th{padding:9px 12px}
+.out,pre{background:#0a0e14!important;color:#d6e2ee!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+:root[data-mode=jour] .out,:root[data-mode=jour] pre{background:#0f1720!important}
+code{font-family:var(--mono);font-size:.92em;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--text) 8%,transparent)}
+pre code{background:none;padding:0}
+.hint{color:var(--muted);font-size:13px}
+.lb-q{padding:12px 14px;background:var(--panel2)}
+.lb-q.bon{border-color:color-mix(in srgb,var(--ok) 50%,transparent)!important;background:color-mix(in srgb,var(--ok) 8%,var(--panel2))}
+.lb-q.faux{border-color:color-mix(in srgb,var(--bad) 50%,transparent)!important;background:color-mix(in srgb,var(--bad) 8%,var(--panel2))}
+.grid2{gap:14px}
+.card svg{border-radius:10px}
+.btn{min-height:34px}
+.btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px -8px rgba(226,176,18,.7)}
+::selection{background:color-mix(in srgb,#38bdf8 35%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}
+@media (max-width:700px){.room-head{padding:14px}.room-head .room-banner{flex-basis:100%}.room-head h1{font-size:23px}.card>h3:first-child,.card>h2:first-child{margin:-16px -18px 12px}}

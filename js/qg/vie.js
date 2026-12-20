@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v67', 'Encore plus réaliste', 'Le grand hall devient une photo en profondeur : la vue bouge avec la souris comme si on regardait dans le hangar, avec brume, rayons de lumière et globe vivants. Chaque aile visible dans le hall s\'ouvre sur sa vraie vue, le campus 3D gagne passages piétons, bancs et panneaux solaires, et les salles prennent un style de logiciel professionnel.'],
     ['v66', 'Le grand hall en grand', 'Le hall prend toute la largeur de l\'écran, avec un bouton plein écran. L\'image est agrandie deux fois et nettoyée (plus nette, moins de grain), et de nouveaux effets animent les écrans, les baies de serveurs et les reflets.'],
     ['v65', 'Le grand hall', 'L\'accueil s\'ouvre sur le grand hall du Hangar 51 : une vue réaliste sur tous les étages, avec des zones à toucher pour entrer dans les ailes, un globe holographique qui pulse et une caméra qui suit la souris. Le campus 3D reste à un clic, avec un rendu plus réaliste (lumière HDR, occlusion ambiante, halos).'],
     ['v64', 'Graphismes réalistes', 'Le campus devient une vraie ville en 3D à visiter (lumière du jour ou de nuit, ombres, routes, voitures), chaque aile a sa photo de façade, chaque salle son décor 3D, et tout le site passe à un style sobre et réaliste.'],
