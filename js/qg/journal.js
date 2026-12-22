@@ -470,6 +470,20 @@
     ['plan-strategique', '♟️', 'Stratège', 'Prendre une décision stratégique'],
     ['vision-2030', '🔭', 'Vision 2030', 'Terminer un plan stratégique de quatre ans'],
     ['hangar-equilibre', '⚖️', 'Hangar équilibré', 'Finir le plan avec tous les indicateurs à 55 ou plus'],
+    ['holo-admin', '💠', 'Pas dans sudoers', 'Tenter sudo dans HoloOS'],
+    ['chasseur-mineur', '⛏️', 'Chasseur de mineur', 'Arrêter le cryptomineur caché de HoloOS'],
+    ['permissions-sages', '🛡️', 'Permissions sages', 'Bien traiter toutes les demandes de permissions'],
+    ['franchir-portail', '🌀', 'Voyageur du portail', 'Franchir la Quantum Gate'],
+    ['simulateur-fou', '🧬', 'Simulateur', 'Lancer les cinq simulations du portail'],
+    ['mesure-quantique', '⚛️', 'Mesure parfaite', 'Trouver la cible de Grover après 3 itérations'],
+    ['exo-mission', '🦾', 'Exosquelette validé', 'Réussir une mission au banc d’essai'],
+    ['exo-ingenieur', '🛠️', 'Ingénieur ExoTech', 'Valider les quatre missions'],
+    ['exo-blinde', '🔐', 'Exosquelette blindé', 'Bloquer les quatre attaques du test de cybersécurité'],
+    ['ia-entraineur', '📧', 'Entraîneur d’IA', 'Ajouter un exemple au filtre anti-spam'],
+    ['ia-detection', '📈', 'Bon réglage', 'Détecter les 3 attaques avec au plus une fausse alerte'],
+    ['ia-q-learning', '🐭', 'Dresseur de souris', 'Entraîner l’agent pendant 100 épisodes'],
+    ['ia-perceptron', '🧠', 'Neurone entraîné', 'Atteindre 100 % avec le perceptron'],
+    ['ia-labo', '🧪', 'Chercheur en IA', 'Faire les quatre expériences du laboratoire'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
@@ -618,7 +632,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
