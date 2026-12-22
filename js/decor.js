@@ -320,6 +320,7 @@
     'first-contact': s('<ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M6 19l-1 3M18 19l1 3M12 17v4"/>'),
     'time-anomaly': s('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M3 12h2M7 4l1 2"/><path d="M19 5l-2 2"/>'),
     'final-protocol': s('<path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/>'),
+    'centre-evenements': s('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h6M15 9l2 2-2 2M8 21h8"/>'),
     finances: s('<circle cx="12" cy="12" r="9"/><path d="M15 8.5a3.5 3.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'),
     motdujour: s('<rect x="2.5" y="8" width="5" height="6" rx="1"/><rect x="9.5" y="8" width="5" height="6" rx="1"/><rect x="16.5" y="8" width="5" height="6" rx="1"/><path d="M4 17h2M11 17h2M18 17h2"/>'),
     recyclage: s('<path d="M7 7l3-4 3 4M10 3v7M17 11l3 4-4 1M20 15l-6-2M7 17H3l2-4M3 17l6 0"/><path d="M9 21h6"/>'),

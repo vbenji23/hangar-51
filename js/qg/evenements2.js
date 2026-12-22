@@ -10,7 +10,10 @@
   const etapes = (L, e, fini) => `<div class="sf-etapes">${L.map((x, i) => `<span class="${i < e || fini ? 'ok' : i === e ? 'on' : ''}">${i < e || fini ? '✔' : i + 1}. ${x}</span>`).join('')}</div>`;
   const choixHTML = (L, attr) => L.map(([id, t]) => `<button class="btn sf-ch" data-${attr}="${id}">${t}</button>`).join('');
   const resolus = () => lire('h51-evts2', {});
-  const resoudre = (id, nom, gain = 15) => { const s = resolus(); if (s[id]) return; s[id] = Date.now(); ecrire('h51-evts2', s); K$.gagner(id, gain); earn(id); log(`${nom} : événement résolu`); };
+  // rejouer : l'événement redevient jouable, sans effacer le fait qu'il a déjà été maîtrisé une fois
+  const rejeu = () => lire('h51-evts-rejeu', {});
+  const estFini = id => !!resolus()[id] && !rejeu()[id];
+  const resoudre = (id, nom, gain = 15) => { const r = rejeu(); if (r[id]) { delete r[id]; ecrire('h51-evts-rejeu', r); const h = lire('h51-evts-histo', {}); h[id] = (h[id] || 1) + 1; ecrire('h51-evts-histo', h); log(`${nom} : à nouveau maîtrisé`); return; } const s = resolus(); if (s[id]) return; s[id] = Date.now(); ecrire('h51-evts2', s); K$.gagner(id, gain); earn(id); log(`${nom} : événement résolu`); };
 
   /* ======================= 45. PROJECT ECLIPSE ======================= */
   const FICHIERS = [['00_LISEZMOI.txt', 'j.morel', 'C1 · Interne', false, 'Dossier de travail du projet Eclipse. Accès réservé à l\'équipe projet (5 personnes).'], ['budget-eclipse.xlsx', 'a.leroy', 'C3 · Secret', true], ['plans-aile-E.pdf', 'j.morel', 'C3 · Secret', true], ['contrats-fournisseurs.docx', 'a.leroy', 'C2 · Confidentiel', true], ['planning.png', 'j.morel', 'C2 · Confidentiel', true]];
@@ -21,7 +24,7 @@
     render(v) {
       let sel = null;
       const draw = msg => {
-        const s = lire('h51-eclipse', { etape: 0, ouverts: [] }), fini = resolus()['project-eclipse'];
+        const s = lire('h51-eclipse', { etape: 0, ouverts: [] }), fini = estFini('project-eclipse');
         const F = sel != null && FICHIERS[sel];
         let corps;
         if (fini) corps = `<div class="card ga-fin"><h3>🌘 Le projet Eclipse</h3><p>Une fois le partage corrigé, la directrice t'explique : Eclipse, c'est la future <b>aile E</b> du hangar, une extension enterrée et alimentée à l'énergie solaire, dont l'annonce était prévue en janvier. Rien de louche : juste un projet confidentiel qui a fuité à cause d'un mauvais clic.</p><p>Tu as fait exactement ce qu'il fallait : ne pas fouiller, mesurer l'exposition et alerter. ${s.ouverts.length ? `Petit bémol : tu as ouvert ${s.ouverts.length} fichier(s) classé(s) que tu n'avais pas à lire.` : 'Et tu n\'as ouvert aucun fichier classé.'}</p><p class="hint">Les leçons : étiqueter les données selon leur sensibilité, partager au plus juste, et vérifier régulièrement les partages « tout le monde ».</p></div>`;
@@ -52,7 +55,7 @@
     render(v) {
       let vus = new Set();
       const draw = msg => {
-        const s = lire('h51-lost', { etape: 0 }), fini = resolus()['lost-personnel'];
+        const s = lire('h51-lost', { etape: 0 }), fini = estFini('lost-personnel');
         let corps;
         if (fini) corps = `<div class="card ga-fin"><h3>🙌 Nora est retrouvée</h3><p>Nora Kessler faisait un test d'autonomie de 72 heures au Bunker Alpha, dont le réseau est volontairement coupé du monde. Elle allait bien… mais personne ne le savait : son agenda était en « privé » et son message avait fini dans les indésirables.</p><p>La leçon, c'est la procédure de <b>travail isolé</b> : toujours un responsable prévenu, un horaire de contact régulier, et un moyen d'alerte qui fonctionne même hors réseau.</p>${liens([['bunker-alpha', '🛡️ Bunker Alpha'], ['vie-personnel', '👥 Employés autonomes']])}</div>`;
         else if (s.etape === 0) corps = `<div class="card lp-fiche"><div class="lp-photo">👩‍🔬</div><div><small>AVIS DE RECHERCHE INTERNE</small><h3>Nora Kessler</h3><p>Ingénieure énergie · 31 ans · arrivée en 2023<br>Absente depuis le <b>20 décembre</b>. Son équipe n'a aucune nouvelle et son téléphone ne répond pas.</p></div></div>
@@ -80,7 +83,7 @@
     title: 'Sector Lockdown', icon: 'sector-lockdown', sub: 'Une zone devient inaccessible', zone: 'Événements',
     render(v) {
       const draw = msg => {
-        const l = lockdown(), fini = resolus()['sector-lockdown'];
+        const l = lockdown(), fini = estFini('sector-lockdown');
         let corps;
         if (!l.actif && !fini) corps = `<div class="card cr-accueil"><p>Toutes les ailes sont accessibles.</p><button class="btn primary" id="ld-go">🔒 Simuler le verrouillage de l'aile des labos</button><p class="hint">Pendant la simulation, les 8 laboratoires cyber deviennent vraiment inaccessibles.</p></div>`;
         else if (fini && !l.actif) corps = `<div class="card ga-fin"><h3>🔓 Secteur rouvert</h3><p>Le verrouillage avait été déclenché par un seul détecteur de fumée défectueux, bloqué à 99,9 %. Personne n'a rouvert à l'aveugle : un agent a vérifié sur place, en binôme, avant de lever le confinement, puis le capteur a été remplacé.</p><p class="hint">Une alarme se traite toujours comme vraie tant qu'on n'a pas prouvé le contraire, mais on vérifie avant d'agir, et on corrige la cause.</p><button class="btn" id="ld-go">↺ Relancer la simulation</button></div>`;
@@ -111,7 +114,7 @@
     title: 'First Contact', icon: 'first-contact', sub: 'Une intelligence inconnue communique', zone: 'Événements',
     render(v) {
       const draw = msg => {
-        const s = lire('h51-contact', { lecon: 0, dialogue: 0 }), fini = resolus()['first-contact'], L = LECONS[s.lecon];
+        const s = lire('h51-contact', { lecon: 0, dialogue: 0 }), fini = estFini('first-contact'), L = LECONS[s.lecon];
         let corps;
         if (s.lecon < LECONS.length) corps = `<div class="card fc-ecran"><div class="fc-msg">${L[0]}</div><p>${L[1]}</p><div class="row" style="gap:6px;justify-content:center"><input id="fc-n" type="number" min="0" max="30" placeholder="nombre" style="width:110px"><button class="btn primary" id="fc-ok">Émettre</button></div><p class="fc-apercu" id="fc-a"></p></div>`;
         else if (!fini) { const D = [
@@ -133,13 +136,13 @@
   /* ======================= 49. TIME ANOMALY ======================= */
   const BOUCLE = [[0, '17:00:00', 'Horloge du hangar', 'Synchronisation NTP : 17:00:00.000'], [6, '17:00:06', 'Porte quai', 'Ordre « ouvrir » reçu · jeton n° 7F3A-91C2'], [14, '17:00:14', 'Caméras', 'Rotation automatique des caméras du hall'], [22, '17:00:22', 'Porte quai', 'Ordre « ouvrir » reçu · jeton n° 7F3A-91C2'], [30, '17:00:30', 'Machine à café', 'Cycle de nettoyage lancé'], [38, '17:00:38', 'Badges', 'Badge n° 0217 accepté · horodatage 17:00:38'], [46, '17:00:46', 'Porte quai', 'Ordre « ouvrir » reçu · jeton n° 7F3A-91C2'], [55, '17:00:55', 'Horloge du hangar', 'Saut d\'horloge détecté : retour à 17:00:00']];
   const anomalie = () => lire('h51-anomalie', { actif: true, boucles: 0, vus: {} });
-  setInterval(() => { const a = anomalie(), fini = lire('h51-evts2', {})['time-anomaly']; let d = document.querySelector('.ta-badge'); if (fini || !lire('h51-anomalie', null)) { d?.remove(); return; } if (!d) { d = document.createElement('a'); d.className = 'ta-badge'; d.href = '#time-anomaly'; document.body.appendChild(d); } const t = Math.floor(Date.now() / 1000) % 60; d.textContent = `⟲ 17:00:${String(t).padStart(2, '0')}`; }, 1000);
+  setInterval(() => { const a = anomalie(), fini = estFini('time-anomaly'); let d = document.querySelector('.ta-badge'); if (fini || !lire('h51-anomalie', null)) { d?.remove(); return; } if (!d) { d = document.createElement('a'); d.className = 'ta-badge'; d.href = '#time-anomaly'; document.body.appendChild(d); } const t = Math.floor(Date.now() / 1000) % 60; d.textContent = `⟲ 17:00:${String(t).padStart(2, '0')}`; }, 1000);
   H.view('time-anomaly', {
     title: 'Time Anomaly', icon: 'time-anomaly', sub: 'Des événements semblent se répéter', zone: 'Événements',
     render(v) {
       const ok = garde(v, 'time-anomaly'); if (!lire('h51-anomalie', null)) { ecrire('h51-anomalie', anomalie()); log('Time Anomaly : le hangar semble rejouer la même minute'); }
       const draw = msg => {
-        const a = anomalie(), fini = resolus()['time-anomaly'], e = a.etape || 0;
+        const a = anomalie(), fini = estFini('time-anomaly'), e = a.etape || 0;
         let corps;
         if (fini) corps = `<div class="card ga-fin"><h3>⏱️ Le temps a repris son cours</h3><p>Pas de faille spatio-temporelle : le serveur de temps interne était bloqué et ramenait toutes les horloges à 17:00:00 à chaque minute. Profitant de ce désordre, quelqu'un rejouait en boucle un ordre d'ouverture de la porte du quai, capturé plus tôt : une <b>attaque par rejeu</b>.</p><p>La porte acceptait le même jeton encore et encore, parce qu'elle ne vérifiait ni l'heure ni l'unicité du jeton. Désormais, chaque ordre a un jeton à usage unique et horodaté, et les horloges se synchronisent sur des sources fiables.</p>${liens([['quai', '📦 Quai de chargement'], ['time-observatory', '🔭 Time Observatory']])}</div>`;
         else corps = `<div class="grid2"><div class="card"><h3>⟲ La boucle en direct <small id="ta-n"></small></h3><div class="ta-frise" id="ta-f"></div><ul class="ta-log" id="ta-l"></ul></div>
@@ -160,8 +163,8 @@
     return [
       ['🚨', 'Mener un exercice Code Red', 'code-red', (j('h51-codered').sessions || 0) > 0],
       ['🔦', 'Survivre à un blackout', 'blackout', (j('h51-blackout').fois || 0) > 0],
-      ['📡', 'Identifier la transmission inconnue', 'transmission', (j('h51-transmission').etape || 0) >= 4],
-      ['👻', 'Libérer Atlas de son fantôme', 'ghost-atlas', !!ev.ghost?.resolu],
+      ['📡', 'Identifier la transmission inconnue', 'transmission', (j('h51-transmission').etape || 0) >= 4 || !!j('h51-transmission').deja],
+      ['👻', 'Libérer Atlas de son fantôme', 'ghost-atlas', !!(ev.ghost?.resolu || ev.ghost?.deja)],
       ['🌘', 'Stopper la fuite du projet Eclipse', 'project-eclipse', !!r['project-eclipse']],
       ['🔎', 'Retrouver le personnel disparu', 'lost-personnel', !!r['lost-personnel']],
       ['🔒', 'Lever un verrouillage de secteur', 'sector-lockdown', !!r['sector-lockdown']],
@@ -200,5 +203,5 @@
     },
   });
 
-  H.evenements2 = { gains: K$.total };
+  H.evenements2 = { gains: K$.total, estFini, OBJECTIFS };
 })();
