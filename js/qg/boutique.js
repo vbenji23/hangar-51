@@ -118,6 +118,7 @@
       ['🌐 Hangar vivant', H.vivant?.gains() || 0],
       ['🌍 Territoires étendus', H.territoires?.gains() || 0],
       ['🕵️ Enquêtes et simulations', H.enquetes?.gains() || 0],
+      ['🚨 Événements spéciaux', H.evtSpeciaux?.gains() || 0],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],

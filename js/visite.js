@@ -36,6 +36,7 @@
     ['.immersif', '🥽 Les installations immersives', 'Salle holographique 360°, simulateur VR, planétarium, table de commandement, musée du futur et ascenseur mystérieux.'],
     ['.cyberlabs', '🧪 Les nouveaux laboratoires cyber', 'Malware Museum, Forensics, SOC Command, Network Observatory, Blockchain, AI Security, Cloud Arena et Digital Identity.'],
     ['.terr', '🌍 Territoires étendus', 'Cyber City, Bunker Alpha, World Control, Robot Factory, Deep Ocean Lab et Spaceport 51.'],
+    ['.evts', '🚨 Événements spéciaux', 'Code Red, Blackout Protocol, Unknown Transmission et Ghost in Atlas : des événements qui touchent tout le hangar.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
@@ -81,7 +82,7 @@
   }
 
   /* ---------- mini-carte des zones du hall ---------- */
-  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique'], ['.jeux', '🕹️', 'Jeux'], ['.explo', '🗺️', 'Exploration'], ['.comms', '📡', 'Communication'], ['.forma', '🎓', 'Formation'], ['.logi', '📦', 'Logistique'], ['.myst', '🕯️', 'Secret'], ['.confort', '🛋️', 'Confort'], ['.futur', '🚀', 'Futur'], ['.aero', '✈️', 'Aéro'], ['.strat', '🎖️', 'Stratégie'], ['.mega', '🌌', 'Méga'], ['.immersif', '🥽', 'Immersion'], ['.cyberlabs', '🧪', 'Labos cyber'], ['.terr', '🌍', 'Territoires']];
+  const ZONES = [['.facade', '🛬', 'Extérieur'], ['.wing-nord', '🧪', 'Nord'], ['.wing-ouest', '🖥️', 'Ouest'], ['.qg', '🎖️', 'QG'], ['.wing-est', '🌐', 'Est'], ['.wing-sud', '🛰️', 'Sud'], ['.wing-formation', '🎓', 'Formation'], ['.quai-zone', '📦', 'Quai'], ['.annexes', '☕', 'Annexes'], ['.soussol', '⚡', 'Sous-sol'], ['.labos', '🧬', 'Labos'], ['.restreinte', '🚧', 'Restreinte'], ['.gestion', '🏗️', 'Gestion'], ['.cabinet', '💼', 'Cabinet'], ['.speciales', '🛰️', 'Spéciales'], ['.atlasint', '◉', 'Atlas'], ['.vie', '🏡', 'Vie'], ['.progression', '🏆', 'Progrès'], ['.vivant', '🌐', 'Vivant'], ['.techniques', '🏭', 'Technique'], ['.sciences', '🔬', 'Sciences'], ['.secu', '🛡️', 'Sécurité'], ['.infoav', '🖥️', 'Informatique'], ['.jeux', '🕹️', 'Jeux'], ['.explo', '🗺️', 'Exploration'], ['.comms', '📡', 'Communication'], ['.forma', '🎓', 'Formation'], ['.logi', '📦', 'Logistique'], ['.myst', '🕯️', 'Secret'], ['.confort', '🛋️', 'Confort'], ['.futur', '🚀', 'Futur'], ['.aero', '✈️', 'Aéro'], ['.strat', '🎖️', 'Stratégie'], ['.mega', '🌌', 'Méga'], ['.immersif', '🥽', 'Immersion'], ['.cyberlabs', '🧪', 'Labos cyber'], ['.terr', '🌍', 'Territoires'], ['.evts', '🚨', 'Événements']];
   let obs = null;
   function carte(host) {
     document.querySelector('.minicarte')?.remove(); obs?.disconnect();
