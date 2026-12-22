@@ -34,7 +34,7 @@
     ['immersif', '🥽 Immersion', 'Surface', '#06b6d4', ['salle-holo-360', 'simulateur-vr', 'planetarium', 'table-commandement', 'musee-futur', 'ascenseur-mysterieux', 'detective-room', 'escape-sector', 'city-simulator', 'time-observatory']],
     ['cyberlabs', '🧪 Labos cyber', 'Niveau -1', '#10b981', ['malware-museum', 'forensics-room', 'soc-command', 'network-observatory', 'blockchain-lab', 'ai-security-lab', 'cloud-arena', 'identity-lab']],
     ['terr', '🌍 Territoires étendus', 'Surface', '#0ea5e9', ['cyber-city', 'bunker-alpha', 'world-control', 'robot-factory', 'deep-ocean', 'spaceport-51']],
-    ['evts', '🚨 Événements spéciaux', 'Surface', '#ef4444', ['code-red', 'blackout', 'transmission', 'ghost-atlas']],
+    ['evts', '🚨 Événements spéciaux', 'Surface', '#ef4444', ['code-red', 'blackout', 'transmission', 'ghost-atlas', 'project-eclipse', 'lost-personnel', 'sector-lockdown', 'first-contact', 'time-anomaly', 'final-protocol']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
