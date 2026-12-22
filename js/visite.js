@@ -38,7 +38,7 @@
     ['.terr', '🌍 Territoires étendus', 'Cyber City, Bunker Alpha, World Control, Robot Factory, Deep Ocean Lab et Spaceport 51.'],
     ['.evts', '🚨 Événements spéciaux', 'Code Red, Blackout Protocol, Unknown Transmission et Ghost in Atlas : des événements qui touchent tout le hangar.'],
     ['.ident', '🪪 Identité du hangar', 'La bourse interne, l\'annuaire du personnel, la réputation, la guerre des départements, le classement global, le musée des technologies, la chaîne HNN, ton passeport, les succès secrets et le hangar vivant.'],
-    ['.cmd51', '🎖️ Commandement des opérations', 'COMMANDER 51 supervise tout, la Briefing Room prépare les missions, la Situation Room entraîne aux crises et l\'Operations Board planifie les équipes.'],
+    ['.cmd51', '🎖️ Commandement des opérations', 'COMMANDER 51 supervise tout ; on y briefe, planifie, autorise et rejoue les opérations, on s\'entraîne aux crises, et la direction décide de l\'avenir du hangar.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;

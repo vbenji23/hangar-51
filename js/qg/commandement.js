@@ -36,7 +36,7 @@
     ['terr', '🌍 Territoires étendus', 'Surface', '#0ea5e9', ['cyber-city', 'bunker-alpha', 'world-control', 'robot-factory', 'deep-ocean', 'spaceport-51']],
     ['evts', '🚨 Événements spéciaux', 'Surface', '#ef4444', ['centre-evenements', 'code-red', 'blackout', 'transmission', 'ghost-atlas', 'project-eclipse', 'lost-personnel', 'sector-lockdown', 'first-contact', 'time-anomaly', 'final-protocol']],
     ['ident', '🪪 Identité du hangar', 'Surface', '#eab308', ['bourse', 'annuaire', 'reputation', 'guerre-departements', 'classement-global', 'musee-technologies', 'hnn', 'passeport', 'succes-secrets', 'living-hangar']],
-    ['cmd51', '🎖️ Commandement des opérations', 'Surface', '#dc2626', ['commander-51', 'briefing-room', 'situation-room', 'operations-board']],
+    ['cmd51', '🎖️ Commandement des opérations', 'Surface', '#dc2626', ['commander-51', 'briefing-room', 'situation-room', 'operations-board', 'command-chain', 'mission-authorization', 'executive-dashboard', 'global-status-wall', 'operations-replay', 'strategic-decisions']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

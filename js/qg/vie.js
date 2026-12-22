@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v85', 'Commandement des opérations, suite', 'Command Chain (organigramme et exercice d’escalade), Mission Authorization (signatures et demandes à valider), Executive Dashboard (réservé à la direction, accès temporaire tracé), Global Status Wall (toutes les installations), Operations Replay et Strategic Decisions (plan sur quatre ans). Les opérations doivent maintenant être autorisées avant le lancement.'],
     ['v84', 'Commandement des opérations', 'COMMANDER 51 (supervision et lancement), Briefing Room (réunions interactives avant chaque mission), Situation Room (exercices de crise sur carte) et Operations Board (planification multi-équipes). Cinq opérations les traversent toutes.'],
     ['v83', 'Identité du hangar', 'Dix fonctionnalités : bourse interne, annuaire du personnel, réputation auprès des organisations, guerre des départements, classement global, musée des technologies, chaîne HNN avec présentateurs, passeport du visiteur, succès secrets et hangar vivant qui change avec tes décisions.'],
     ['v82', '3D plus réaliste', 'Les images en haut des salles sont devenues de vraies pièces en perspective, avec murs, plafond, fenêtres, porte et équipements, dans cinq ambiances : datacenter, salle de contrôle, laboratoire, atelier et bureau. Le campus 3D a des façades en haute définition (stores, bandeaux d\'étage), des ombres douces, une forêt tout autour et des collines à l\'horizon.'],

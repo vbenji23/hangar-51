@@ -485,6 +485,15 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v85 : commandement des opérations, suite
+
+- **Command Chain** (`#command-chain`) : organigramme interactif, ligne hiérarchique de chaque personne, exercice d'escalade en six situations.
+- **Mission Authorization** (`#mission-authorization`) : ordres de mission signés dans l'ordre de la chaîne selon le risque (une nouvelle étape avant le lancement), et six demandes à autoriser ou refuser.
+- **Executive Dashboard** (`#executive-dashboard`) : réservé à l'habilitation N4 (deux opérations terminées) ou en accès temporaire tracé ; KPI, matrice des risques, trajectoire stratégique, décisions en attente.
+- **Global Status Wall** (`#global-status-wall`) : toutes les installations aile par aile, état en direct, filtres.
+- **Operations Replay** (`#operations-replay`) : replay étape par étape des opérations et des exercices de crise.
+- **Strategic Decisions** (`#strategic-decisions`) : plan sur quatre ans, deux projets par an, un coup dur par an, effets sur la réputation et les risques.
+
 ### Nouveautés v84 : commandement des opérations
 
 Nouvelle aile « 🎖️ Commandement des opérations », avec cinq opérations (Verrou, Antidote, Onde, Héron, Miroir) qui passent par les quatre salles :

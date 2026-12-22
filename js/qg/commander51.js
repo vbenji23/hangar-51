@@ -6,13 +6,13 @@
   const log = t => H.journal?.log('operation', t), earn = b => H.journal?.earn(b);
   const go = v => H.$$('[data-go]', v).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
   const garde = (v, id) => { const j = {}; v._jeton = j; return () => v._jeton === j && H.current === id; };
-  const DOPS = () => ({ briefes: {}, plans: {}, crises: {}, lances: {}, ordres: [], posture: 'normal' });
+  const DOPS = () => ({ briefes: {}, plans: {}, crises: {}, lances: {}, autor: {}, ordres: [], crisesHisto: [], posture: 'normal' });
   const ops = () => Object.assign(DOPS(), lire('h51-ops', DOPS()));
   const sauver = s => { s.ordres = (s.ordres || []).slice(0, 40); ecrire('h51-ops', s); };
   const ordre = (s, txt) => { s.ordres.unshift([Date.now(), txt]); };
   const melange = (n, cle) => { const r = H.kit.rng(cle), a = [...Array(n).keys()]; for (let k = n - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const hhmm = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  const DUREE = 60000; // une opération lancée dure une minute
+  const DUREE = 60000, PIPE = ['brief', 'plan', 'autor', 'pret', 'cours', 'fini']; // une opération lancée dure une minute
 
   /* ---------------- les cinq opérations, communes aux quatre salles ---------------- */
   const EQUIPES = { red: ['⚔️', 'Équipe rouge', '#ef4444'], blue: ['🛡️', 'Équipe bleue', '#3b82f6'], infra: ['🏗️', 'Infrastructure', '#f59e0b'], comms: ['📣', 'Communication', '#a855f7'], jur: ['⚖️', 'Juridique', '#64748b'] };
@@ -68,15 +68,16 @@
     if (l) return Date.now() - l.t >= DUREE ? ['fini', '✅ Terminée'] : ['cours', '🟠 En cours'];
     if (!s.briefes[o.id]?.ok) return ['brief', '📋 À briefer'];
     if (!s.plans[o.id]?.ok) return ['plan', '🗓️ À planifier'];
+    if (!s.autor?.[o.id]?.ok) return ['autor', '✍️ À autoriser'];
     return ['pret', '🟢 Prête'];
   }
   function cloturer(s) {
     let chg = false;
-    OPS.forEach(o => { const l = s.lances[o.id]; if (l && !l.fin && Date.now() - l.t >= DUREE) { const b = s.briefes[o.id], note = Math.round((b.score / b.n) * 60 + (s.plans[o.id].marge >= 1 ? 40 : 25)); l.fin = Date.now(); l.note = note; ordre(s, `${o.e} ${o.nom} terminée : réussite à ${note} %`); log(`${o.nom} terminée (${note} %)`); earn('operation-reussie'); K$.gagner('fin-' + o.id, 6); chg = true; } });
+    OPS.forEach(o => { const l = s.lances[o.id]; if (l && !l.fin && Date.now() - l.t >= DUREE) { const b = s.briefes[o.id], note = Math.round((b.score / b.n) * 60 + (s.plans[o.id].marge >= 1 ? 40 : 25)); l.fin = Date.now(); l.note = note; l.etapes = 5; ordre(s, `${o.e} ${o.nom} terminée : réussite à ${note} %`); log(`${o.nom} terminée (${note} %)`); earn('operation-reussie'); K$.gagner('fin-' + o.id, 6); chg = true; } });
     if (OPS.every(o => s.lances[o.id]?.fin)) earn('toutes-operations');
     if (chg) sauver(s); return s;
   }
-  H.ops = { etat: () => cloturer(ops()), OPS, etatOp };
+  H.ops = { etat: () => cloturer(ops()), lire: ops, sauver, ordre, OPS, OP, etatOp, EQUIPES, av, nomDe, DUREE };
 
   /* ======================= 1. COMMANDER 51 ======================= */
   const POSTURES = { normal: ['🟢', 'Normale', '#16a34a'], vigilance: ['🟡', 'Vigilance', '#ca8a04'], alerte: ['🔴', 'Alerte', '#dc2626'] };
@@ -102,7 +103,7 @@
             ${tuile('🛂', 'Salles explorées', f.visites || 0, (f.badges || 0) + ' succès', 'passeport')}
             ${tuile('🚀', 'Spaceport', f.lance ? 'Lancé' : 'Au sol', 'Spaceport 51', 'spaceport-51')}
           </div>
-          <div class="card"><h3>🎯 Opérations</h3><div class="c5-ops">${OPS.map(o => { const [k, lib] = etatOp(s, o), l = s.lances[o.id], pc = l ? Math.min(100, (Date.now() - l.t) / DUREE * 100) : 0; return `<div class="c5-op ${k}"><span class="c5-e">${o.e}</span><div class="c5-i"><b>${o.nom}</b><small>${o.but}</small><div class="c5-pipe">${['brief', 'plan', 'pret', 'cours', 'fini'].map((x, i) => `<i class="${['brief', 'plan', 'pret', 'cours', 'fini'].indexOf(k) >= i ? 'on' : ''}">${['Briefing', 'Plan', 'Prête', 'En cours', 'Terminée'][i]}</i>`).join('')}</div>${k === 'cours' ? `<div class="meter"><i style="width:${pc}%;background:#f59e0b"></i></div>` : ''}${l?.note ? `<small>Réussite : <b>${l.note} %</b></small>` : ''}</div><div class="c5-act">${k === 'brief' ? `<button class="btn" data-go="briefing-room">📋 Briefer</button>` : k === 'plan' ? `<button class="btn" data-go="operations-board">🗓️ Planifier</button>` : k === 'pret' ? `<button class="btn primary" data-lance="${o.id}">▶ Lancer</button>` : `<span>${lib}</span>`}</div></div>`; }).join('')}</div></div>
+          <div class="card"><h3>🎯 Opérations</h3><div class="c5-ops">${OPS.map(o => { const [k, lib] = etatOp(s, o), l = s.lances[o.id], pc = l ? Math.min(100, (Date.now() - l.t) / DUREE * 100) : 0; return `<div class="c5-op ${k}"><span class="c5-e">${o.e}</span><div class="c5-i"><b>${o.nom}</b><small>${o.but}</small><div class="c5-pipe">${PIPE.map((x, i) => `<i class="${PIPE.indexOf(k) >= i ? 'on' : ''}">${['Briefing', 'Plan', 'Autorisation', 'Prête', 'En cours', 'Terminée'][i]}</i>`).join('')}</div>${k === 'cours' ? `<div class="meter"><i style="width:${pc}%;background:#f59e0b"></i></div>` : ''}${l?.note ? `<small>Réussite : <b>${l.note} %</b></small>` : ''}</div><div class="c5-act">${k === 'brief' ? `<button class="btn" data-go="briefing-room">📋 Briefer</button>` : k === 'plan' ? `<button class="btn" data-go="operations-board">🗓️ Planifier</button>` : k === 'autor' ? `<button class="btn" data-go="mission-authorization">✍️ Faire autoriser</button>` : k === 'pret' ? `<button class="btn primary" data-lance="${o.id}">▶ Lancer</button>` : `<span>${lib}</span>`}</div></div>`; }).join('')}</div></div>
           <div class="grid2"><div class="card"><h3>👥 Charge des équipes</h3>${charge.map(([k, n]) => `<div class="dw-l" style="grid-template-columns:30px 140px 1fr 40px"><span>${EQUIPES[k][0]}</span><span>${EQUIPES[k][1]}</span><div class="dw-b"><i style="width:${Math.min(100, n * 25)}%;background:${EQUIPES[k][2]}"></i></div><b>${n}</b></div>`).join('')}<p class="hint">Nombre de tâches des opérations en cours.</p><h3 style="margin-top:12px">📡 Posture du hangar</h3><div class="seg">${Object.entries(POSTURES).map(([k, [e, n]]) => `<button data-po="${k}" class="${s.posture === k ? 'on' : ''}">${e} ${n}</button>`).join('')}</div></div>
             <div class="card"><h3>📜 Journal de commandement</h3><ul class="cm-fil">${s.ordres.slice(0, 12).map(([t, x]) => `<li><small>${hhmm(t)}</small> ${H.esc(x)}</li>`).join('') || '<li class="hint">Aucun ordre donné pour l\'instant.</li>'}</ul></div></div>
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-go="commandement">🗺️ Carte de toutes les installations</button><button class="btn" data-go="table-commandement">🎛️ Table de commandement</button><button class="btn" data-go="bunker-commandement">🛡️ Bunker de commandement</button></div>`;
@@ -119,13 +120,13 @@
   H.view('briefing-room', {
     title: 'Briefing Room', icon: 'briefing-room', sub: 'La réunion avant chaque mission', zone: 'Commandement des opérations',
     render(v) {
-      let m = null, i = 0, score = 0, rep = null;
+      let m = null, i = 0, score = 0, rep = null, reps = [];
       const draw = msg => {
         const s = ops();
         if (!m) {
           v.innerHTML = tete('briefing-room', '📋 Briefing Room', 'Avant chaque mission, l\'équipe se réunit autour de la table. Chacun présente sa partie, et on te pose les questions qui comptent : a-t-on le droit, quel est le périmètre, que fait-on si ça tourne mal. Un briefing réussi (au moins 2 bonnes réponses sur 3) rend l\'opération prête à être planifiée.') + bulle(msg) +
             `<div class="br-liste">${OPS.map(o => { const b = s.briefes[o.id]; return `<button class="card br-m ${b?.ok ? 'ok' : ''}" data-m="${o.id}"><span>${o.e}</span><div><b>${o.nom}</b><small>${o.but}</small><div class="br-pers">${o.equipe.map(p => av(p, 26)).join('')}</div></div><i>${b ? (b.ok ? `✔ ${b.score} / ${b.n}` : `✖ ${b.score} / ${b.n}`) : 'Non briefée'}</i></button>`; }).join('')}</div><p class="hint">Le bulletin quotidien est toujours dans la <a href="#briefing">salle de briefing du QG</a>, et le retour d'expérience dans la <a href="#debriefing">salle de débriefing</a>.</p>`;
-          go(v); H.$$('[data-m]', v).forEach(b => b.onclick = () => { m = OP(b.dataset.m); i = 0; score = 0; rep = null; draw(); }); return;
+          go(v); H.$$('[data-m]', v).forEach(b => b.onclick = () => { m = OP(b.dataset.m); i = 0; score = 0; rep = null; reps = []; draw(); }); return;
         }
         const L = m.brief, cur = L[i], fin = i >= L.length, nq = L.filter(x => x[0] === '?').length, parle = fin ? null : cur[0] === '?' ? cur[1] : cur[0];
         const places = m.equipe.map((p, k) => { const a = Math.PI / 2 + (k + 1) * Math.PI * 2 / (m.equipe.length + 1); return [p, 50 + Math.cos(a) * 40, 50 + Math.sin(a) * 34]; });
@@ -135,9 +136,9 @@
             : cur[0] === '?' ? `<div class="card br-q"><div class="br-qui">${av(cur[1], 36)}<b>${nomDe(cur[1])}</b></div><p class="br-txt">${cur[2]}</p>${rep === null ? melange(cur[3].length, cur[2]).map(k => `<button class="btn sf-ch" data-r="${k}">${cur[3][k]}</button>`).join('') : `<p class="rp-bulle ${rep === cur[4] ? 'rpb-ok' : 'rpb-faute'}">${rep === cur[4] ? '✔ Exact.' : `✖ La bonne réponse : « ${cur[3][cur[4]]} ».`} ${cur[5]}</p><button class="btn primary" id="br-s">Suite →</button>`}</div>`
             : `<div class="card br-q"><div class="br-qui">${av(cur[0], 36)}<b>${nomDe(cur[0])}</b></div><p class="br-txt">« ${cur[1]} »</p><button class="btn primary" id="br-s">Suite →</button></div>`) + `<button class="btn" id="br-ret2" style="margin-top:8px">← Quitter le briefing</button>`;
         go(v);
-        const S = H.$('#br-s', v); if (S) S.onclick = () => { i++; rep = null; if (i >= L.length) { const s2 = ops(), ok2 = score >= 2; s2.briefes[m.id] = { score, n: nq, ok: ok2 || !!s2.briefes[m.id]?.ok, t: Date.now() }; ordre(s2, `${m.e} Briefing ${m.nom} : ${score} / ${nq}`); sauver(s2); log(`Briefing ${m.nom} : ${score} / ${nq}`); if (score === nq) earn('briefing-parfait'); if (OPS.every(o => s2.briefes[o.id]?.ok)) earn('briefings-complets'); if (ok2) K$.gagner('br-' + m.id, 4); } draw(); };
-        H.$$('[data-r]', v).forEach(b => b.onclick = () => { rep = +b.dataset.r; if (rep === cur[4]) score++; draw(); });
-        const R = H.$('#br-re', v); if (R) R.onclick = () => { i = 0; score = 0; rep = null; draw(); };
+        const S = H.$('#br-s', v); if (S) S.onclick = () => { i++; rep = null; if (i >= L.length) { const s2 = ops(), ok2 = score >= 2; s2.briefes[m.id] = { score, n: nq, ok: ok2 || !!s2.briefes[m.id]?.ok, t: Date.now(), reps: reps.slice() }; ordre(s2, `${m.e} Briefing ${m.nom} : ${score} / ${nq}`); sauver(s2); log(`Briefing ${m.nom} : ${score} / ${nq}`); if (score === nq) earn('briefing-parfait'); if (OPS.every(o => s2.briefes[o.id]?.ok)) earn('briefings-complets'); if (ok2) K$.gagner('br-' + m.id, 4); } draw(); };
+        H.$$('[data-r]', v).forEach(b => b.onclick = () => { rep = +b.dataset.r; if (rep === cur[4]) score++; reps.push([cur[2], cur[3][rep], rep === cur[4]]); draw(); });
+        const R = H.$('#br-re', v); if (R) R.onclick = () => { i = 0; score = 0; rep = null; reps = []; draw(); };
         ['#br-ret', '#br-ret2'].forEach(q => { const b = H.$(q, v); if (b) b.onclick = () => { m = null; draw(); }; });
       };
       draw();
@@ -168,7 +169,7 @@
     title: 'Situation Room', icon: 'situation-room', sub: 'Visualiser les crises et décider', zone: 'Commandement des opérations',
     render(v) {
       let c = null, t = 0, st = null, choix = null;
-      const neuf = () => ({ impact: 20, confiance: 70, ressources: 100, sites: {}, notes: [] });
+      const neuf = () => ({ impact: 20, confiance: 70, ressources: 100, sites: {}, notes: [], choix: [] });
       const draw = msg => {
         const s = ops(), evs = H.centreEvenements?.EVS?.filter(e => H.centreEvenements.etat(e) === 'actif') || [];
         const carte = (sites = {}, actifs = []) => `<svg viewBox="0 0 100 100" class="sr-carte" preserveAspectRatio="none"><defs><pattern id="srg" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#1e3a5f" stroke-width=".25"/></pattern></defs><rect width="100" height="100" fill="#06121f"/><rect width="100" height="100" fill="url(#srg)"/><path d="M0 85 Q30 80 50 88 T100 82 V100 H0z" fill="#0b2740"/>${Object.entries(SITES).filter(([k]) => k !== 'hangar').map(([, [, , x, y]]) => `<line x1="48" y1="52" x2="${x}" y2="${y}" stroke="#1f4b74" stroke-width=".5" stroke-dasharray="1.5 1"/>`).join('')}</svg>${Object.entries(SITES).map(([k, [e, n, x, y]]) => { const etat = sites[k] || (actifs.includes(k) ? 'menace' : 'ok'); return `<div class="sr-site ${etat}" style="left:${x}%;top:${y}%"><span>${e}</span><small>${n}</small></div>`; }).join('')}`;
@@ -186,8 +187,8 @@
           (fin ? `<div class="card"><h3>Bilan : note ${note}</h3><p>${note === 'A' ? 'Crise maîtrisée de bout en bout : isoler, protéger, dire la vérité, corriger.' : note === 'B' ? 'Bonne gestion, avec quelques décisions coûteuses.' : 'La crise a coûté cher. Rejoue pour trouver de meilleures décisions.'}</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" id="sr-re">↻ Rejouer</button><button class="btn" id="sr-ret">← Autres crises</button><button class="btn" data-go="commander-51">🎖️ COMMANDER 51</button></div></div>`
             : `<div class="card"><p class="sr-t">${T[0].split(' · ')[1] || T[0]}</p>${choix === null ? melange(T[2].length, T[0]).map(k => `<button class="btn sf-ch" data-k="${k}">${T[2][k][0]}</button>`).join('') : `<p class="rp-bulle ${T[2][choix][1] === 2 ? 'rpb-ok' : 'rpb-faute'}">${T[2][choix][1] === 2 ? '✔' : T[2][choix][1] === 1 ? '◐' : '✖'} ${T[2][choix][2]}</p><button class="btn primary" id="sr-s">Suite →</button>`}</div>`) + `<button class="btn" id="sr-q" style="margin-top:8px">← Quitter</button>`;
         go(v);
-        H.$$('[data-k]', v).forEach(b => b.onclick = () => { choix = +b.dataset.k; const q = T[2][choix][1]; st.notes.push(q); st.impact += [22, 8, -6][q]; st.confiance += [-15, -4, 8][q]; st.ressources -= [20, 12, 8][q]; T[1].forEach(k => { st.sites[k] = q === 2 ? 'contenu' : 'touche'; }); draw(); });
-        const S = H.$('#sr-s', v); if (S) S.onclick = () => { t++; choix = null; if (t >= c.tours.length) { const s2 = ops(), pts2 = st.notes.reduce((a, b) => a + b, 0), n2 = pts2 >= 7 ? 'A' : pts2 >= 5 ? 'B' : pts2 >= 3 ? 'C' : 'D'; if (!s2.crises[c.id] || s2.crises[c.id].note > n2) s2.crises[c.id] = { note: n2, t: Date.now() }; ordre(s2, `${c.e} Exercice « ${c.nom} » : note ${n2}`); sauver(s2); log(`Situation Room : ${c.nom}, note ${n2}`); if (n2 === 'A') { earn('gestion-de-crise-a'); K$.gagner('cr-' + c.id, 5); } if (CRISES.every(k => s2.crises[k.id])) earn('toutes-les-crises'); } draw(); };
+        H.$$('[data-k]', v).forEach(b => b.onclick = () => { choix = +b.dataset.k; const q = T[2][choix][1]; st.notes.push(q); st.choix.push(choix); st.impact += [22, 8, -6][q]; st.confiance += [-15, -4, 8][q]; st.ressources -= [20, 12, 8][q]; T[1].forEach(k => { st.sites[k] = q === 2 ? 'contenu' : 'touche'; }); draw(); });
+        const S = H.$('#sr-s', v); if (S) S.onclick = () => { t++; choix = null; if (t >= c.tours.length) { const s2 = ops(), pts2 = st.notes.reduce((a, b) => a + b, 0), n2 = pts2 >= 7 ? 'A' : pts2 >= 5 ? 'B' : pts2 >= 3 ? 'C' : 'D'; if (!s2.crises[c.id] || s2.crises[c.id].note > n2) s2.crises[c.id] = { note: n2, t: Date.now() }; s2.crisesHisto = [{ id: c.id, t: Date.now(), choix: st.choix.slice(), note: n2, impact: st.impact, confiance: st.confiance, ressources: st.ressources }, ...(s2.crisesHisto || [])].slice(0, 12); ordre(s2, `${c.e} Exercice « ${c.nom} » : note ${n2}`); sauver(s2); log(`Situation Room : ${c.nom}, note ${n2}`); if (n2 === 'A') { earn('gestion-de-crise-a'); K$.gagner('cr-' + c.id, 5); } if (CRISES.every(k => s2.crises[k.id])) earn('toutes-les-crises'); } draw(); };
         const R = H.$('#sr-re', v); if (R) R.onclick = () => { t = 0; st = neuf(); choix = null; draw(); };
         ['#sr-ret', '#sr-q'].forEach(q => { const b = H.$(q, v); if (b) b.onclick = () => { c = null; draw(); }; });
       };
@@ -236,5 +237,6 @@
     },
   });
 
+  Object.assign(H.ops, { CRISES, SITES, CRENEAUX, verifier, melange });
   H.commander51 = { gains: K$.total };
 })();
