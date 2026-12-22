@@ -485,6 +485,20 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v83 : identité du hangar
+
+Nouvelle aile « 🪪 Identité du hangar » :
+- **51. Hangar Stock Exchange** (`#bourse`) : six ressources cotées (énergie, données, calcul, pièces, café, parts d'Atlas Corp) qui réagissent aux événements, achat et vente avec les crédits de l'économie interne, et une leçon sur le « pump and dump ».
+- **52. Personnel Directory** (`#annuaire`) : organigramme par département, fiches détaillées (matricule, responsable, habilitation, localisation en direct) et vue publique façon OSINT.
+- **53. Hangar Reputation** (`#reputation`) : sept organisations fictives, six niveaux d'Inconnu à Légendaire, avantages débloqués.
+- **54. Department Wars** (`#guerre-departements`) : saison hebdomadaire entre cinq départements, défis du jour, palmarès.
+- **55. Global Ranking** (`#classement-global`) : classements par spécialité, relié au classement partagé.
+- **56. Technology Museum** (`#musee-technologies`) : douze vitrines qui se remplissent avec ta progression.
+- **57. Hangar News Network** (`#hnn`) : journal télévisé construit avec l'actualité réelle du hangar, deux présentateurs animés avec voix.
+- **58. Visitor Passport** (`#passeport`) : identité, tampons par aile, visas spéciaux, carnet de route, impression.
+- **59. Secret Achievement System** (`#succes-secrets`) : douze succès cachés déclenchés partout dans le site.
+- **60. Living Hangar** (`#living-hangar`) : conseil du hangar, décisions qui changent les salles (bandeaux, guirlandes, plantes), la réputation et la bourse.
+
 ### Nouveautés v82 : 3D plus réaliste
 
 Dans `src/h3d.js` : les bannières des salles sont maintenant des pièces complètes vues à hauteur d'œil (murs, plafond, fenêtres, porte à hublot, extincteur, sortie de secours, plaque au nom de la salle), avec cinq ambiances selon les équipements : datacenter (faux plancher, chemins de câbles), salle de contrôle (moquette, panneaux acoustiques, éclairage bleu), laboratoire (sol en résine, carrelage), atelier (béton, briques, poutres, suspensions industrielles) et bureau (parquet, dalles de plafond). Sur le campus : façades en haute définition avec stores, rideaux, reflets et bandeaux d'étage ; ombres adoucies ; ceinture de plus de 500 arbres et deux rangées de collines à l'horizon ; ciel plus naturel et caméra plus basse. Les bannières des salles animées (comme le Foyer) sont désormais bien rendues.

@@ -120,6 +120,7 @@
       ['🕵️ Enquêtes et simulations', H.enquetes?.gains() || 0],
       ['🚨 Événements spéciaux', H.evtSpeciaux?.gains() || 0],
       ['⭐ Événements 45 à 50', H.evenements2?.gains() || 0],
+      ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
       ['🎁 Prime de bienvenue', 50],
