@@ -424,6 +424,16 @@
     ['auditeur-cloud', '☁️', 'Auditeur cloud', 'Auditer l’infrastructure de Nimbus Corp'],
     ['gardien-identite', '🪪', 'Gardien des identités', 'Classer les méthodes de connexion'],
     ['inspecteur-colis', '☢️', 'Inspecteur des colis', 'Démasquer 5 colis piégés après pesée ou rayons X'],
+    ['maire-cyber-city', '🌆', 'Maire de Cyber City', 'Faire vivre 200 habitants à Cyber City'],
+    ['ville-resiliente', '🛡️', 'Ville résiliente', 'Protéger au maximum toutes les infrastructures critiques'],
+    ['bunker-alpha', '🛡️', 'Chef du Bunker Alpha', 'Entrer dans le bunker et le rendre autonome'],
+    ['world-control', '🌍', 'Contrôleur planétaire', 'Traiter 5 alertes depuis World Control'],
+    ['constructeur-robots', '🤖', 'Constructeur de robots', 'Assembler un robot'],
+    ['flotte-robots', '🦾', 'Flotte de robots', 'Remplir le garage de 6 robots'],
+    ['missions-robots', '🏅', 'Robots polyvalents', 'Réussir les 5 missions de robots'],
+    ['oceanographe', '🐙', 'Océanographe', 'Faire 8 observations au fond de l\'océan'],
+    ['abysses', '🕳️', 'Abysses', 'Descendre sous les 5 800 m'],
+    ['directeur-spaceport', '🚀', 'Directeur de vol du Spaceport', 'Diriger un lancement depuis Spaceport 51'],
     ['journal-fondateur', '📔', 'Lecteur du fondateur', 'Lire les douze pages du journal d\'Aurèle'],
     ['serveur-fantome', '👻', 'Chasseur de fantôme', 'Isoler le serveur inconnu qui parle à Atlas'],
     ['premiere-rencontre', '🕴️', 'Première rencontre', 'Croiser le visiteur zéro'],
@@ -557,7 +567,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

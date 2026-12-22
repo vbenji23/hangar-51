@@ -33,6 +33,7 @@
     ['mega', '🌌 Méga', 'Niveau -2', '#8b5cf6', ['reacteur-fusion', 'chambre-cerveau', 'base-sous-marine', 'centre-orbital', 'labo-cryo', 'gare-souterraine']],
     ['immersif', '🥽 Immersion', 'Surface', '#06b6d4', ['salle-holo-360', 'simulateur-vr', 'planetarium', 'table-commandement', 'musee-futur', 'ascenseur-mysterieux']],
     ['cyberlabs', '🧪 Labos cyber', 'Niveau -1', '#10b981', ['malware-museum', 'forensics-room', 'soc-command', 'network-observatory', 'blockchain-lab', 'ai-security-lab', 'cloud-arena', 'identity-lab']],
+    ['terr', '🌍 Territoires étendus', 'Surface', '#0ea5e9', ['cyber-city', 'bunker-alpha', 'world-control', 'robot-factory', 'deep-ocean', 'spaceport-51']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
