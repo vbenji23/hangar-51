@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v84 : commandement des opérations
+
+Nouvelle aile « 🎖️ Commandement des opérations », avec cinq opérations (Verrou, Antidote, Onde, Héron, Miroir) qui passent par les quatre salles :
+- **COMMANDER 51** (`#commander-51`) : niveau d'alerte, posture du hangar, tuiles de supervision, pipeline des opérations, lancement, charge des équipes, journal de commandement.
+- **Briefing Room** (`#briefing-room`) : réunion autour de la table avec l'équipe ; questions sur l'autorisation, le périmètre, les règles d'engagement.
+- **Situation Room** (`#situation-room`) : trois exercices de crise sur une carte des sites, quatre décisions chacun, jauges d'impact, de confiance et de ressources.
+- **Operations Board** (`#operations-board`) : planning sur cinq jours, cinq équipes, dépendances, date limite et détection des conflits.
+
 ### Nouveautés v83 : identité du hangar
 
 Nouvelle aile « 🪪 Identité du hangar » :
