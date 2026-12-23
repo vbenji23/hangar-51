@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v88 : départements spéciaux
+
+Nouvelle aile « 🗄️ Départements spéciaux » :
+- **Department X** (`#department-x`) : mur d'enquête et six dossiers « inexpliqués » (badge cloné, LED qui exfiltre en morse, imprimante exposée, heure falsifiée, persistance cron, voix clonée).
+- **Diplomatic Affairs** (`#diplomatic-affairs`) : négociation avec quatre organisations fictives (clauses, budget, ligne rouge sur les données personnelles) et un chantage criminel à refuser ; effets sur la réputation.
+- **Behavioral Analysis** (`#behavioral-analysis`) : six comptes fictifs à analyser (faux positifs, voyage impossible, risque de fuite), réaction proportionnée, et transcription d'un appel d'ingénierie sociale.
+- **Advanced Projects** (`#advanced-projects`) : six projets classifiés, habilitation et besoin d'en connaître, jalons liés au reste du hangar, exercice de marquage des documents.
+
 ### Nouveautés v87 : technologies avancées, suite
 
 - **Project Chimera** (`#project-chimera`) : trois socles, huit modules, douze chimères à découvrir avec une stabilité.

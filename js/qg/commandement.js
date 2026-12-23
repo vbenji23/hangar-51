@@ -38,6 +38,7 @@
     ['ident', '🪪 Identité du hangar', 'Surface', '#eab308', ['bourse', 'annuaire', 'reputation', 'guerre-departements', 'classement-global', 'musee-technologies', 'hnn', 'passeport', 'succes-secrets', 'living-hangar']],
     ['cmd51', '🎖️ Commandement des opérations', 'Surface', '#dc2626', ['commander-51', 'briefing-room', 'situation-room', 'operations-board', 'command-chain', 'mission-authorization', 'executive-dashboard', 'global-status-wall', 'operations-replay', 'strategic-decisions']],
     ['avtech', '🔮 Technologies avancées', 'Surface', '#06b6d4', ['holoos', 'quantum-gate', 'exotech', 'synthetic-intelligence', 'project-chimera', 'neural-interface', 'matter-lab', 'photon-engine', 'time-capsule', 'prototype-registry']],
+    ['dpx', '🗄️ Départements spéciaux', 'Surface', '#7c3aed', ['department-x', 'diplomatic-affairs', 'behavioral-analysis', 'advanced-projects']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
