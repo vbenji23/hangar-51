@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v90 : grandes enquêtes
+
+Nouvelle aile « 🔦 Grandes enquêtes » :
+- **Cold Case 51** (`#cold-case-51`) : affaire de 1994 ; quatre preuves réanalysées (fichier effacé à restaurer, tonalités DTMF à décoder, photo à agrandir, registre à passer à l'OCR), conclusion et lettre de réhabilitation.
+- **The Last Door** (`#the-last-door`) : couloir de cinq portes (binaire, miroir, couleurs, silence, horloge) ; les fragments indiquent où se cache la dernière porte, dans une autre salle.
+- **Project Discovery** (`#project-discovery`) : six indices ✶ cachés dans six autres salles, puis reconstitution du projet secret.
+- **Time Detective** (`#time-detective`) : neuf documents sur la fondation du hangar ; repérer deux faux par anachronisme, remettre l'histoire dans l'ordre, découvrir l'origine du nom « 51 ».
+
 ### Nouveautés v89 : départements spéciaux, suite
 
 - **Department of Anomalies** (`#department-anomalies`) : quatre capteurs en direct, sessions de 60 s, repérer et classer les anomalies (pic, dérive, capteur muet, oscillation).

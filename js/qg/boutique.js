@@ -123,6 +123,7 @@
       ['🎖️ Commandement des opérations', (H.commander51?.gains() || 0) + (H.commander51b?.gains() || 0)],
       ['🔮 Technologies avancées', (H.avtech?.gains() || 0) + (H.avtech2?.gains() || 0) + (H.avtech3?.gains() || 0)],
       ['🗄️ Départements spéciaux', (H.dpx?.gains() || 0) + (H.dpx2?.gains() || 0) + (H.dpx3?.gains() || 0) + (H.dpx4?.gains() || 0)],
+      ['🔦 Grandes enquêtes', (H.genq?.gains() || 0) + (H.genq2?.gains() || 0)],
       ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
