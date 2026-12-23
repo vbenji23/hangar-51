@@ -1,6 +1,6 @@
 // Petits outils partagés par les salles récentes (labos, jeux, exploration).
 (() => {
-  const lire = (k, d) => { try { const x = JSON.parse(localStorage.getItem(k) || 'null'); return x == null ? structuredClone(d) : { ...structuredClone(d), ...x }; } catch { return structuredClone(d); } };
+  const lire = (k, d) => { try { const x = JSON.parse(localStorage.getItem(k) || 'null'); return x == null ? structuredClone(d) : (typeof x !== 'object' || Array.isArray(x) || d === null || typeof d !== 'object' || Array.isArray(d)) ? x : { ...structuredClone(d), ...x }; } catch { return structuredClone(d); } };
   const ecrire = (k, s) => { try { localStorage.setItem(k, JSON.stringify(s)); } catch {} };
   const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = seed => { let a = hash(seed) || 1; return () => { a ^= a << 13; a ^= a >>> 17; a ^= a << 5; return ((a >>> 0) % 1e6) / 1e6; }; };

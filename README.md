@@ -485,6 +485,18 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v97 : intelligences
+
+Nouvelle aile « 🧠 Intelligences » (salles 9 à 16) :
+- **Atlas Shadow** : Ombre, une deuxième IA méfiante, conteste Atlas sur six dilemmes ; on tranche avec les faits. Elle glisse parfois un commentaire dans les autres salles.
+- **The AI Court** : cinq IA (droit, sécurité, éthique, budget, opérations) argumentent sur six décisions réelles (rançon, biométrie, portes, divulgation de faille, lecture des mails, Internet au labo).
+- **Dream Generator** : quand rien ne bouge pendant 20 secondes, ou après plus d'une heure d'absence, Atlas rêve : une architecture dessinée et une histoire mêlant les salles visitées et le journal. Carnet de rêves.
+- **The Digital Twins** : six installations et leur jumeau, qui dérive tout seul avec le temps ; scénarios « et si », resynchronisation, promotion d'une configuration seulement si elle reste dans la zone sûre.
+- **AI Evolution** : cinq connaissances à valider par quiz et des conditions de progression (succès, salles) débloquent huit capacités qui fonctionnent dans la console d'Atlas (Base64, hash, ports, sous-réseaux, URL, journaux, mots de passe, injection de prompt).
+- **The Unknown Voice** : une voix (synthèse vocale) dans les haut-parleurs ; six indices (journaux, tâches planifiées, en-tête WAV, comparaison de voix…) pour trouver son origine.
+- **Atlas Memory Fragments** : dix fragments apparaissent au hasard dans les salles ; remis dans l'ordre, ils racontent l'origine d'Ombre.
+- **The AI Experiment** : trois IA conçoivent, simulent et critiquent cinq hypothèses (phrases de passe, files d'attente, formation au phishing, défense en profondeur, taux de base), avec graphiques et paramètre réglable.
+
 ### Nouveautés v96 : anomalies, suite
 
 Quatre nouvelles salles dans l'aile « 🌀 Anomalies » :
