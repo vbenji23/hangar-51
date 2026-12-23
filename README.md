@@ -485,6 +485,15 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v89 : départements spéciaux, suite
+
+- **Department of Anomalies** (`#department-anomalies`) : quatre capteurs en direct, sessions de 60 s, repérer et classer les anomalies (pic, dérive, capteur muet, oscillation).
+- **Internal Affairs** (`#internal-affairs`) : affaire AI-01 en quatre étapes : préservation des preuves, entretiens (questions ouvertes ou orientées), chronologie, conclusion et recommandations.
+- **Future Studies** (`#future-studies`) : inégalité de Mosca (menace quantique), roue des conséquences de trois technologies, tri des signaux faibles.
+- **Special Assets** (`#special-assets`) : neuf équipements rares, demandes de prêt à juger, retours et retards, audit d'inventaire.
+- **Black Archives** (`#black-archives`) : coffre des dossiers fictifs, caviardage mot par mot avant déclassification, dossiers scellés.
+- **Project Oversight** (`#project-oversight`) : cinq projets, méthode de la valeur acquise (SPI, CPI), statut réel et décision.
+
 ### Nouveautés v88 : départements spéciaux
 
 Nouvelle aile « 🗄️ Départements spéciaux » :

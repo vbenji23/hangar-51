@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v89', 'Départements spéciaux, suite', 'Department of Anomalies (surveillance de capteurs en direct), Internal Affairs (enquête complète : preuves, entretiens, chronologie, rapport), Future Studies (menace quantique, roue des conséquences, signaux faibles), Special Assets (prêts, retours, audit), Black Archives (caviardage avant déclassification) et Project Oversight (valeur acquise, projets pastèques).'],
     ['v88', 'Départements spéciaux', 'Department X (six phénomènes « inexpliqués » à élucider), Diplomatic Affairs (négociations, budget, lignes rouges et un chantage à refuser), Behavioral Analysis (analyse de comptes et d’un appel de manipulation) et Advanced Projects (classification, besoin d’en connaître, marquage).'],
     ['v87', 'Technologies avancées, suite', 'Project Chimera (fusion de technologies), Neural Interface (électrodes, calibration, pilotage, neurodroits), Matter Lab (alliages et structure atomique), Photon Engine (portes logiques avec des lasers), Time Capsule (capsules, versions, sauvegarde) et Prototype Registry (toutes les inventions avec leur TRL).'],
     ['v86', 'Technologies avancées', 'HoloOS (système holographique avec terminal, processus, fichiers et permissions), Quantum Gate (cinq simulations : jeu de la vie, gravitation, Monte-Carlo, recuit simulé, Grover), ExoTech (atelier d’exosquelettes, banc d’essai et test de cybersécurité) et Synthetic Intelligence (quatre IA qui tournent dans le navigateur).'],

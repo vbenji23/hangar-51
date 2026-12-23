@@ -40,7 +40,7 @@
     ['.ident', '🪪 Identité du hangar', 'La bourse interne, l\'annuaire du personnel, la réputation, la guerre des départements, le classement global, le musée des technologies, la chaîne HNN, ton passeport, les succès secrets et le hangar vivant.'],
     ['.cmd51', '🎖️ Commandement des opérations', 'COMMANDER 51 supervise tout ; on y briefe, planifie, autorise et rejoue les opérations, on s\'entraîne aux crises, et la direction décide de l\'avenir du hangar.'],
     ['.avtech', '🔮 Technologies avancées', 'Un système d\'exploitation holographique, un portail de simulations, des exosquelettes, des IA, des chimères, une interface neuronale, des matériaux, de la lumière, des capsules temporelles et le registre des inventions.'],
-    ['.dpx', '🗄️ Départements spéciaux', 'Les phénomènes inexpliqués, la diplomatie, l\'analyse comportementale et les projets confidentiels.'],
+    ['.dpx', '🗄️ Départements spéciaux', 'Phénomènes inexpliqués, anomalies, diplomatie, comportements, affaires internes, prospective, équipements rares, archives noires et contrôle des projets.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
