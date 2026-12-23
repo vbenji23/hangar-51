@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v95', 'Anomalies', 'Une nouvelle aile où la réalité déraille : The Infinite Corridor (mémoriser ce qui change pour sortir), Gravity Zero (six puzzles en basculant la gravité), Time Fracture (remonter un bug de 2051 jusqu’à son origine en 1987) et Reality Error (trouver les objets impossibles).'],
     ['v94', 'Grands récits', 'Une nouvelle aile de quatre histoires en chapitres : The Awakening (Atlas réveille A-0, un programme de 1987), The Descent (un ascenseur mène au niveau −51 et à la Salle Zéro), Unknown Operator (une alerte vraie et un message usurpé sur la fréquence de secours) et The Silent Sector (diagnostiquer trois stations devenues silencieuses).'],
     ['v93', 'Salles futuristes', 'Chaque salle a maintenant une image d’en-tête façon hangar futuriste : sol métallique brillant, mezzanine vitrée, murs d’écrans, néons cyan, plaque numérotée et un hologramme central qui change selon le thème (globe, bouclier, tour de données, ADN, fusée, atome, cerveau).'],
     ['v92', 'Économie et administration', 'Une vraie trésorerie d’organisation qui avance mois par mois, et dix salles reliées : subventions de recherche, achats (et fraude au RIB), contrats de travail, budgets des départements, assurances, licences logicielles, place de marché interne, contrats d’entretien et rapport annuel rédigé par Atlas.'],

@@ -564,6 +564,14 @@
     ['secteur-retabli', '🔇', 'Fin du silence', 'Rétablir un secteur silencieux'],
     ['trois-secteurs', '🛰️', 'Trois secteurs', 'Rétablir les trois secteurs'],
     ['recits-complets', '📖', 'Conteur', 'Terminer les quatre grands récits'],
+    ['couloir-sorti', '🚪', 'Sortie trouvée', 'Sortir du couloir infini'],
+    ['couloir-parfait', '🧠', 'Mémoire parfaite', 'Sortir du couloir infini sans erreur'],
+    ['gravite-zero', '🪐', 'Apesanteur', 'Réussir les six niveaux de Gravity Zero'],
+    ['gravite-parfaite', '🌠', 'Maître de la gravité', 'Trois étoiles sur tous les niveaux'],
+    ['fracture-refermee', '⏳', 'Fracture refermée', 'Corriger l’anomalie temporelle à son origine'],
+    ['erreur-realite', '👾', 'Bug signalé', 'Trouver toutes les erreurs d’une scène'],
+    ['oeil-anomalie', '👁️', 'Œil infaillible', 'Corriger les deux scènes sans aucun clic à tort'],
+    ['anomalies-completes', '🌀', 'Hors de la réalité', 'Terminer les quatre salles des Anomalies'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
@@ -712,7 +720,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { recit: '📖', admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { anomalie: '🌀', recit: '📖', admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v95 : anomalies
+
+Nouvelle aile « 🌀 Anomalies » :
+- **The Infinite Corridor** : un couloir en 3D CSS dont la géométrie change à chaque segment. On mémorise les portes, les lumières vacillent, une seule chose change (porte apparue, disparue, couleur ou symbole) : il faut la retrouver. 8 segments, 3 vies.
+- **Gravity Zero** : 6 puzzles où l'on bascule la gravité ; l'orbe et les caisses glissent jusqu'au blocage. Niveaux vérifiés par un solveur, étoiles selon le nombre de bascules, annulation, flèches du clavier.
+- **Time Fracture** : 1987, aujourd'hui et 2051 côte à côte. On remonte le fil d'une anomalie (le bug de l'an 2038, compteur de secondes sur 32 bits signés) jusqu'à son origine, puis on la corrige dans le passé. Dates calculées en direct.
+- **Reality Error** : deux scènes dessinées en SVG avec des objets impossibles (horloge à 13 heures, triangle de Penrose, ombre inversée, objets qui se transforment, texte en miroir…). Chaque clic à tort compte.
+
 ### Nouveautés v94 : grands récits
 
 Nouvelle aile « 📖 Grands récits », quatre histoires en chapitres :

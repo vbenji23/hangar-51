@@ -42,6 +42,7 @@
     ['genq', '🔦 Grandes enquêtes', 'Surface', '#b45309', ['cold-case-51', 'the-last-door', 'project-discovery', 'time-detective']],
     ['ecoadm', '🏦 Économie et administration', 'Surface', '#0f766e', ['hangar-treasury', 'research-grants', 'procurement-center', 'staff-contracts', 'department-budgets', 'asset-insurance', 'technology-licensing', 'project-marketplace', 'maintenance-contracts', 'annual-report']],
     ['recits', '📖 Grands récits', 'Surface', '#0284c7', ['the-awakening', 'the-descent', 'unknown-operator', 'silent-sector']],
+    ['anomal', '🌀 Anomalies', 'Surface', '#c026d3', ['infinite-corridor', 'gravity-zero', 'time-fracture', 'reality-error']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
