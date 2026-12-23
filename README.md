@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v96 : anomalies, suite
+
+Quatre nouvelles salles dans l'aile « 🌀 Anomalies » :
+- **The Mirror World** : le Hangar 51 inversé. Six installations y racontent une autre histoire ; pour chacune, on trouve la décision de sécurité qui a fait basculer ce monde.
+- **The Room That Remembers** : une pièce qui garde les objets déplacés, les mots écrits, les passages et même les dernières actions dans le hangar. Un curseur remonte le temps jusqu'en 1960 pour voir les traces des visiteurs d'avant, qui cachent un message.
+- **Dimension 51** : un mot sert de graine à un univers généré (bruit de valeur, biomes, lunes, gravité, créatures). On l'explore dans le brouillard pour réunir trois fragments du portail de retour. Catalogue des mondes visités.
+- **The Living Walls** : un dédale dont une zone change tous les quatre pas (toujours avec un chemin possible), signalée à l'avance. Trois tailles, étoiles selon le nombre de pas.
+
 ### Nouveautés v95 : anomalies
 
 Nouvelle aile « 🌀 Anomalies » :

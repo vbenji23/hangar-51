@@ -44,7 +44,7 @@
     ['.genq', '🔦 Grandes enquêtes', 'Une affaire de 1994 à rouvrir, une porte introuvable, un projet caché dans d\'autres salles et l\'histoire de la fondation du hangar.'],
     ['.ecoadm', '🏦 Économie et administration', 'La trésorerie de l\'organisation, la recherche, les achats, les contrats, les budgets, les assurances, les licences, l\'entretien et le rapport annuel d\'Atlas.'],
     ['.recits', '📖 Grands récits', 'Quatre histoires en chapitres : un ancien programme qui se réveille, un étage inconnu, un opérateur mystérieux et un secteur devenu silencieux.'],
-    ['.anomal', '🌀 Anomalies', 'Des salles où la réalité déraille : un couloir infini, une pièce sans gravité, trois époques mélangées et des objets impossibles.'],
+    ['.anomal', '🌀 Anomalies', 'Des salles où la réalité déraille : un couloir infini, une pièce sans gravité, trois époques mélangées, des objets impossibles, un hangar miroir, une pièce qui se souvient, des univers générés et des murs qui bougent.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
