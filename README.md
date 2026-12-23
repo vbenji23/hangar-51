@@ -485,6 +485,12 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v91 : boutique agrandie
+
+- 72 nouveaux objets de 1 à 140 € en six rayons : 🍩 snacks (consommables), 🖥️ bureau, 🔌 gadgets, 👕 tenues (nouveaux avatars du passeport), 🎲 loisirs, 💎 collection.
+- Onglet « Mon casier » avec les étagères de tes objets, objet du jour à −30 %, filtre de prix (1 à 140 €) et tri.
+- Tous les prix de la boutique sont entre 1 et 140 € (les améliorations les plus chères ont baissé).
+
 ### Nouveautés v90 : grandes enquêtes
 
 Nouvelle aile « 🔦 Grandes enquêtes » :
