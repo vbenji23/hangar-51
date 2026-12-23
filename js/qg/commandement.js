@@ -40,6 +40,7 @@
     ['avtech', '🔮 Technologies avancées', 'Surface', '#06b6d4', ['holoos', 'quantum-gate', 'exotech', 'synthetic-intelligence', 'project-chimera', 'neural-interface', 'matter-lab', 'photon-engine', 'time-capsule', 'prototype-registry']],
     ['dpx', '🗄️ Départements spéciaux', 'Surface', '#7c3aed', ['department-x', 'diplomatic-affairs', 'behavioral-analysis', 'advanced-projects', 'department-anomalies', 'internal-affairs', 'future-studies', 'special-assets', 'black-archives', 'project-oversight']],
     ['genq', '🔦 Grandes enquêtes', 'Surface', '#b45309', ['cold-case-51', 'the-last-door', 'project-discovery', 'time-detective']],
+    ['ecoadm', '🏦 Économie et administration', 'Surface', '#0f766e', ['hangar-treasury', 'research-grants', 'procurement-center', 'staff-contracts', 'department-budgets', 'asset-insurance', 'technology-licensing', 'project-marketplace', 'maintenance-contracts', 'annual-report']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

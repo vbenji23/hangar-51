@@ -485,6 +485,20 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v92 : économie et administration
+
+Nouvelle aile « 🏦 Économie et administration », bâtie sur un moteur commun (`H.tresor`) : la trésorerie de l'organisation en k€ fictifs avance mois par mois quand on clôture le mois.
+- **Hangar Treasury** : recettes et charges prévues, clôture du mois (salaires, licences, assurances, entretien, recherche, incidents aléatoires), courbe, grand livre filtrable.
+- **Research Grants** : six projets à financer sur une enveloppe de 400 k€, résultat à l'échéance ; dossier de candidature à une agence fictive.
+- **Procurement Center** : cinq besoins, trois devis chacun (sécurité, support, délai) et une fraude au changement de RIB.
+- **Staff Contracts** : contrats CDI, CDD, stage, prestation ; renouvellements et recrutements selon des règles du droit du travail simplifiées.
+- **Department Budgets** : répartition de 1 200 k€, dépenses réelles imputées, demandes de transfert.
+- **Asset Insurance** : perte attendue contre prime, franchise, assurance cyber avec conditions (MFA, sauvegardes).
+- **Technology Licensing** : sièges achetés contre utilisés, gaspillage et non-conformité, quiz GPL et MIT.
+- **Project Marketplace** : échanges de ressources entre départements à prix de cession interne.
+- **Maintenance Contracts** : préventif ou complet, obligations légales (ascenseurs, extincteurs).
+- **Annual Report** : rapport rédigé par Atlas à partir de toutes ces données, avec recommandations ; imprimable.
+
 ### Nouveautés v91 : boutique agrandie
 
 - 72 nouveaux objets de 1 à 140 € en six rayons : 🍩 snacks (consommables), 🖥️ bureau, 🔌 gadgets, 👕 tenues (nouveaux avatars du passeport), 🎲 loisirs, 💎 collection.

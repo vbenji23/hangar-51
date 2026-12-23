@@ -537,6 +537,24 @@
     ['casier-plein', '🧳', 'Casier bien rempli', 'Avoir 25 objets différents dans ton casier'],
     ['grand-collectionneur', '💎', 'Grand collectionneur', 'Avoir tous les objets de collection'],
     ['fashion', '👕', 'À la mode', 'Avoir toutes les tenues'],
+    ['tresorier', '🏦', 'Trésorier', 'Clôturer un mois à la Trésorerie'],
+    ['annee-comptable', '📅', 'Exercice complet', 'Clôturer douze mois'],
+    ['decouvert', '🔻', 'À découvert', 'Finir un mois avec une trésorerie négative'],
+    ['recherche-reussie', '🔬', 'Eurêka', 'Un projet de recherche financé réussit'],
+    ['mecene', '💶', 'Mécène', 'Financer des projets de recherche'],
+    ['dossier-retenu', '📨', 'Dossier retenu', 'Obtenir la subvention de l’Agence de l’innovation'],
+    ['anti-fraude-rib', '📞', 'Pas de faux RIB', 'Vérifier un changement de RIB par téléphone'],
+    ['acheteur-avise', '🛒', 'Acheteur avisé', 'Faire le meilleur choix pour les cinq achats'],
+    ['rh-avise', '📑', 'RH avisé', 'Prendre une bonne décision sur un contrat'],
+    ['recruteur', '🤝', 'Recruteur', 'Bien traiter les quatre candidatures'],
+    ['budget-vote', '📊', 'Budget voté', 'Répartir le budget annuel des départements'],
+    ['assure', '🛡️', 'Assuré', 'Choisir une assurance'],
+    ['assurable-cyber', '🔐', 'Assurable', 'Remplir les conditions de l’assurance cyber'],
+    ['licences-conformes', '🔑', 'Licences en règle', 'Zéro gaspillage et zéro non-conformité'],
+    ['juriste-open-source', '📜', 'Juriste du libre', 'Réussir le quiz des licences libres'],
+    ['courtier-interne', '🔄', 'Courtier interne', 'Conclure les cinq bons échanges'],
+    ['conforme-entretien', '⚖️', 'Entretien conforme', 'Respecter toutes les obligations d’entretien'],
+    ['rapport-annuel', '📘', 'Rapport annuel', 'Lire le rapport rédigé par Atlas'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
@@ -685,7 +703,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
