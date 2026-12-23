@@ -555,6 +555,15 @@
     ['courtier-interne', '🔄', 'Courtier interne', 'Conclure les cinq bons échanges'],
     ['conforme-entretien', '⚖️', 'Entretien conforme', 'Respecter toutes les obligations d’entretien'],
     ['rapport-annuel', '📘', 'Rapport annuel', 'Lire le rapport rédigé par Atlas'],
+    ['eveil-a0', '🌅', 'Réveil', 'Réveiller A-0 sans danger'],
+    ['gardien-a0', '🧪', 'Gardien de A-0', 'Garder A-0 éveillé dans son bac à sable'],
+    ['descente-51', '🛗', 'Niveau −51', 'Ouvrir la Salle Zéro'],
+    ['automate-remis', '🔧', 'Comme avant', 'Remettre l’automate de l’ascenseur en mode normal'],
+    ['operateur-verifie', '📡', 'Vérifier, pas obéir', 'Démasquer le message usurpé de la fréquence de secours'],
+    ['verificateur-total', '🧾', 'Vérificateur', 'Utiliser les cinq vérifications'],
+    ['secteur-retabli', '🔇', 'Fin du silence', 'Rétablir un secteur silencieux'],
+    ['trois-secteurs', '🛰️', 'Trois secteurs', 'Rétablir les trois secteurs'],
+    ['recits-complets', '📖', 'Conteur', 'Terminer les quatre grands récits'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
@@ -703,7 +712,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { recit: '📖', admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {
