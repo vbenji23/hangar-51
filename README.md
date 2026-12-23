@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v98 : machines de création
+
+Quatre salles de plus dans l'aile « 🧠 Intelligences » (17 à 20) :
+- **Universe Forge** : on règle la gravité, les soleils, la vitesse du temps, la vie de départ et une loi spéciale (jour éternel, montagnes qui poussent, vie née de la lumière, chaos). L'univers évolue en automate cellulaire, avec météorites, ères glaciaires et floraisons. Catalogue des univers forgés.
+- **Matter Printer** : six plans d'objets et huit matériaux imaginaires ; on mélange jusqu'à trois matériaux, leurs propriétés se combinent, l'objet s'imprime couche par couche. Chaque plan est faisable, mais jamais avec un seul matériau (vérifié par un solveur).
+- **Portal Engine** : signature + fréquence donnent des coordonnées partageables ; il faut compenser la dérive du portail pour le garder stable six secondes, puis récupérer la signature cachée de chacun des six mondes.
+- **Reality Engine** : une phrase (« une forêt sous la pluie avec 30 lapins et 4 renards ») devient une simulation d'écosystème (déplacements, nourriture, reproduction, prédation, météo, eau). Le moteur affiche ce qu'il a compris et les mots qu'il ne sait pas simuler.
+
 ### Nouveautés v97 : intelligences
 
 Nouvelle aile « 🧠 Intelligences » (salles 9 à 16) :

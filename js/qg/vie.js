@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v98', 'Machines de création', 'Quatre salles de plus dans l’aile Intelligences : Universe Forge (des univers avec leurs propres lois), Matter Printer (des objets en matériaux imaginaires), Portal Engine (des portails à stabiliser vers six mondes numériques) et Reality Engine (une simulation complète à partir d’une phrase).'],
     ['v97', 'Intelligences', 'Une nouvelle aile de huit salles autour des IA : Ombre, la deuxième IA qui conteste Atlas ; le tribunal de cinq IA ; les rêves d’Atlas quand tout est calme ; les jumeaux numériques qui évoluent seuls ; les capacités d’Atlas qui se débloquent vraiment ; une voix inconnue dans les haut-parleurs ; des fragments de mémoire cachés dans les salles ; des expériences pour tester tes hypothèses.'],
     ['v96', 'Anomalies, suite', 'Quatre nouvelles salles dans l’aile Anomalies : The Mirror World (le hangar inversé et ses six divergences), The Room That Remembers (une pièce qui garde tes traces et celles des visiteurs depuis 1963), Dimension 51 (un univers généré à partir d’un mot) et The Living Walls (un dédale dont les murs bougent).'],
     ['v95', 'Anomalies', 'Une nouvelle aile où la réalité déraille : The Infinite Corridor (mémoriser ce qui change pour sortir), Gravity Zero (six puzzles en basculant la gravité), Time Fracture (remonter un bug de 2051 jusqu’à son origine en 1987) et Reality Error (trouver les objets impossibles).'],

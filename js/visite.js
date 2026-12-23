@@ -45,7 +45,7 @@
     ['.ecoadm', '🏦 Économie et administration', 'La trésorerie de l\'organisation, la recherche, les achats, les contrats, les budgets, les assurances, les licences, l\'entretien et le rapport annuel d\'Atlas.'],
     ['.recits', '📖 Grands récits', 'Quatre histoires en chapitres : un ancien programme qui se réveille, un étage inconnu, un opérateur mystérieux et un secteur devenu silencieux.'],
     ['.anomal', '🌀 Anomalies', 'Des salles où la réalité déraille : un couloir infini, une pièce sans gravité, trois époques mélangées, des objets impossibles, un hangar miroir, une pièce qui se souvient, des univers générés et des murs qui bougent.'],
-    ['.intel', '🧠 Intelligences', 'Ombre, la deuxième IA qui conteste Atlas, le tribunal des IA, les rêves d\'Atlas, les jumeaux numériques, ses nouvelles capacités, une voix inconnue, des fragments de mémoire et des expériences sur tes hypothèses.'],
+    ['.intel', '🧠 Intelligences', 'Ombre, la deuxième IA qui conteste Atlas, le tribunal des IA, les rêves d\'Atlas, les jumeaux numériques, ses nouvelles capacités, une voix inconnue, des fragments de mémoire, des expériences sur tes hypothèses, et quatre machines de création : univers, matière, portails et réalité.'],
     ['#atlas-toggle', '◉ Atlas, l\'assistant', 'Une question ? Atlas te suit partout et connaît chaque salle. Et Ctrl K ouvre la recherche pour trouver n\'importe quel outil. Bonne visite !'],
   ];
   let i = 0, ov = null;
