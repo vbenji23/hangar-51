@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v93', 'Salles futuristes', 'Chaque salle a maintenant une image d’en-tête façon hangar futuriste : sol métallique brillant, mezzanine vitrée, murs d’écrans, néons cyan, plaque numérotée et un hologramme central qui change selon le thème (globe, bouclier, tour de données, ADN, fusée, atome, cerveau).'],
     ['v92', 'Économie et administration', 'Une vraie trésorerie d’organisation qui avance mois par mois, et dix salles reliées : subventions de recherche, achats (et fraude au RIB), contrats de travail, budgets des départements, assurances, licences logicielles, place de marché interne, contrats d’entretien et rapport annuel rédigé par Atlas.'],
     ['v91', 'Boutique agrandie', '72 nouveaux objets de 1 à 140 € en six rayons (snacks, bureau, gadgets, tenues, loisirs, collection), un casier pour les ranger, un objet du jour en promo, un filtre de prix et un tri. Les tenues débloquent de nouveaux avatars dans le passeport. Tous les prix de la boutique sont désormais entre 1 et 140 €.'],
     ['v90', 'Grandes enquêtes', 'Cold Case 51 (une affaire de 1994 rouverte avec les outils d’aujourd’hui), The Last Door (cinq portes, et une sixième cachée ailleurs), Project Discovery (six indices dissimulés dans d’autres salles) et Time Detective (la vraie histoire du nom « 51 »).'],

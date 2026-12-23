@@ -485,6 +485,9 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v93 :
+- **Salles futuristes** : toutes les images d’en-tête des salles sont rendues en 3D dans un style « hangar futuriste » (bleu nuit, néons cyan, mezzanine, murs d’écrans, plaque « NN NOM DE LA SALLE », hologramme central adapté au thème).
+
 ### Nouveautés v92 : économie et administration
 
 Nouvelle aile « 🏦 Économie et administration », bâtie sur un moteur commun (`H.tresor`) : la trésorerie de l'organisation en k€ fictifs avance mois par mois quand on clôture le mois.
