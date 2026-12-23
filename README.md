@@ -485,6 +485,15 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v87 : technologies avancées, suite
+
+- **Project Chimera** (`#project-chimera`) : trois socles, huit modules, douze chimères à découvrir avec une stabilité.
+- **Neural Interface** (`#neural-interface`) : EEG simulé, pose des électrodes, calibration main gauche / main droite, pilotage d'un robot, neurodroits.
+- **Matter Lab** (`#matter-lab`) : composition, température, refroidissement, structure atomique animée, neuf matériaux et trois commandes.
+- **Photon Engine** (`#photon-engine`) : cinq niveaux de portes logiques optiques (miroirs, séparateur, cristal non linéaire, modulateur) vérifiés par table de vérité.
+- **Time Capsule** (`#time-capsule`) : capsules scellées avec message et date d'ouverture, comparaison avant / après, restauration, histoire des versions, export et import de la sauvegarde.
+- **Prototype Registry** (`#prototype-registry`) : toutes les inventions du hangar et du joueur, avec leur TRL, recherche et filtres.
+
 ### Nouveautés v86 : technologies avancées
 
 Nouvelle aile « 🔮 Technologies avancées » :

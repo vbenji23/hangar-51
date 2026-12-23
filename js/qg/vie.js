@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v87', 'Technologies avancées, suite', 'Project Chimera (fusion de technologies), Neural Interface (électrodes, calibration, pilotage, neurodroits), Matter Lab (alliages et structure atomique), Photon Engine (portes logiques avec des lasers), Time Capsule (capsules, versions, sauvegarde) et Prototype Registry (toutes les inventions avec leur TRL).'],
     ['v86', 'Technologies avancées', 'HoloOS (système holographique avec terminal, processus, fichiers et permissions), Quantum Gate (cinq simulations : jeu de la vie, gravitation, Monte-Carlo, recuit simulé, Grover), ExoTech (atelier d’exosquelettes, banc d’essai et test de cybersécurité) et Synthetic Intelligence (quatre IA qui tournent dans le navigateur).'],
     ['v85', 'Commandement des opérations, suite', 'Command Chain (organigramme et exercice d’escalade), Mission Authorization (signatures et demandes à valider), Executive Dashboard (réservé à la direction, accès temporaire tracé), Global Status Wall (toutes les installations), Operations Replay et Strategic Decisions (plan sur quatre ans). Les opérations doivent maintenant être autorisées avant le lancement.'],
     ['v84', 'Commandement des opérations', 'COMMANDER 51 (supervision et lancement), Briefing Room (réunions interactives avant chaque mission), Situation Room (exercices de crise sur carte) et Operations Board (planification multi-équipes). Cinq opérations les traversent toutes.'],

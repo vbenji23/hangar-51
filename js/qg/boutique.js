@@ -121,7 +121,7 @@
       ['🚨 Événements spéciaux', H.evtSpeciaux?.gains() || 0],
       ['⭐ Événements 45 à 50', H.evenements2?.gains() || 0],
       ['🎖️ Commandement des opérations', (H.commander51?.gains() || 0) + (H.commander51b?.gains() || 0)],
-      ['🔮 Technologies avancées', (H.avtech?.gains() || 0) + (H.avtech2?.gains() || 0)],
+      ['🔮 Technologies avancées', (H.avtech?.gains() || 0) + (H.avtech2?.gains() || 0) + (H.avtech3?.gains() || 0)],
       ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
