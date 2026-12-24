@@ -1363,3 +1363,13 @@ html,body{overflow-x:clip}
 .dn-in{width:100%;margin:6px 0;font-family:ui-monospace,monospace;letter-spacing:1px}
 .md-edit .cc-in,.md-json,#md-in{text-transform:none;font-family:inherit;font-size:14px;letter-spacing:normal}
 @media(max-width:560px){.md-choix{grid-template-columns:1fr}.md-perso{grid-template-columns:auto 1fr auto}.md-perso [data-pr]{grid-column:1/-1;grid-row:2}}
+/* v109 — Laboratoires extrêmes */
+.sg-obj{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px dashed #cbd5e1}
+.sg-corps{font-size:34px;display:inline-block;transform:scaleY(var(--e,1)) scaleX(calc(1 / var(--e,1)));transform-origin:bottom center;transition:transform .5s;margin:6px 0 10px 20px}
+.am-chiffres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.am-chiffres>div{padding:10px;border-radius:10px;background:rgba(126,34,206,.07);display:flex;flex-direction:column}.am-chiffres b{font-size:20px;color:#7e22ce}.am-chiffres small{opacity:.7;font-size:12px}
+.am-cloche{position:relative;height:150px;border-radius:75px;margin:8px auto;max-width:320px;background:radial-gradient(#1e1b4b,#020617);box-shadow:inset 0 0 0 3px #6366f1,inset 0 0 40px rgba(99,102,241,.4)}
+.am-nuage{position:absolute;left:50%;top:50%;width:calc(90px * var(--n,1));height:calc(40px * var(--n,1));transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#f0abfc,#a21caf 60%,transparent 70%);filter:blur(2px);animation:amPulse 1.4s ease-in-out infinite}.am-nuage.instable{animation:amAgite .25s linear infinite;background:radial-gradient(#fda4af,#e11d48 60%,transparent 70%)}
+@keyframes amPulse{50%{transform:translate(-50%,-50%) scale(1.06)}}@keyframes amAgite{25%{transform:translate(-46%,-52%)}75%{transform:translate(-54%,-48%)}}
+.am-al{min-height:24px;font-weight:600;color:#be123c;margin:6px 0}
+.qv-algos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.qv-algos>div{padding:10px;border-radius:10px;background:rgba(126,34,206,.06)}.qv-algos small{display:block;opacity:.8;margin-top:4px}
+.qv-l{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #cbd5e1}.qv-l small{display:block;opacity:.65;font-size:12px}.qv-l select{max-width:100%;min-width:0;flex:1 1 220px}

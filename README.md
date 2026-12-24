@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v109 : laboratoires extrêmes
+
+Trois salles de plus dans « 🌌 Mondes impossibles » :
+- **Projet Singularity** : deviner le rayon de Schwarzschild de la Terre, du Soleil et d'un humain ; régler la masse d'un trou noir pour traverser l'horizon sans spaghettification ; le rayonnement de Hawking.
+- **Réacteur antimatière** : E = mc², puis garder 45 secondes un nuage d'antiprotons dans un piège de Penning malgré trois incidents.
+- **Quantum Vault** : inventaire du coffre (cassé par Shor, affaibli par Grover, résistant), plan de migration (ML-KEM, ML-DSA, AES-256) et priorité « enregistrer maintenant, déchiffrer plus tard ».
+- Bunker Genesis, la Chambre des artefacts et la Ville souterraine existaient déjà (Bunker, Bunker Alpha, The Artifact Hunt, Objet inconnu, Gare et Station souterraines).
+
 ### Nouveautés v108 : Mission Director et Secret DNA
 
 - **Mission Director** (Horizons, n° 41) : éditeur de scénarios interactifs (objectif, personnages, jusqu'à 12 scènes à deux choix menant à une scène, à la victoire ou à l'échec), mode jeu, export et import en texte.
