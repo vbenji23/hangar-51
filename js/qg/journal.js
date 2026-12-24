@@ -657,6 +657,14 @@
     ['premiere-fouille', '⛏️', 'Premier coup de pioche', 'Fouiller les ruines de Néo-Véra'],
     ['archeologue-neo-vera', '🏺', 'Archéologue de Néo-Véra', 'Reconstituer la chronologie de Néo-Véra'],
     ['civilisation-retrouvee', '💾', 'Civilisation retrouvée', 'Découvrir ce qui est arrivé aux habitants de Néo-Véra'],
+    ['provenance-vault', '🗃️', 'Provenance établie', 'Découvrir l’origine de l’archive Vault 000'],
+    ['premiere-mesure', '📏', 'Première mesure', 'Mesurer l’objet inconnu'],
+    ['lois-de-l-objet', '❔', 'Les quatre lois', 'Trouver les lois de l’objet inconnu'],
+    ['dix-millikelvins', '🧊', 'Dix millikelvins', 'Refroidir le cryostat à quelques millikelvins'],
+    ['cold-boot', '🔑', 'Mémoire gelée', 'Récupérer un secret par une attaque cold boot simulée'],
+    ['vitrification', '🧬', 'Vitrification', 'Conserver un échantillon sans cristaux de glace'],
+    ['secteur-zero', '⛔', 'Secteur Zéro', 'Ouvrir la porte du Secteur Zéro'],
+    ['zones-descellees', '🔓', 'Tout est descellé', 'Terminer les quatre zones scellées'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
@@ -805,7 +813,7 @@
   }
   H.toast = toast;
 
-  const TYPE_ICON = { horizon: '🔭', epreuve: '🗝️', ia: '🧠', anomalie: '🌀', recit: '📖', admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
+  const TYPE_ICON = { scelle: '🔒', horizon: '🔭', epreuve: '🗝️', ia: '🧠', anomalie: '🌀', recit: '📖', admin: '🏦', enquete: '🔦', departement: '🗄️', avtech: '🔮', operation: '🎖️', identite: '🪪', territoire: '🌍', vivant: '🌐', immersion: '🥽', mega: '🌌', strat: '🎖️', aero: '✈️', futur: '🚀', confort: '🛋️', mystere: '🕯️', logistique: '📦', formation: '🎓', communication: '📡', labo: '🧬', jeu: '🕹️', exploration: '🗺️', informatique: '🖥️', science: '🔬', 'securite-site': '🛡️', technique: '🏭', monde: '🌐', ecosysteme: '🧬', multivers: '🌀', defi: '🎯', vie: '🏡', installation: '🛰️', pro: '💼', reseau: '📶', h51os: '🖥️', saison: '🍂', visite: '🚪', résultat: '🔬', pin: '📌', badge: '🏅', récit: '✍️', atlas: '◉', mission: '🗺️', régie: '🎛️', annonce: '📢', quai: '📦', foyer: '💬', garage: '🔧', arcade: '🕹️', panne: '⚡', quete: '🎯', cafe: '☕', atelier: '🪛', directeur: '🗝️', nuit: '🌙', reparation: '🔧', securite: '🚨', boutique: '🛍️', cadeau: '🎁', evenement: '⚡', pneumatique: '📜', conduits: '🧑‍🔧', serre: '🌱', quiz: '🧠', brassage: '🔌', drone: '🚁', motdujour: '🔤', recyclage: '♻️', courrier: '✉️', reco: '🛸', fabrication: '🔨', secret: '🕶️', ti: '📡', malware: '🦠', pcaplab: '🦈', dfir: '🔬', cloud: '☁️', ad: '🏛️', bunker: '🔐', coeur: '💠', abandonne: '🕸️', maintenance: '🔧', ascenseur: '🛗', electricite: '⚡', inconnu: '◐', histoire: '📚', infra: '🖥️', finances: '💶', entrepot: '📦', acces: '🪪', personnel: '👔', planif: '📋', projets: '📈', incident: '🚨', briefing: '📢' };
   J.TYPE_ICON = TYPE_ICON;
 
   function markdown() {

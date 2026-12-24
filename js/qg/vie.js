@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v103', 'Zones scellées', 'Une aile de quatre salles : Vault 000 (établir l’origine d’une archive apparue de nulle part), Objet inconnu (trouver les quatre lois d’un artefact changeant), Secteur Cryos (millikelvins, attaque cold boot et vitrification) et Secteur Zéro (une porte qui exige huit preuves venues de tout le hangar).'],
     ['v102', 'Esprits et vestiges', 'Quatre salles de plus : Guerre des IA (programme ton IA contre quatre stratégies), Humain numérique (un personnage qui se souvient et change), Conscience artificielle (Graine, une expérience en cinq stades) et Ville abandonnée (les ruines de Néo-Véra, une civilisation numérique disparue).'],
     ['v101', 'Horizons', 'Une aile de cinq salles : le multivers du hangar (quatre versions alternatives, où l’on peut rester), l’effet papillon (huit histoires selon trois petits choix), la carte inconnue (qui se dessine avec tes visites), le registre vivant (qui se réécrit) et les enchères du hangar (payées avec ton porte-monnaie).'],
     ['v100', 'Épreuves', 'Pour la version 100, une aile d’épreuves : The Impossible Test (des règles qui changent en plein jeu), The Artifact Hunt (huit objets cachés et leurs secrets), The Shifting Maze (un labyrinthe neuf à chaque visite, dont les plans révèlent les règles) et The Language of Machines (apprendre une langue numérique pour dialoguer).'],

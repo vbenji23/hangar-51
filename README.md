@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v103 : zones scellées
+
+Nouvelle aile « 🔒 Zones scellées » (09 à 12) :
+- **Vault 000** : une archive apparue de nulle part ; huit fichiers à analyser (en-tête, métadonnées, contenu, empreinte SHA-256 calculée en vrai) pour établir sa provenance par un faisceau d'indices.
+- **Objet inconnu** : un artefact dont la masse, la température, la vibration et la forme changent ; chacune suit une loi (salles visitées aujourd'hui, minutes, pouls du hangar, nombre d'observations) à découvrir en mesurant.
+- **Secteur Cryos** : réfrigérateur à dilution à piloter dans le bon ordre jusqu'à 10 mK, attaque « cold boot » simulée (rémanence de la mémoire selon le froid et le délai), vitrification d'un échantillon.
+- **Secteur Zéro** : une porte à huit verrous, chacun lié à une enquête terminée ailleurs dans le hangar (Salle Zéro, A-0, fragments, cercle, Octet, langue des machines, notre branche, Vault 000), puis une dernière déduction.
+
 ### Nouveautés v102 : esprits et vestiges
 
 - **Guerre des IA** (Intelligences, 21) : un territoire disputé entre ton IA et quatre rivales (agressive, défensive, expansionniste, adaptative). On règle la répartition attaquer / fortifier / s'étendre ; l'IA adaptative ajuste la sienne en cours de partie. Équilibre réglé par simulation.

@@ -47,6 +47,7 @@
     ['mvivant', '💓 Monde vivant', 'Surface', '#e11d48', ['hangar-pulse', 'autonomous-city', 'secret-society', 'unseen-visitor', 'hangar-ecosystem', 'observer-effect']],
     ['epreuves', '🗝️ Épreuves', 'Surface', '#0d9488', ['impossible-test', 'artifact-hunt', 'shifting-maze', 'machine-language']],
     ['horizons', '🔭 Horizons', 'Surface', '#b45309', ['hangar-multiverse', 'butterfly-effect', 'unknown-map', 'living-document', 'hangar-auction', 'ville-abandonnee']],
+    ['scelles', '🔒 Zones scellées', 'Sous-sol', '#0369a1', ['vault-000', 'objet-inconnu', 'secteur-cryos', 'secteur-zero']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],
