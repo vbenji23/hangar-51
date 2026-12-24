@@ -485,6 +485,15 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v101 : horizons
+
+Nouvelle aile « 🔭 Horizons » (salles 35 à 39) :
+- **The Hangar Multiverse** : quatre versions alternatives du hangar (abandonnée, en 2087, engloutie, rendue à la nature), chacune avec son histoire, ses installations transformées et un souvenir à rapporter. On peut y rester : tout le site prend alors l'apparence de cette version.
+- **The Butterfly Effect** : trois choix minuscules (un café, une fenêtre, un document relu ou non) donnent huit histoires du hangar ; arbre des possibles, frise comparée à notre monde, archive des conséquences.
+- **The Unknown Map** : toutes les salles du hangar en hexagones, regroupées par territoire ; seules celles réellement visitées apparaissent. Six lieux absents des menus se révèlent entre les territoires explorés.
+- **The Living Document** : un registre qui se réécrit selon la date, la lune, le pouls, le journal et les mystères résolus ailleurs ; énigmes conditionnelles, historique des révisions, notes en marge.
+- **The Hangar Auction** : enchères en temps réel contre quatre rivaux, lots mystères à dévoiler par une énigme ; paiement avec le porte-monnaie de la boutique.
+
 ### Nouveautés v100 : épreuves
 
 Nouvelle aile « 🗝️ Épreuves » (salles 31 à 34) :

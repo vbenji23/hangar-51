@@ -168,6 +168,7 @@
       ['🧠 Intelligences', H.intel?.gains() || 0],
       ['💓 Monde vivant', H.mvivant?.gains() || 0],
       ['🗝️ Épreuves', H.epreuves?.gains() || 0],
+      ['🔭 Horizons', H.horizons?.gains() || 0],
       ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],
@@ -353,7 +354,9 @@
   });
 
   H.boutique = {
-    solde, possede, promo, servir, avatars: () => OBJETS.filter(o => o[6] === 'avatar' && load().objets?.[o[0]]).map(o => o[1]), objets: () => ({ ...load().objets }),
+    solde, possede, promo, servir,
+    // dépense depuis une autre salle (enchères…) : refuse si le solde ne suffit pas
+    debiter(m, txt) { if (!(m > 0) || solde() < m) return false; const s = load(); s.depense += m; histo(s, txt, -m); save(s); return true; }, avatars: () => OBJETS.filter(o => o[6] === 'avatar' && load().objets?.[o[0]]).map(o => o[1]), objets: () => ({ ...load().objets }),
     // feu d'artifice au-dessus de la façade, pendant une dizaine de secondes
     feu() {
       setTimeout(() => {

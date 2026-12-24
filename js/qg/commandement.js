@@ -46,6 +46,7 @@
     ['intel', '🧠 Intelligences', 'Surface', '#4f46e5', ['atlas-shadow', 'ai-court', 'dream-generator', 'digital-twins', 'ai-evolution', 'unknown-voice', 'memory-fragments', 'ai-experiment', 'universe-forge', 'matter-printer', 'portal-engine', 'reality-engine']],
     ['mvivant', '💓 Monde vivant', 'Surface', '#e11d48', ['hangar-pulse', 'autonomous-city', 'secret-society', 'unseen-visitor', 'hangar-ecosystem', 'observer-effect']],
     ['epreuves', '🗝️ Épreuves', 'Surface', '#0d9488', ['impossible-test', 'artifact-hunt', 'shifting-maze', 'machine-language']],
+    ['horizons', '🔭 Horizons', 'Surface', '#b45309', ['hangar-multiverse', 'butterfly-effect', 'unknown-map', 'living-document', 'hangar-auction']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],
     ['ss2', '🕶️ Niveau -2', 'Niveau -2', '#eb5757', ['secret']],
     ['bunker', '🔐 Sous le parking', 'Bunker', '#f2c230', ['bunker']],

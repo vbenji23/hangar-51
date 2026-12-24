@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v101', 'Horizons', 'Une aile de cinq salles : le multivers du hangar (quatre versions alternatives, où l’on peut rester), l’effet papillon (huit histoires selon trois petits choix), la carte inconnue (qui se dessine avec tes visites), le registre vivant (qui se réécrit) et les enchères du hangar (payées avec ton porte-monnaie).'],
     ['v100', 'Épreuves', 'Pour la version 100, une aile d’épreuves : The Impossible Test (des règles qui changent en plein jeu), The Artifact Hunt (huit objets cachés et leurs secrets), The Shifting Maze (un labyrinthe neuf à chaque visite, dont les plans révèlent les règles) et The Language of Machines (apprendre une langue numérique pour dialoguer).'],
     ['v99', 'Monde vivant', 'Une nouvelle aile de six salles : le pouls du hangar (qui fait battre la ligne lumineuse en haut de chaque page), la ville autonome des employés, une société secrète et ses symboles ⟁, un visiteur invisible qui laisse des traces, l’écosystème des départements et l’effet observateur.'],
     ['v98', 'Machines de création', 'Quatre salles de plus dans l’aile Intelligences : Universe Forge (des univers avec leurs propres lois), Matter Printer (des objets en matériaux imaginaires), Portal Engine (des portails à stabiliser vers six mondes numériques) et Reality Engine (une simulation complète à partir d’une phrase).'],
