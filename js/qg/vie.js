@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v104', 'Atlas is Missing', 'Atlas disparaît vraiment du hangar (bouton éteint) et laisse six messages chiffrés : César, Base64, hexadécimal, Morse, Vigenère et binaire. Chaque message mène à une salle (Blackout Protocol, First Contact, The Unknown Voice, Ghost in Atlas, Atlas Shadow) où attend le suivant.'],
     ['v103', 'Zones scellées', 'Une aile de quatre salles : Vault 000 (établir l’origine d’une archive apparue de nulle part), Objet inconnu (trouver les quatre lois d’un artefact changeant), Secteur Cryos (millikelvins, attaque cold boot et vitrification) et Secteur Zéro (une porte qui exige huit preuves venues de tout le hangar).'],
     ['v102', 'Esprits et vestiges', 'Quatre salles de plus : Guerre des IA (programme ton IA contre quatre stratégies), Humain numérique (un personnage qui se souvient et change), Conscience artificielle (Graine, une expérience en cinq stades) et Ville abandonnée (les ruines de Néo-Véra, une civilisation numérique disparue).'],
     ['v101', 'Horizons', 'Une aile de cinq salles : le multivers du hangar (quatre versions alternatives, où l’on peut rester), l’effet papillon (huit histoires selon trois petits choix), la carte inconnue (qui se dessine avec tes visites), le registre vivant (qui se réécrit) et les enchères du hangar (payées avec ton porte-monnaie).'],

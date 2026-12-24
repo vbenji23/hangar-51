@@ -422,6 +422,7 @@
     'objet-inconnu': s('<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M10 9a2 2 0 1 1 2 2v1.5M12 16h.01"/>'),
     'secteur-cryos': s('<path d="M12 2v20M4 7l16 10M20 7L4 17"/><path d="M9 3l3 2 3-2M9 21l3-2 3 2"/>'),
     'secteur-zero': s('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'),
+    'atlas-missing': s('<circle cx="12" cy="10" r="6" stroke-dasharray="3 2"/><path d="M9 10h.01M15 10h.01M8 20l4-4 4 4"/>'),
     finances: s('<circle cx="12" cy="12" r="9"/><path d="M15 8.5a3.5 3.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'),
     motdujour: s('<rect x="2.5" y="8" width="5" height="6" rx="1"/><rect x="9.5" y="8" width="5" height="6" rx="1"/><rect x="16.5" y="8" width="5" height="6" rx="1"/><path d="M4 17h2M11 17h2M18 17h2"/>'),
     recyclage: s('<path d="M7 7l3-4 3 4M10 3v7M17 11l3 4-4 1M20 15l-6-2M7 17H3l2-4M3 17l6 0"/><path d="M9 21h6"/>'),

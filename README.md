@@ -485,6 +485,11 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v104 : Atlas is Missing
+
+- **Atlas is Missing** (Intelligences, n° 24) : quand l'enquête est lancée, Atlas disparaît vraiment (bouton éteint, aucune réponse). Six messages chiffrés à casser au poste de déchiffrement (César, Base64, hexadécimal, Morse, Vigenère, binaire) ; chacun désigne une salle où un signal 📡 cache le suivant. À la fin, les journaux d'Atlas révèlent qu'il s'est mis en quarantaine après avoir détecté un module modifié : il faut décider comment le restaurer.
+- First Contact et Blackout Protocol existaient déjà : l'enquête passe par eux.
+
 ### Nouveautés v103 : zones scellées
 
 Nouvelle aile « 🔒 Zones scellées » (09 à 12) :

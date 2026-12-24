@@ -1306,3 +1306,11 @@ html[data-univers="nature"] #view{filter:saturate(1.1) hue-rotate(-8deg)}
 .sz-dossier{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.sz-piece{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px dashed #94a3b8;align-items:flex-start}.sz-piece>span{font-size:26px}.sz-piece p{margin:2px 0 6px;font-size:13px}.sz-piece.ok{border:1px solid #0369a1;background:rgba(3,105,161,.06)}
 .sz-fin{background:linear-gradient(135deg,#f0f9ff,#fff)}
 #cr-ram-t,#cr-ram-d{width:auto;max-width:100%;font-size:14px;font-family:inherit}
+/* v104 — Atlas is Missing */
+html[data-atlas-absent] #atlas-toggle{filter:grayscale(1);opacity:.55;position:relative}html[data-atlas-absent] #atlas-toggle::after{content:'HORS LIGNE';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 9px ui-monospace,monospace;letter-spacing:1px;color:#e11d48;white-space:nowrap}
+html[data-atlas-absent] .atlas-avatar{filter:grayscale(1);opacity:.4;animation:none}
+.am-alerte{border-left:4px solid #e11d48}
+.am-chiffre,.am-sortie,.am-log{white-space:pre-wrap;word-break:break-all;font:13px/1.5 ui-monospace,monospace;padding:10px;border-radius:8px;background:#0b1220;color:#a5b4fc;max-height:220px;overflow:auto}
+.am-sortie{color:#cbd5e1}.am-sortie.ok{color:#86efac;box-shadow:0 0 0 2px #16a34a}.am-log{color:#94a3b8}
+.am-trace{position:absolute;right:14px;top:170px;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid rgba(79,70,229,.5);background:rgba(255,255,255,.75);font-size:20px;cursor:pointer;animation:amSignal 1.6s ease-in-out infinite}@keyframes amSignal{50%{box-shadow:0 0 0 8px rgba(79,70,229,.15),0 0 16px #818cf8}}
+html,body{overflow-x:clip}

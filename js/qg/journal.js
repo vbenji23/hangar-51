@@ -665,6 +665,8 @@
     ['vitrification', '🧬', 'Vitrification', 'Conserver un échantillon sans cristaux de glace'],
     ['secteur-zero', '⛔', 'Secteur Zéro', 'Ouvrir la porte du Secteur Zéro'],
     ['zones-descellees', '🔓', 'Tout est descellé', 'Terminer les quatre zones scellées'],
+    ['premier-dechiffrement', '🔓', 'Premier message', 'Déchiffrer le premier message d’Atlas disparu'],
+    ['atlas-retrouve', '📡', 'Atlas retrouvé', 'Retrouver Atlas et le restaurer depuis une copie vérifiée'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
