@@ -485,6 +485,17 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v105 : mondes impossibles
+
+Nouvelle aile « 🌌 Mondes impossibles » :
+- **The Impossible Tower** : 3 étages dehors, 51 dedans ; deux escaliers (+1 et ×2) ; le minimum (8) se lit dans l'écriture binaire de 51.
+- **Black Sun** : planètes lancées autour d'un trou noir (simulation gravitationnelle) ; vitesse circulaire, vitesse de libération, dilatation du temps.
+- **Ocean in the Sky** : gérer pendant 7 jours un océan suspendu (pluie, évaporation, énergie du champ).
+- **The Thinker** : composer une intelligence collective de 5 IA ; la diversité bat les meilleures IA corrélées (jury de Condorcet).
+- **Moon Forge** : livrer des lunes à la bonne distance (limite de Roche, orbite géostationnaire, troisième loi de Kepler, marées).
+- **Galaxy Printer** : générer des galaxies (elliptique, spirale, barrée, irrégulière) puis les classer.
+- **Robot Republic** : mêmes bulletins, quatre modes de scrutin, quatre gagnants ; trouver le vainqueur de Condorcet.
+
 ### Nouveautés v104 : Atlas is Missing
 
 - **Atlas is Missing** (Intelligences, n° 24) : quand l'enquête est lancée, Atlas disparaît vraiment (bouton éteint, aucune réponse). Six messages chiffrés à casser au poste de déchiffrement (César, Base64, hexadécimal, Morse, Vigenère, binaire) ; chacun désigne une salle où un signal 📡 cache le suivant. À la fin, les journaux d'Atlas révèlent qu'il s'est mis en quarantaine après avoir détecté un module modifié : il faut décider comment le restaurer.
