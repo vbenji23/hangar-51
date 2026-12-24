@@ -485,6 +485,13 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v102 : esprits et vestiges
+
+- **Guerre des IA** (Intelligences, 21) : un territoire disputé entre ton IA et quatre rivales (agressive, défensive, expansionniste, adaptative). On règle la répartition attaquer / fortifier / s'étendre ; l'IA adaptative ajuste la sienne en cours de partie. Équilibre réglé par simulation.
+- **Humain numérique** (Intelligences, 22) : un personnage créé avec cinq traits et une histoire ; il retient ce qu'on lui dit (prénom, goûts, sujets abordés), oublie lentement ce dont on ne reparle pas, et sa personnalité change selon les interactions. Journal quotidien.
+- **Conscience artificielle** (Intelligences, 23) : Graine, un programme qui reçoit deux stimulations par jour ; état interne, préférences, cinq stades, tests du miroir, de la fausse croyance et du récit de soi, puis un choix éthique. Présenté clairement comme une simulation.
+- **Ville abandonnée** (Horizons, 40) : fouille des six quartiers de Néo-Véra, quatorze trouvailles à dater, et l'hypothèse sur la disparition de ses habitants. Les inscriptions utilisent la langue des machines.
+
 ### Nouveautés v101 : horizons
 
 Nouvelle aile « 🔭 Horizons » (salles 35 à 39) :
