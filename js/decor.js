@@ -443,6 +443,7 @@
     'projet-singularity': s('<circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 10 10M12 22A10 10 0 0 1 2 12M5 5a10 10 0 0 1 7-3M19 19a10 10 0 0 1-7 3"/>'),
     'reacteur-antimatiere': s('<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>'),
     'quantum-vault': s('<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M12 9v1M12 15v1M7 20v2M17 20v2"/>'),
+    'atlas-secret-protocol': s('<path d="M4 17l6-6-6-6M12 19h8"/><circle cx="18" cy="6" r="2"/>'),
     finances: s('<circle cx="12" cy="12" r="9"/><path d="M15 8.5a3.5 3.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'),
     motdujour: s('<rect x="2.5" y="8" width="5" height="6" rx="1"/><rect x="9.5" y="8" width="5" height="6" rx="1"/><rect x="16.5" y="8" width="5" height="6" rx="1"/><path d="M4 17h2M11 17h2M18 17h2"/>'),
     recyclage: s('<path d="M7 7l3-4 3 4M10 3v7M17 11l3 4-4 1M20 15l-6-2M7 17H3l2-4M3 17l6 0"/><path d="M9 21h6"/>'),

@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v110', 'Atlas Secret Protocol', 'Six commandes cachées à taper dans la conversation avec Atlas (« protocole … »), retrouvées grâce aux indices du carnet de l’administrateur. Chacune déclenche un effet dans le hangar.'],
     ['v109', 'Laboratoires extrêmes', 'Trois salles de plus dans les Mondes impossibles : Projet Singularity (rayon de Schwarzschild, spaghettification, rayonnement de Hawking), Réacteur antimatière (E = mc² et 45 secondes de confinement dans un piège de Penning) et Quantum Vault (Shor, Grover et la migration vers ML-KEM et ML-DSA).'],
     ['v108', 'Mission Director et Secret DNA', 'Deux salles Horizons : Mission Director (un éditeur pour écrire, jouer, exporter et importer tes propres scénarios à choix) et Secret DNA (chaque visiteur reçoit un ADN unique : transcrire l’ADN en ARN puis traduire les codons pour lire un secret personnel).'],
     ['v107', 'Protocol 999 et The Black Cube', 'Deux nouvelles zones scellées : Protocol 999 (un ordre urgent d’exécuter un fichier inconnu : lire le script ligne par ligne, le tester dans un bac à sable, démasquer le rançongiciel) et The Black Cube (tourner les six faces d’un patron de cube pour raccorder les douze arêtes et révéler la carte secrète).'],

@@ -485,6 +485,11 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v110 : Atlas Secret Protocol
+
+- **Atlas Secret Protocol** (Intelligences, n° 25) : six commandes cachées « protocole … » à taper dans la conversation avec Atlas, devinées grâce à des indices tirés d'autres salles ; chacune déclenche un effet visuel dans le hangar.
+- Les neuf autres idées du lot existaient déjà (Centre de calcul Atlas, Digital Twins, Atlas Agents, Dream Generator, Atlas Predict, Atlas Memory Core, AI Evolution, centres holographiques, The AI Court, Quantum Gate).
+
 ### Nouveautés v109 : laboratoires extrêmes
 
 Trois salles de plus dans « 🌌 Mondes impossibles » :

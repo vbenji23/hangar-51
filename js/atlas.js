@@ -153,6 +153,8 @@ Salle actuelle : ${r ? `${r.name} (${r.tools})` : 'Hall d\'entrée'}.` + (H.last
     open(); q = q.trim(); if (!q) return;
     if (H.journal) { H.journal.log('atlas', 'Question à Atlas : ' + q.slice(0, 80)); if (H.journal.count('atlas') >= 5) H.journal.earn('confident'); }
     say('user', q + (withResult && H.lastResult ? '\n📎 résultat joint' : ''));
+    const crochet = (H.atlasCrochets || []).map(f => { try { return f(q); } catch { return null; } }).find(Boolean);
+    if (crochet) { say('bot', crochet); return; }
     let answer;
     if (cfg.engine === 'offline') { answer = offline(q, withResult); say('bot', answer); }
     else {

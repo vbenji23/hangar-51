@@ -1373,3 +1373,12 @@ html,body{overflow-x:clip}
 .am-al{min-height:24px;font-weight:600;color:#be123c;margin:6px 0}
 .qv-algos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.qv-algos>div{padding:10px;border-radius:10px;background:rgba(126,34,206,.06)}.qv-algos small{display:block;opacity:.8;margin-top:4px}
 .qv-l{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #cbd5e1}.qv-l small{display:block;opacity:.65;font-size:12px}.qv-l select{max-width:100%;min-width:0;flex:1 1 220px}
+/* v110 — Atlas Secret Protocol */
+.ps-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.ps-p{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px dashed #a5b4fc}.ps-p>span{font-size:26px}.ps-p b{font-family:ui-monospace,monospace}.ps-p small{display:block;opacity:.75;margin-top:3px}.ps-p.ok{border:1px solid #4f46e5;background:rgba(79,70,229,.06)}
+html.ps-aurore body::before{content:'';position:fixed;inset:0 0 auto 0;height:180px;z-index:9998;pointer-events:none;background:linear-gradient(90deg,rgba(34,211,238,.35),rgba(167,139,250,.35),rgba(52,211,153,.35),rgba(34,211,238,.35));background-size:300% 100%;filter:blur(18px);animation:psAurore 6s linear infinite;mask-image:linear-gradient(#000,transparent)}@keyframes psAurore{to{background-position:300% 0}}
+html.ps-1963 body{filter:sepia(.85) contrast(1.05)}
+html.ps-miroir body{transform:scaleX(-1)}
+html.ps-echo body{animation:psEcho .5s ease-in-out 3}@keyframes psEcho{50%{filter:brightness(1.3)}}
+html.ps-zero body{animation:psZero 2.5s ease-in-out}@keyframes psZero{40%{filter:brightness(.2)}}
+.ps-chat{position:fixed;bottom:6px;left:-60px;z-index:9999;font-size:40px;pointer-events:none;animation:psChat 9s linear forwards}@keyframes psChat{to{left:calc(100vw + 60px)}}
+@media (prefers-reduced-motion:reduce){.ps-chat,html.ps-aurore body::before{animation:none}}

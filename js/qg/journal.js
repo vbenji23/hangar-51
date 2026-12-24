@@ -689,6 +689,8 @@
     ['singularite', '🕳️', 'Singularité', 'Terminer les trois expériences du Projet Singularity'],
     ['antimatiere', '⚛️', 'Gardien de l’antimatière', 'Tenir 45 secondes le confinement des antiprotons'],
     ['coffre-quantique', '🔐', 'Coffre post-quantique', 'Préparer le Quantum Vault à l’ère quantique'],
+    ['premier-protocole', '🗝️', 'Premier protocole', 'Découvrir une commande cachée d’Atlas'],
+    ['protocole-secret', '📜', 'Protocoles secrets', 'Découvrir les six commandes cachées d’Atlas'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],
