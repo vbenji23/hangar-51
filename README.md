@@ -485,6 +485,16 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v99 : monde vivant
+
+Nouvelle aile « 💓 Monde vivant » (salles 25 à 30) :
+- **Hangar Pulse** : un pouls calculé à partir de l'heure, des événements en cours, de l'activité et des incidents. Il fait battre une ligne lumineuse en haut de toutes les pages et les voyants des installations ; électrocardiogramme en direct, historique, incident simulé à diagnostiquer.
+- **The Autonomous City** : le soir, les neuf employés vivent dans leur ville. Chacun choisit où aller selon ses besoins (faim, énergie, social, loisir) et ses relations ; les amitiés et les désaccords naissent tout seuls. On peut suivre un habitant et lancer un événement.
+- **The Secret Society** : sept symboles ⟁ gravés dans des salles, sept messages codés (César, Atbash, Base64, binaire, miroir, Morse, ROT13) à déchiffrer dans un atelier, quatre membres à démasquer, une porte à ouvrir.
+- **The Unseen Visitor** : des traces physiques apparaissent dans certaines salles (faisceau coupé à 20 cm, tache thermique, fibres, terminal déverrouillé…) ; on les relève pour découvrir qui passe la nuit dans le hangar.
+- **Hangar Ecosystem** : huit départements reliés par leurs besoins ; chaque décision touche trois autres départements, avec effets domino et aléas. Douze tours à tenir.
+- **The Observer Effect** : profil d'exploration calculé à partir des déplacements, anomalies qui ne se produisent que quand l'onglet est caché, boîte quantique, et une silhouette qu'on ne peut voir qu'indirectement, par un miroir et un capteur de chaleur.
+
 ### Nouveautés v98 : machines de création
 
 Quatre salles de plus dans l'aile « 🧠 Intelligences » (17 à 20) :

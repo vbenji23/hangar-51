@@ -166,6 +166,7 @@
       ['📖 Grands récits', H.recits?.gains() || 0],
       ['🌀 Anomalies', H.anomalies?.gains() || 0],
       ['🧠 Intelligences', H.intel?.gains() || 0],
+      ['💓 Monde vivant', H.mvivant?.gains() || 0],
       ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],

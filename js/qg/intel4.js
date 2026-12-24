@@ -31,8 +31,8 @@
     const v = document.getElementById('view'); if (!v || v.querySelector('.mf-eclat')) return; if (getComputedStyle(v).position === 'static') v.style.position = 'relative';
     const f = libres[Math.floor(Math.random() * libres.length)], b = document.createElement('button'); b.className = 'mf-eclat'; b.textContent = '🧩'; b.title = 'Un fragment de mémoire flotte ici…';
     b.style.top = (90 + Math.random() * 220) + 'px'; b.style.left = (8 + Math.random() * 80) + '%';
-    b.onclick = () => { b.remove(); trouver(f[0], H.views[id]?.title || id); };
-    v.appendChild(b); setTimeout(() => b.isConnected && b.classList.add('pale'), 25000);
+    b.onclick = () => { H.decroche?.('mf'); b.remove(); trouver(f[0], H.views[id]?.title || id); };
+    H.accroche ? H.accroche('mf', b) : v.appendChild(b); setTimeout(() => b.isConnected && b.classList.add('pale'), 25000);
   };
   addEventListener('hashchange', () => setTimeout(semer, 900));
   H.view('memory-fragments', {
