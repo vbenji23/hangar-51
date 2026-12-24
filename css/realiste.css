@@ -1239,3 +1239,17 @@ html[data-pouls="repos"]{--pc:#60a5fa}html[data-pouls="normal"]{--pc:#4ade80}htm
 .ob-profil{display:flex;gap:12px;align-items:center}.ob-profil>span{font-size:40px}.ob-profil p{margin:4px 0 0}
 .ob-boite{display:grid;place-items:center;height:90px;border-radius:12px;margin:8px 0;background:repeating-linear-gradient(45deg,#1e1b4b 0 10px,#312e81 10px 20px);color:#e0e7ff;font-weight:700;animation:tfGlitch 2.5s infinite}.ob-boite.ouverte{background:#0f172a;animation:none}.ob-boite b{font:800 44px ui-monospace,monospace;color:#4ade80}
 .ob-salle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ob-zone{position:relative;min-height:80px;border-radius:12px;padding:8px 10px;background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;gap:4px}.ob-zone.cam{box-shadow:inset 0 0 0 2px #38bdf8}.ob-zone.miroir{box-shadow:inset 0 0 0 2px #e879f9;background:linear-gradient(135deg,#0f172a,#2e1065)}.ob-zone em{font-style:normal;color:#fde047;font-weight:700;animation:pouls .6s 3}
+/* v100 — Épreuves */
+.it-zone{text-align:center;background:linear-gradient(135deg,#042f2e,#134e4a);color:#ccfbf1}.it-consigne{font:700 22px ui-sans-serif;margin:6px 0 14px;letter-spacing:.5px}
+.it-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}@media(max-width:520px){.it-btns{grid-template-columns:repeat(2,1fr)}}
+.it-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border-radius:14px;border:0;background:var(--bc);color:#fff;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--bc) 60%,#000);transition:transform .08s}.it-b:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--bc) 60%,#000)}.it-b span{font-size:26px}.it-b b{font-size:13px;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.it-temps{min-height:28px;font-size:22px;margin-top:8px}
+.ah-objet{position:absolute;right:14px;top:120px;z-index:6;width:42px;height:42px;border-radius:12px;border:1px solid rgba(13,148,136,.4);background:rgba(255,255,255,.7);font-size:22px;cursor:pointer;animation:mfFlotte 3s ease-in-out infinite;backdrop-filter:blur(3px)}.ah-objet:hover{box-shadow:0 0 14px #2dd4bf}
+.ah-vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ah-case{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border-radius:12px;border:2px solid rgba(13,148,136,.35);background:linear-gradient(#f0fdfa,#fff);cursor:pointer;color:inherit;text-align:center}.ah-case span{font-size:30px}.ah-case small{font-size:11px;opacity:.7}.ah-case.ok{border-color:#0d9488;box-shadow:0 0 14px rgba(13,148,136,.3)}.ah-case.sel{box-shadow:0 0 0 3px #0d9488}.ah-case.vide{opacity:.45;cursor:default;background:transparent;border-style:dashed}
+.ah-fiche{border-left:4px solid #0d9488}
+.sm-svg{background:#021614}
+.ml-g{font:600 24px 'Segoe UI Symbol','Noto Sans Symbols 2',ui-sans-serif;letter-spacing:4px;color:#0d9488}
+.ml-corpus td{vertical-align:middle}.ml-lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0}.ml-lex label{display:flex;align-items:center;gap:8px}
+.ml-saisie{min-height:44px;padding:8px 12px;border-radius:10px;background:#042f2e;color:#5eead4;font:600 22px 'Segoe UI Symbol',ui-sans-serif;letter-spacing:4px;margin:8px 0}
+.ml-clavier{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ml-clavier .btn{min-width:44px;font-size:18px}
+.ml-dial .rc-msg p.ml-g{color:#5eead4}.ml-moi{background:#134e4a;border-color:#0d9488}

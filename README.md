@@ -485,6 +485,14 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v100 : épreuves
+
+Nouvelle aile « 🗝️ Épreuves » (salles 31 à 34) :
+- **The Impossible Test** : une consigne, quatre boutons, et cinq règles cachées qui changent sans prévenir (consigne honnête, noms menteurs, un tour de retard, miroir, ne rien toucher). Carnet d'observations et hypothèses à proposer.
+- **The Artifact Hunt** : huit artefacts cachés dans des salles, chacun avec une origine et une histoire qui indique où l'utiliser ; leurs secrets relient les histoires du hangar.
+- **The Shifting Maze** : un labyrinthe à brouillard, entièrement reconstruit à chaque visite. Chaque version cache un ancien plan ; les plans révèlent cinq vraies règles du générateur (quart de la sortie, clé près de la statue, murs fissurés, fontaines, portail), qui deviennent des aides visibles.
+- **The Language of Machines** : une langue de signes à déduire d'observations (ordre sujet-objet-verbe, négation, question, nombres en base 4), puis à écrire et à utiliser pour dialoguer.
+
 ### Nouveautés v99 : monde vivant
 
 Nouvelle aile « 💓 Monde vivant » (salles 25 à 30) :

@@ -93,6 +93,7 @@
 
   /* ======================= 79. TABLEAU DES ANNONCES ======================= */
   const NOUVEAUTES = [
+    ['v100', 'Épreuves', 'Pour la version 100, une aile d’épreuves : The Impossible Test (des règles qui changent en plein jeu), The Artifact Hunt (huit objets cachés et leurs secrets), The Shifting Maze (un labyrinthe neuf à chaque visite, dont les plans révèlent les règles) et The Language of Machines (apprendre une langue numérique pour dialoguer).'],
     ['v99', 'Monde vivant', 'Une nouvelle aile de six salles : le pouls du hangar (qui fait battre la ligne lumineuse en haut de chaque page), la ville autonome des employés, une société secrète et ses symboles ⟁, un visiteur invisible qui laisse des traces, l’écosystème des départements et l’effet observateur.'],
     ['v98', 'Machines de création', 'Quatre salles de plus dans l’aile Intelligences : Universe Forge (des univers avec leurs propres lois), Matter Printer (des objets en matériaux imaginaires), Portal Engine (des portails à stabiliser vers six mondes numériques) et Reality Engine (une simulation complète à partir d’une phrase).'],
     ['v97', 'Intelligences', 'Une nouvelle aile de huit salles autour des IA : Ombre, la deuxième IA qui conteste Atlas ; le tribunal de cinq IA ; les rêves d’Atlas quand tout est calme ; les jumeaux numériques qui évoluent seuls ; les capacités d’Atlas qui se débloquent vraiment ; une voix inconnue dans les haut-parleurs ; des fragments de mémoire cachés dans les salles ; des expériences pour tester tes hypothèses.'],
