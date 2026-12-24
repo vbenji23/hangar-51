@@ -171,6 +171,7 @@
       ['🔭 Horizons', H.horizons?.gains() || 0],
       ['🔒 Zones scellées', H.scelles?.gains() || 0],
       ['🌌 Mondes impossibles', H.mondes?.gains() || 0],
+      ['🚀 Frontières', H.frontieres?.gains() || 0],
       ['🪪 Identité du hangar', (H.identite?.gains() || 0) + (H.identite2?.gains() || 0)],
       ['⚡ Tableau électrique', H.electricite?.gains() || 0],
       ['🚨 Missions urgentes d\'Atlas (20 €)', H.atlasCerveau?.load().gains || 0],

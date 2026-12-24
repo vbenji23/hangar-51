@@ -485,6 +485,16 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v106 : frontières
+
+Nouvelle aile « 🚀 Frontières » :
+- **Orbital 51** : 10 unités d'énergie par orbite à répartir (oxygène, CO₂, moteurs, science) pendant 8 orbites.
+- **Abyss City** : choisir la coque de chaque quartier selon la pression au fond de l'océan d'Europe, puis la source d'énergie.
+- **Planet Zero** : explorer une planète case par case et classer six espèces avec une clé de détermination.
+- **Sky Bridge** : monter dans un ascenseur spatial et observer la gravité ressentie (ISS, orbite géostationnaire, contrepoids).
+- **Hollow World** : théorème de la coquille, puis la rotation qui recrée la gravité.
+- **Fleet Command** : composer une flotte de 24 crédits pour réussir quatre missions simultanées.
+
 ### Nouveautés v105 : mondes impossibles
 
 Nouvelle aile « 🌌 Mondes impossibles » :
