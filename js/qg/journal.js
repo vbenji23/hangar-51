@@ -682,6 +682,8 @@
     ['monde-creux', '🌐', 'Monde creux', 'Faire tourner Hollow World à la bonne vitesse'],
     ['flotte-reussie', '🚀', 'Amiral', 'Réussir les quatre missions de Fleet Command'],
     ['frontieres', '🌠', 'Au-delà des frontières', 'Terminer les six salles des Frontières'],
+    ['protocole-999', '☢️', 'Protocole désamorcé', 'Ne pas exécuter le Protocole 999 et le démasquer'],
+    ['cube-noir', '⬛', 'Cube noir', 'Raccorder les douze arêtes du Black Cube'],
     ['code-red', '🚨', 'Code Red', 'Gérer un exercice d\'alerte générale jusqu\'au bout'],
     ['commandant-code-red', '🎖️', 'Commandant Code Red', 'Obtenir au moins 85/100 à un exercice Code Red'],
     ['blackout', '🔦', 'Lumière !', 'Rétablir le site après un blackout'],

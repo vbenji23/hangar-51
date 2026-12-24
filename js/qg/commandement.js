@@ -47,7 +47,7 @@
     ['mvivant', '💓 Monde vivant', 'Surface', '#e11d48', ['hangar-pulse', 'autonomous-city', 'secret-society', 'unseen-visitor', 'hangar-ecosystem', 'observer-effect']],
     ['epreuves', '🗝️ Épreuves', 'Surface', '#0d9488', ['impossible-test', 'artifact-hunt', 'shifting-maze', 'machine-language']],
     ['horizons', '🔭 Horizons', 'Surface', '#b45309', ['hangar-multiverse', 'butterfly-effect', 'unknown-map', 'living-document', 'hangar-auction', 'ville-abandonnee']],
-    ['scelles', '🔒 Zones scellées', 'Sous-sol', '#0369a1', ['vault-000', 'objet-inconnu', 'secteur-cryos', 'secteur-zero']],
+    ['scelles', '🔒 Zones scellées', 'Sous-sol', '#0369a1', ['vault-000', 'objet-inconnu', 'secteur-cryos', 'secteur-zero', 'protocol-999', 'black-cube']],
     ['mondesimp', '🌌 Mondes impossibles', 'Surface', '#7e22ce', ['impossible-tower', 'black-sun', 'ocean-sky', 'the-thinker', 'moon-forge', 'galaxy-printer', 'robot-republic']],
     ['frontieres', '🚀 Frontières', 'Surface', '#0e7490', ['orbital-51', 'abyss-city', 'planet-zero', 'sky-bridge', 'hollow-world', 'fleet-command']],
     ['ss1', '⚡ Sous-sol · niveau -1', 'Niveau -1', '#bb6bd9', ['datacenter', 'groupe', 'archives', 'brassage', 'electricite', 'coeur', 'abandonne']],

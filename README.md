@@ -485,6 +485,13 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v107 : Protocol 999 et The Black Cube
+
+Deux salles de plus dans « 🔒 Zones scellées » :
+- **Protocol 999** : un ordre « urgent » d'exécuter un fichier inconnu. Refuser d'exécuter, lire le script ligne par ligne, le rejouer dans un bac à sable, puis rendre le bon verdict (c'est un rançongiciel déguisé).
+- **The Black Cube** : un patron de cube à six faces ; tourner les faces pour que les couloirs se raccordent sur les douze arêtes, y compris celles qui ne se touchent qu'une fois le cube replié.
+- Project Genesis 2 et File 000 recoupaient le Projet Genesis, le journal du fondateur, Vault 000 et l'automate cellulaire de Quantum Gate : pas de doublon.
+
 ### Nouveautés v106 : frontières
 
 Nouvelle aile « 🚀 Frontières » :
