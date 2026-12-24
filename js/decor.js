@@ -438,6 +438,8 @@
     'fleet-command': s('<path d="M12 2l3 7-3 2-3-2z"/><path d="M5 14l2 4-2 1-2-1zM19 14l2 4-2 1-2-1zM12 13l2 5-2 2-2-2z"/>'),
     'protocol-999': s('<path d="M12 2l10 18H2z"/><path d="M12 9v5M12 17h.01"/>'),
     'black-cube': s('<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>'),
+    'mission-director': s('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l3-5 4 5M10 3l4 5M14 3l4 5"/>'),
+    'secret-dna': s('<path d="M7 2c0 6 10 6 10 12s-10 6-10 8M17 2c0 6-10 6-10 12s10 6 10 8"/><path d="M8 6h8M8 18h8M9 12h6"/>'),
     finances: s('<circle cx="12" cy="12" r="9"/><path d="M15 8.5a3.5 3.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6"/>'),
     motdujour: s('<rect x="2.5" y="8" width="5" height="6" rx="1"/><rect x="9.5" y="8" width="5" height="6" rx="1"/><rect x="16.5" y="8" width="5" height="6" rx="1"/><path d="M4 17h2M11 17h2M18 17h2"/>'),
     recyclage: s('<path d="M7 7l3-4 3 4M10 3v7M17 11l3 4-4 1M20 15l-6-2M7 17H3l2-4M3 17l6 0"/><path d="M9 21h6"/>'),

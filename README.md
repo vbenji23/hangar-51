@@ -485,6 +485,12 @@ Une aile « 🥽 Installations immersives » (`js/qg/immersion.js`), dessinée e
 
 Une aile « 🧪 Nouveaux laboratoires cyber » (`js/qg/labos3.js`) : Malware Museum (huit logiciels malveillants historiques racontés sans aucun code, simulation de propagation avec ou sans correctifs et segmentation, classement par famille), Digital Forensics Room (chaîne de preuve, image disque fictive, liste noire d'empreintes, chronologie), SOC Command Simulator (alertes en temps réel avec délais, fermer / investiguer / escalader), Network Observatory (flux réseau animés, repérer balise, balayage et exfiltration), Blockchain Laboratory (chaîne réellement calculée en SHA-256 dans le navigateur, triche puis re-minage), AI Security Lab (classifieur trompé par une perturbation, dossiers d'attaques contre l'IA), Cloud Security Arena (audit de configurations d'une entreprise fictive) et Digital Identity Lab (méthodes de connexion face au phishing, décodeur de jetons JWT).
 
+### Nouveautés v108 : Mission Director et Secret DNA
+
+- **Mission Director** (Horizons, n° 41) : éditeur de scénarios interactifs (objectif, personnages, jusqu'à 12 scènes à deux choix menant à une scène, à la victoire ou à l'échec), mode jeu, export et import en texte.
+- **Secret DNA** (Horizons, n° 42) : chaque visiteur reçoit un ADN unique ; transcrire le brin matrice en ARN, puis traduire les codons avec le code du hangar pour lire un secret personnel (un parmi huit).
+- Les six autres idées du lot existaient déjà (Atlas Architect, Atlas Director, Économie interne et Bourse, The Unknown Map, Time Capsule, The Last Door, Le monde connecté).
+
 ### Nouveautés v107 : Protocol 999 et The Black Cube
 
 Deux salles de plus dans « 🔒 Zones scellées » :

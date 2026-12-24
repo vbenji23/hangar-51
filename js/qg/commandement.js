@@ -46,7 +46,7 @@
     ['intel', '🧠 Intelligences', 'Surface', '#4f46e5', ['atlas-shadow', 'ai-court', 'dream-generator', 'digital-twins', 'ai-evolution', 'unknown-voice', 'memory-fragments', 'ai-experiment', 'universe-forge', 'matter-printer', 'portal-engine', 'reality-engine', 'guerre-ia', 'humain-numerique', 'conscience-artificielle', 'atlas-missing']],
     ['mvivant', '💓 Monde vivant', 'Surface', '#e11d48', ['hangar-pulse', 'autonomous-city', 'secret-society', 'unseen-visitor', 'hangar-ecosystem', 'observer-effect']],
     ['epreuves', '🗝️ Épreuves', 'Surface', '#0d9488', ['impossible-test', 'artifact-hunt', 'shifting-maze', 'machine-language']],
-    ['horizons', '🔭 Horizons', 'Surface', '#b45309', ['hangar-multiverse', 'butterfly-effect', 'unknown-map', 'living-document', 'hangar-auction', 'ville-abandonnee']],
+    ['horizons', '🔭 Horizons', 'Surface', '#b45309', ['hangar-multiverse', 'butterfly-effect', 'unknown-map', 'living-document', 'hangar-auction', 'ville-abandonnee', 'mission-director', 'secret-dna']],
     ['scelles', '🔒 Zones scellées', 'Sous-sol', '#0369a1', ['vault-000', 'objet-inconnu', 'secteur-cryos', 'secteur-zero', 'protocol-999', 'black-cube']],
     ['mondesimp', '🌌 Mondes impossibles', 'Surface', '#7e22ce', ['impossible-tower', 'black-sun', 'ocean-sky', 'the-thinker', 'moon-forge', 'galaxy-printer', 'robot-republic']],
     ['frontieres', '🚀 Frontières', 'Surface', '#0e7490', ['orbital-51', 'abyss-city', 'planet-zero', 'sky-bridge', 'hollow-world', 'fleet-command']],
